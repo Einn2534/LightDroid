@@ -209,7 +209,7 @@ public sealed partial class AutomationService
     }
 
     private static readonly string[] AllowedShellCommands =
-        ["am", "cmd", "content", "dumpsys", "getprop", "input", "pm", "settings", "sleep"];
+        ["am", "cmd", "content", "dumpsys", "getprop", "input", "pm", "screenrecord", "settings", "sleep"];
 
     private async Task<AutomationResult> ExecuteOneAsync(
         DeviceDefinition device,
