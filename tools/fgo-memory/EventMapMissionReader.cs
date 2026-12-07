@@ -16,13 +16,13 @@ public sealed partial class FgoFlowReader {
  ulong MissionDictionaryValue(ulong dictionary,int? integer,string text,string valueType){
   Object(dictionary,"Dictionary`2");if(P(dictionary,"_comparer")!=0)throw new IOException("Unsupported mission dictionary comparer");
   int count=N(dictionary,"_count"),free=N(dictionary,"_freeCount");N(dictionary,"_version");
-  ulong buckets=P(dictionary,"_buckets"),entries=P(dictionary,"_entries");Object(buckets,"Int32[]");int bucketCount=checked((int)U(buckets+24));
+  ulong buckets=P(dictionary,"_buckets"),entries=P(dictionary,"_entries");Object(buckets,"Int32[]");ulong bucketCountRaw=U(buckets+24);if(bucketCountRaw<1||bucketCountRaw>131072)throw new IOException("Mission dictionary bucket count is invalid");int bucketCount=(int)bucketCountRaw;
   // The normal vector reader supports reference and Int32 arrays. This
   // dictionary has value-type Entry[]: verify that one exact 24-byte shape.
   ulong arrayClass=U(entries);var h=R(arrayClass,312);ulong element=BitConverter.ToUInt64(h,64);var e=Class(element);
   if(h[42]!=0x1d||h[58]!=0x1d||h[306]!=1||BitConverter.ToUInt32(h,248)!=32||BitConverter.ToUInt32(h,260)!=24||BitConverter.ToUInt16(h,292)!=0||BitConverter.ToUInt64(h,128)!=0||BitConverter.ToUInt64(h,120)!=arrayClass||BitConverter.ToUInt64(h,72)!=element||BitConverter.ToUInt64(h,32)!=element+32||BitConverter.ToUInt64(h,48)!=element+32||e.Name!="Entry"||e.InstanceSize!=40||Field(e,"hashCode")!=16||Field(e,"next")!=20||Field(e,"key")!=24||Field(e,"value")!=32)throw new IOException("Unsupported mission dictionary Entry layout");
   var parent=Class(BitConverter.ToUInt64(h,88));if(parent.Name!="Array"||parent.Namespace!="System")throw new IOException("Foreign mission dictionary array");
-  int capacity=checked((int)U(entries+24));if(bucketCount<1||bucketCount>131072||capacity<1||capacity>131072||count<1||count>capacity||free<0||free>count)throw new IOException("Mission dictionary capacity is invalid");
+  ulong capacityRaw=U(entries+24);if(capacityRaw<1||capacityRaw>131072)throw new IOException("Mission dictionary capacity is invalid");int capacity=(int)capacityRaw;if(count<1||count>capacity||free<0||free>count)throw new IOException("Mission dictionary capacity is invalid");
   int hash=integer.HasValue?integer.Value&0x7fffffff:EventMissionStringHash(text),bucket=hash%bucketCount,index=I(buckets+32+(ulong)bucket*4)-1;
   ulong found=0;var visited=new HashSet<int>();
   while(index!=-1){
@@ -36,7 +36,7 @@ public sealed partial class FgoFlowReader {
   if(found==0)throw new IOException("Required mission dictionary key is missing");return found;
  }
  int[] MissionIntArray(ulong owner,string field){
-  ulong array=P(owner,field);Object(array,"Int32[]");int count=checked((int)U(array+24));if(count<0||count>64)throw new IOException("Mission target array is unsupported");
+  ulong array=P(owner,field);Object(array,"Int32[]");ulong countRaw=U(array+24);if(countRaw>64)throw new IOException("Mission target array is unsupported");int count=(int)countRaw;
   if(count==0)return Array.Empty<int>();var bytes=R(array+32,count*4);return Enumerable.Range(0,count).Select(i=>BitConverter.ToInt32(bytes,i*4)).ToArray();
  }
  void MissionTargets(ulong owner,string field,params int[] expected){if(!MissionIntArray(owner,field).SequenceEqual(expected))throw new IOException("Required mission target links changed: "+field);}

@@ -84,7 +84,7 @@ try{
  $settings|ConvertTo-Json -Depth 6|Set-Content -Encoding utf8 (Join-Path $dir 'configuration.json')
  $steps=@($settings.steps);$selection=@($settings.attackSelection);$MaxSeconds=$settings.maxSeconds
  if($ShowPlan){@{status='plan';configuration=$settings;evidence=$dir}|ConvertTo-Json -Depth 7;exit 0}
- $locked=$mutex.WaitOne(0);if(-not $locked){throw 'Another FGO operation is running'}
+ try{$locked=$mutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$locked=$true};if(-not $locked){throw 'Another FGO operation is running'}
  $step='initialization'
  $context=New-FgoAutomationContext $repo -InspectRuntime
  if($CheckRuntime){

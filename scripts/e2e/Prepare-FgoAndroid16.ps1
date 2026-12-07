@@ -32,9 +32,11 @@ function Invoke-OfficialJava([string]$Name,[string]$ClassPath,[string]$MainClass
     $process.StandardInput.Write($InputText)
     $process.StandardInput.Close()
     $timedOut = -not $process.WaitForExit($TimeoutSeconds * 1000)
-    if ($timedOut) { $process.Kill(); $process.WaitForExit() }
-    [IO.File]::WriteAllText((Join-Path $root "logs/$Name.stdout.log"), $stdout.GetAwaiter().GetResult())
-    [IO.File]::WriteAllText((Join-Path $root "logs/$Name.stderr.log"), $stderr.GetAwaiter().GetResult())
+    if ($timedOut) { $process.Kill($true); $process.WaitForExit(5000) | Out-Null }
+    $stdoutText = if ($stdout.Wait(3000)) { $stdout.Result } else { '' }
+    $stderrText = if ($stderr.Wait(3000)) { $stderr.Result } else { '' }
+    [IO.File]::WriteAllText((Join-Path $root "logs/$Name.stdout.log"), $stdoutText)
+    [IO.File]::WriteAllText((Join-Path $root "logs/$Name.stderr.log"), $stderrText)
     $code = $process.ExitCode
     $process.Dispose()
     if ($timedOut -or $code -ne 0) { throw "$Name failed: exit=$code timeout=$timedOut; see $root/logs" }

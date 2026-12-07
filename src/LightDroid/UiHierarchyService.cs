@@ -25,28 +25,46 @@ public sealed class UiHierarchyService(StateStore store, AndroidToolchain tools,
 
     public async Task<UiHierarchy> CaptureAsync(string id, CancellationToken cancellationToken)
     {
-        var gate = _gates.GetOrAdd(id, _ => new SemaphoreSlim(1, 1));
+        var canonicalId = await ResolveRegisteredDeviceIdAsync(id, cancellationToken);
+        var gate = _gates.GetOrAdd(canonicalId, _ => new SemaphoreSlim(1, 1));
         await gate.WaitAsync(cancellationToken);
-        try { return await CaptureCoreAsync(id, cancellationToken); }
+        try { return await CaptureCoreAsync(canonicalId, cancellationToken); }
         finally { gate.Release(); }
     }
 
     public async Task<AutomationResult> TapAsync(string id, UiTapRequest request, CancellationToken cancellationToken)
     {
-        var gate = _gates.GetOrAdd(id, _ => new SemaphoreSlim(1, 1));
+        if (request is null || string.IsNullOrWhiteSpace(request.SnapshotId) || string.IsNullOrWhiteSpace(request.NodeId))
+        {
+            throw new LightDroidException("SnapshotId and NodeId are required.");
+        }
+
+        var canonicalId = await ResolveRegisteredDeviceIdAsync(id, cancellationToken);
+        var gate = _gates.GetOrAdd(canonicalId, _ => new SemaphoreSlim(1, 1));
         await gate.WaitAsync(cancellationToken);
         try
         {
             // Re-read immediately before input. Never reuse coordinates from an old snapshot.
-            var current = await CaptureCoreAsync(id, cancellationToken);
+            var current = await CaptureCoreAsync(canonicalId, cancellationToken);
             var element = ResolveTap(current, request);
-            var results = await automation.ExecuteAsync(new TargetSelector([id]), new AutomationAction
+            var results = await automation.ExecuteAsync(new TargetSelector([canonicalId]), new AutomationAction
             {
                 Kind = "tap", X = element.Bounds!.CenterX, Y = element.Bounds.CenterY
             }, cancellationToken);
             return results.Single();
         }
         finally { gate.Release(); }
+    }
+
+    private async Task<string> ResolveRegisteredDeviceIdAsync(string id, CancellationToken cancellationToken)
+    {
+        var state = await store.ReadAsync(cancellationToken);
+        var device = state.Devices.SingleOrDefault(item => string.Equals(item.Id, id, StringComparison.OrdinalIgnoreCase));
+        if (device is null)
+        {
+            throw new LightDroidException("Device not registered.", 404);
+        }
+        return device.Id;
     }
 
     public static UiElement ResolveTap(UiHierarchy current, UiTapRequest request)

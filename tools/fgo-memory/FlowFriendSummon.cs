@@ -52,9 +52,9 @@ public sealed partial class FgoFlowReader {
   s.State=P(s.Fsm,"activeState");Object(s.State,"FsmState");s.Phase=String(P(s.Fsm,"activeStateName"));
   if(P(s.State,"fsm")!=s.Fsm||String(P(s.State,"name"))!=s.Phase)throw new IOException("Summon effect state changed");
   ulong transitions=P(s.State,"transitions");
-  foreach(ulong t in Vector(transitions,checked((int)U(transitions+24)),64)){Object(t,"FsmTransition");ulong e=P(t,"fsmEvent");Object(e,"FsmEvent");if(String(P(e,"name"))=="EVENT_SKIP")s.AcceptsSkip=true;}
+  foreach(ulong t in Vector(transitions,64)){Object(t,"FsmTransition");ulong e=P(t,"fsmEvent");Object(e,"FsmEvent");if(String(P(e,"name"))=="EVENT_SKIP")s.AcceptsSkip=true;}
   ulong variables=P(s.Fsm,"variables");Object(variables,"FsmVariables");ulong ints=P(variables,"intVariables");int found=0;
-  foreach(ulong v in Vector(ints,checked((int)U(ints+24)),64)){Object(v,"FsmInt");string name=String(P(v,"name"));if(name=="countIndex"){s.Index=N(v,"value");found++;}else if(name=="countMax"){s.Count=N(v,"value");found++;}}
+  foreach(ulong v in Vector(ints,64)){Object(v,"FsmInt");string name=String(P(v,"name"));if(name=="countIndex"){s.Index=N(v,"value");found++;}else if(name=="countMax"){s.Count=N(v,"value");found++;}}
   if(found!=2)throw new IOException("Missing summon effect card counters");
   var cards=List(P(a,"SummonInfos"),100);
   s.Finished=s.Count==100&&cards.Length==100&&s.Index==100&&s.Phase=="End Summon Effect"&&!s.AcceptsSkip;

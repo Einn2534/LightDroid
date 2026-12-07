@@ -26,6 +26,7 @@ builder.Services.Configure<JsonOptions>(options =>
 {
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
 });
+builder.Services.AddProblemDetails();
 builder.Services.AddSingleton<StateStore>();
 builder.Services.AddSingleton<SecretProtector>();
 builder.Services.AddSingleton<JsonlAuditLog>();
@@ -51,6 +52,68 @@ builder.Services.AddHostedService<QueuedStartWorker>();
 builder.Services.AddHostedService<DeviceHealthWorker>();
 
 var app = builder.Build();
+app.UseExceptionHandler();
+
+// Enforce port isolation (5077 = Management/UI, 5078 = gRPC), Host/Origin checks (DNS rebinding & CSRF), and security headers.
+app.Use(async (context, next) =>
+{
+    var localPort = context.Connection.LocalPort;
+    var host = context.Request.Host.Host;
+    var isLoopbackHost = string.Equals(host, "127.0.0.1", StringComparison.OrdinalIgnoreCase) ||
+                         string.Equals(host, "localhost", StringComparison.OrdinalIgnoreCase);
+    if (!isLoopbackHost)
+    {
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        return;
+    }
+
+    var isGrpcRequest = context.Request.ContentType?.StartsWith("application/grpc", StringComparison.OrdinalIgnoreCase) == true;
+    if (localPort == 5078 && !isGrpcRequest)
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+    if (localPort == 5077 && isGrpcRequest)
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+
+    if (localPort == 5077)
+    {
+        context.Response.Headers["X-Frame-Options"] = "DENY";
+        context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+        context.Response.Headers["Referrer-Policy"] = "no-referrer";
+        context.Response.Headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' blob:; frame-ancestors 'none'";
+
+        if (HttpMethods.IsPost(context.Request.Method) ||
+            HttpMethods.IsPut(context.Request.Method) ||
+            HttpMethods.IsDelete(context.Request.Method) ||
+            HttpMethods.IsPatch(context.Request.Method))
+        {
+            var origin = context.Request.Headers.Origin.ToString();
+            if (!string.IsNullOrEmpty(origin) &&
+                !string.Equals(origin, "http://127.0.0.1:5077", StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(origin, "http://localhost:5077", StringComparison.OrdinalIgnoreCase))
+            {
+                context.Response.StatusCode = StatusCodes.Status403Forbidden;
+                return;
+            }
+
+            var fetchSite = context.Request.Headers["Sec-Fetch-Site"].ToString();
+            if (!string.IsNullOrEmpty(fetchSite) &&
+                !string.Equals(fetchSite, "same-origin", StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(fetchSite, "none", StringComparison.OrdinalIgnoreCase))
+            {
+                context.Response.StatusCode = StatusCodes.Status403Forbidden;
+                return;
+            }
+        }
+    }
+
+    await next();
+});
+
 app.UseDefaultFiles();
 app.UseStaticFiles();
 app.MapGrpcService<DeviceAgentGrpcService>();

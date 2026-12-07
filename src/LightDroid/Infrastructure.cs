@@ -1,5 +1,4 @@
 using Microsoft.Extensions.Options;
-using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
@@ -25,19 +24,35 @@ public sealed class StateStore
 
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly string _statePath;
+    private readonly string _backupPath;
+    private readonly string _mutexName;
+    private volatile LightDroidState? _cachedState;
+    private long _cachedLastWriteTicks;
 
     public StateStore(IOptions<LightDroidOptions> options)
     {
         _statePath = Path.Combine(options.Value.DataRoot, "state.json");
-        Console.WriteLine($"[StateStore] Configured state path: {_statePath} (Exists: {File.Exists(_statePath)})");
+        _backupPath = _statePath + ".bak";
+        var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(_statePath).ToLowerInvariant())));
+        _mutexName = $@"Local\LightDroid-StateStore-{hash[..16]}";
     }
 
     public async Task<LightDroidState> ReadAsync(CancellationToken cancellationToken = default)
     {
+        var cached = _cachedState;
+        if (cached is not null)
+        {
+            var ticks = File.Exists(_statePath) ? File.GetLastWriteTimeUtc(_statePath).Ticks : 0L;
+            if (ticks == Volatile.Read(ref _cachedLastWriteTicks))
+            {
+                return cached;
+            }
+        }
+
         await _gate.WaitAsync(cancellationToken);
         try
         {
-            return await ReadUnsafeAsync(cancellationToken);
+            return await WithCrossProcessLockAsync(() => ReadUnsafeAsync(cancellationToken), cancellationToken);
         }
         finally
         {
@@ -52,9 +67,13 @@ public sealed class StateStore
         await _gate.WaitAsync(cancellationToken);
         try
         {
-            var next = update(await ReadUnsafeAsync(cancellationToken));
-            await WriteUnsafeAsync(next, cancellationToken);
-            return next;
+            return await WithCrossProcessLockAsync(async () =>
+            {
+                var current = await ReadUnsafeAsync(cancellationToken);
+                var next = NormalizeState(update(current));
+                await WriteUnsafeAsync(next, cancellationToken);
+                return next;
+            }, cancellationToken);
         }
         finally
         {
@@ -62,50 +81,240 @@ public sealed class StateStore
         }
     }
 
+    private async Task<T> WithCrossProcessLockAsync<T>(Func<Task<T>> action, CancellationToken cancellationToken)
+    {
+        using var mutex = new Mutex(false, _mutexName);
+        var acquired = false;
+        try
+        {
+            var deadline = DateTimeOffset.UtcNow.AddSeconds(15);
+            while (!acquired)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                try
+                {
+                    acquired = mutex.WaitOne(100);
+                }
+                catch (AbandonedMutexException)
+                {
+                    acquired = true;
+                }
+
+                if (!acquired && DateTimeOffset.UtcNow >= deadline)
+                {
+                    throw new IOException($"Timed out waiting for cross-process state lock '{_mutexName}'.");
+                }
+            }
+
+            return await action();
+        }
+        finally
+        {
+            if (acquired)
+            {
+                try { mutex.ReleaseMutex(); } catch { }
+            }
+        }
+    }
+
     private async Task<LightDroidState> ReadUnsafeAsync(CancellationToken cancellationToken)
     {
         if (!File.Exists(_statePath))
         {
-            Console.WriteLine($"[StateStore] _statePath not found: {_statePath}");
-            return new LightDroidState();
+            var empty = new LightDroidState();
+            _cachedState = empty;
+            Volatile.Write(ref _cachedLastWriteTicks, 0L);
+            return empty;
         }
 
-        await using var stream = File.OpenRead(_statePath);
-        var state = await JsonSerializer.DeserializeAsync<LightDroidState>(stream, JsonOptions, cancellationToken)
-            ?? new LightDroidState();
-        Console.WriteLine($"[StateStore] Read {state.Devices.Count} devices from {_statePath}");
-        return state;
+        try
+        {
+            var state = await DeserializeFileWithRetryAsync(_statePath, cancellationToken);
+            _cachedState = state;
+            Volatile.Write(ref _cachedLastWriteTicks, File.GetLastWriteTimeUtc(_statePath).Ticks);
+            return state;
+        }
+        catch (JsonException ex)
+        {
+            Console.Error.WriteLine($"[StateStore] Corrupt state file '{_statePath}': {ex.Message}");
+            TryQuarantineCorruptFile(_statePath);
+            if (File.Exists(_backupPath))
+            {
+                try
+                {
+                    var recovered = await DeserializeFileWithRetryAsync(_backupPath, cancellationToken);
+                    await WriteUnsafeAsync(recovered, cancellationToken);
+                    Console.Error.WriteLine($"[StateStore] Recovered state from backup '{_backupPath}'.");
+                    return recovered;
+                }
+                catch (Exception backupEx)
+                {
+                    Console.Error.WriteLine($"[StateStore] Backup recovery failed: {backupEx.Message}");
+                }
+            }
+
+            var fallback = new LightDroidState();
+            _cachedState = fallback;
+            Volatile.Write(ref _cachedLastWriteTicks, 0L);
+            return fallback;
+        }
+    }
+
+    private static async Task<LightDroidState> DeserializeFileWithRetryAsync(string path, CancellationToken cancellationToken)
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            try
+            {
+                await using var stream = new FileStream(
+                    path,
+                    FileMode.Open,
+                    FileAccess.Read,
+                    FileShare.ReadWrite | FileShare.Delete,
+                    64 * 1024,
+                    useAsync: true);
+                if (stream.Length == 0)
+                {
+                    throw new JsonException("State file is empty (0 bytes).");
+                }
+
+                var raw = await JsonSerializer.DeserializeAsync<LightDroidState>(stream, JsonOptions, cancellationToken)
+                    ?? new LightDroidState();
+                return NormalizeState(raw);
+            }
+            catch (Exception ex) when (IsSharingViolation(ex) && attempt < 5)
+            {
+                await Task.Delay(50 * (attempt + 1), cancellationToken);
+            }
+        }
+    }
+
+    private static LightDroidState NormalizeState(LightDroidState state)
+    {
+        if (state.SchemaVersion > LightDroidState.CurrentSchemaVersion)
+        {
+            throw new LightDroidException(
+                $"Unsupported state schema version {state.SchemaVersion}.",
+                StatusCodes.Status500InternalServerError);
+        }
+
+        var devices = state.Devices ?? [];
+        var runtimes = new Dictionary<string, DeviceRuntime>(StringComparer.OrdinalIgnoreCase);
+        if (state.Runtimes is not null)
+        {
+            foreach (var pair in state.Runtimes)
+            {
+                if (!string.IsNullOrWhiteSpace(pair.Key) && pair.Value is not null)
+                {
+                    runtimes[pair.Key] = pair.Value;
+                }
+            }
+        }
+
+        return state with
+        {
+            SchemaVersion = state.SchemaVersion <= 0 ? LightDroidState.CurrentSchemaVersion : state.SchemaVersion,
+            Devices = devices,
+            Runtimes = runtimes
+        };
     }
 
     private async Task WriteUnsafeAsync(LightDroidState state, CancellationToken cancellationToken)
     {
         var directory = Path.GetDirectoryName(_statePath)!;
         Directory.CreateDirectory(directory);
-        var temporaryPath = _statePath + ".tmp";
+        var temporaryPath = $"{_statePath}.{Guid.NewGuid():N}.tmp";
 
-        await using (var stream = new FileStream(
-            temporaryPath,
-            FileMode.Create,
-            FileAccess.Write,
-            FileShare.None,
-            64 * 1024,
-            FileOptions.WriteThrough))
+        try
         {
-            await JsonSerializer.SerializeAsync(stream, state, JsonOptions, cancellationToken);
-            await stream.FlushAsync(cancellationToken);
-        }
+            await using (var stream = new FileStream(
+                temporaryPath,
+                FileMode.CreateNew,
+                FileAccess.Write,
+                FileShare.None,
+                64 * 1024,
+                FileOptions.WriteThrough | FileOptions.Asynchronous))
+            {
+                await JsonSerializer.SerializeAsync(stream, state, JsonOptions, cancellationToken);
+                await stream.FlushAsync(cancellationToken);
+            }
 
-        File.Move(temporaryPath, _statePath, overwrite: true);
+            if (File.Exists(_statePath))
+            {
+                try { File.Copy(_statePath, _backupPath, overwrite: true); } catch { }
+            }
+
+            for (var attempt = 0; ; attempt++)
+            {
+                try
+                {
+                    File.Move(temporaryPath, _statePath, overwrite: true);
+                    break;
+                }
+                catch (Exception ex) when (IsSharingViolation(ex) && attempt < 8)
+                {
+                    await Task.Delay(40 * (attempt + 1), cancellationToken);
+                }
+            }
+
+            _cachedState = state;
+            Volatile.Write(ref _cachedLastWriteTicks, File.GetLastWriteTimeUtc(_statePath).Ticks);
+        }
+        finally
+        {
+            try
+            {
+                if (File.Exists(temporaryPath))
+                {
+                    File.Delete(temporaryPath);
+                }
+            }
+            catch
+            {
+            }
+        }
+    }
+
+    private static void TryQuarantineCorruptFile(string path)
+    {
+        try
+        {
+            var corruptPath = $"{path}.corrupt-{DateTimeOffset.UtcNow:yyyyMMdd-HHmmssfff}";
+            File.Move(path, corruptPath, overwrite: true);
+        }
+        catch
+        {
+        }
+    }
+
+    private static bool IsSharingViolation(Exception ex)
+    {
+        if (ex is UnauthorizedAccessException)
+        {
+            return true;
+        }
+        if (ex is IOException ioEx)
+        {
+            var hr = ioEx.HResult & 0xFFFF;
+            return hr is 0x0005 or 0x0020 or 0x0021;
+        }
+        return false;
     }
 }
 
 public sealed class SecretProtector
 {
     private readonly StateStore _store;
+    private readonly string? _managementTokenPath;
+    private readonly SemaphoreSlim _managementTokenGate = new(1, 1);
 
-    public SecretProtector(StateStore store)
+    public SecretProtector(StateStore store, IOptions<LightDroidOptions>? options = null)
     {
         _store = store;
+        if (options is not null && !string.IsNullOrWhiteSpace(options.Value.DataRoot))
+        {
+            _managementTokenPath = Path.Combine(options.Value.DataRoot, "management-token.dpapi");
+        }
     }
 
     public static (string Plaintext, string Protected) CreateForDevice(string deviceId)
@@ -141,6 +350,62 @@ public sealed class SecretProtector
         finally
         {
             CryptographicOperations.ZeroMemory(clearBytes);
+        }
+    }
+
+    public async Task<bool> AuthorizeManagementAsync(
+        string authorizationHeader,
+        CancellationToken cancellationToken)
+    {
+        const string prefix = "Bearer ";
+        if (string.IsNullOrWhiteSpace(_managementTokenPath) ||
+            !authorizationHeader.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        var expected = await GetOrCreateManagementTokenAsync(cancellationToken);
+        if (string.IsNullOrEmpty(expected))
+        {
+            return false;
+        }
+
+        var supplied = authorizationHeader[prefix.Length..].Trim();
+        return FixedTimeTextEquals(expected, supplied);
+    }
+
+    private async Task<string?> GetOrCreateManagementTokenAsync(CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(_managementTokenPath))
+        {
+            return null;
+        }
+
+        await _managementTokenGate.WaitAsync(cancellationToken);
+        try
+        {
+            const string entropyKey = "lightdroid-management-api";
+            if (File.Exists(_managementTokenPath))
+            {
+                try
+                {
+                    var protectedValue = (await File.ReadAllTextAsync(_managementTokenPath, cancellationToken)).Trim();
+                    return UnprotectForDevice(entropyKey, protectedValue);
+                }
+                catch (Exception ex) when (ex is CryptographicException or FormatException or IOException)
+                {
+                    return null;
+                }
+            }
+
+            Directory.CreateDirectory(Path.GetDirectoryName(_managementTokenPath)!);
+            var (plaintext, protectedToken) = CreateForDevice(entropyKey);
+            await File.WriteAllTextAsync(_managementTokenPath, protectedToken, Encoding.UTF8, cancellationToken);
+            return plaintext;
+        }
+        finally
+        {
+            _managementTokenGate.Release();
         }
     }
 
@@ -210,6 +475,8 @@ public sealed record StartedProcess(
 
 public class ProcessRunner
 {
+    private static readonly TimeSpan PipeDrainTimeout = TimeSpan.FromSeconds(3);
+
     public virtual async Task<ProcessResult> RunAsync(
         string fileName,
         IReadOnlyList<string> arguments,
@@ -218,50 +485,59 @@ public class ProcessRunner
         CancellationToken cancellationToken,
         string? standardInput = null)
     {
+        if (timeout <= TimeSpan.Zero)
+        {
+            timeout = TimeSpan.FromMilliseconds(1);
+        }
+
         var start = Stopwatch.GetTimestamp();
         using var process = CreateProcess(fileName, arguments, environment, redirectOutput: true);
         process.Start();
-
-        if (standardInput is not null)
-        {
-            try
-            {
-                await process.StandardInput.WriteAsync(standardInput.AsMemory(), cancellationToken);
-                process.StandardInput.Close();
-            }
-            catch
-            {
-                TryKill(process);
-                throw;
-            }
-        }
 
         var stdoutTask = process.StandardOutput.ReadToEndAsync(CancellationToken.None);
         var stderrTask = process.StandardError.ReadToEndAsync(CancellationToken.None);
         var timedOut = false;
         using var timeoutSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeoutSource.CancelAfter(timeout);
+
         try
         {
+            if (standardInput is not null)
+            {
+                await process.StandardInput.WriteAsync(standardInput.AsMemory(), timeoutSource.Token);
+                process.StandardInput.Close();
+            }
+
             await process.WaitForExitAsync(timeoutSource.Token);
         }
         catch (OperationCanceledException)
         {
             timedOut = !cancellationToken.IsCancellationRequested;
             TryKill(process);
-            await process.WaitForExitAsync(CancellationToken.None);
+            try { await process.WaitForExitAsync(CancellationToken.None).WaitAsync(PipeDrainTimeout); } catch { }
             if (!timedOut)
             {
+                ObserveInBackground(stdoutTask);
+                ObserveInBackground(stderrTask);
                 throw;
             }
         }
+        catch
+        {
+            TryKill(process);
+            ObserveInBackground(stdoutTask);
+            ObserveInBackground(stderrTask);
+            throw;
+        }
 
+        var stdout = await AwaitPipeAsync(stdoutTask);
+        var stderr = await AwaitPipeAsync(stderrTask);
         return new ProcessResult(
             process.HasExited ? process.ExitCode : -1,
             timedOut,
             Stopwatch.GetElapsedTime(start),
-            await stdoutTask,
-            await stderrTask);
+            stdout,
+            stderr);
     }
 
     public virtual async Task<byte[]?> RunBinaryAsync(
@@ -271,6 +547,11 @@ public class ProcessRunner
         TimeSpan timeout,
         CancellationToken cancellationToken)
     {
+        if (timeout <= TimeSpan.Zero)
+        {
+            timeout = TimeSpan.FromMilliseconds(1);
+        }
+
         using var process = CreateProcess(fileName, arguments, environment, redirectOutput: true);
         process.Start();
         await using var buffer = new MemoryStream();
@@ -281,13 +562,14 @@ public class ProcessRunner
         try
         {
             await process.WaitForExitAsync(timeoutSource.Token);
-            await copyTask;
+            await copyTask.WaitAsync(PipeDrainTimeout);
         }
-        catch (OperationCanceledException)
+        catch (Exception ex) when (ex is OperationCanceledException or TimeoutException)
         {
             TryKill(process);
-            await process.WaitForExitAsync(CancellationToken.None);
-            await Task.WhenAll(copyTask, errorTask);
+            try { await process.WaitForExitAsync(CancellationToken.None).WaitAsync(PipeDrainTimeout); } catch { }
+            ObserveInBackground(copyTask);
+            ObserveInBackground(errorTask);
             if (cancellationToken.IsCancellationRequested)
             {
                 throw;
@@ -295,8 +577,34 @@ public class ProcessRunner
             return null;
         }
 
-        _ = await errorTask;
-        return process.ExitCode == 0 ? buffer.ToArray() : null;
+        _ = await AwaitPipeAsync(errorTask);
+        return process.HasExited && process.ExitCode == 0 ? buffer.ToArray() : null;
+    }
+
+    private static async Task<string> AwaitPipeAsync(Task<string> task)
+    {
+        try
+        {
+            return await task.WaitAsync(PipeDrainTimeout);
+        }
+        catch (TimeoutException)
+        {
+            ObserveInBackground(task);
+            return string.Empty;
+        }
+        catch
+        {
+            return string.Empty;
+        }
+    }
+
+    private static void ObserveInBackground(Task task)
+    {
+        _ = task.ContinueWith(
+            static t => _ = t.Exception,
+            CancellationToken.None,
+            TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously,
+            TaskScheduler.Default);
     }
 
     private readonly JobObjectManager? _jobObjects;
@@ -318,13 +626,9 @@ public class ProcessRunner
 
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
-            try
+            if (TryStartNativeOnDesktop(fileName, arguments, environment, stdoutPath, stderrPath, instanceKey, out var nativeStarted))
             {
-                return StartNativeOnDesktop(fileName, arguments, environment, stdoutPath, stderrPath, instanceKey);
-            }
-            catch (Exception)
-            {
-                // Fall back to standard Process.Start if native Win32 CreateProcess cannot be used
+                return nativeStarted!;
             }
         }
 
@@ -342,15 +646,28 @@ public class ProcessRunner
         ApplyEnvironment(startInfo, environment);
 
         var process = new Process { StartInfo = startInfo, EnableRaisingEvents = true };
-        process.Start();
-        if (!string.IsNullOrEmpty(instanceKey) && _jobObjects is not null)
+        process.Exited += (_, _) =>
         {
-            _jobObjects.AssignProcess(instanceKey, process);
+            try { process.Dispose(); } catch { }
+        };
+        try
+        {
+            process.Start();
+            if (!string.IsNullOrEmpty(instanceKey) && _jobObjects is not null)
+            {
+                _jobObjects.AssignProcess(instanceKey, process);
+            }
+            _ = DrainAsync(process.StandardOutput, stdoutPath);
+            _ = DrainAsync(process.StandardError, stderrPath);
+            var processStartedAt = new DateTimeOffset(process.StartTime.ToUniversalTime(), TimeSpan.Zero);
+            return new StartedProcess(process.Id, processStartedAt, stdoutPath, stderrPath);
         }
-        _ = DrainAsync(process.StandardOutput, stdoutPath);
-        _ = DrainAsync(process.StandardError, stderrPath);
-        var processStartedAt = new DateTimeOffset(process.StartTime.ToUniversalTime(), TimeSpan.Zero);
-        return new StartedProcess(process.Id, processStartedAt, stdoutPath, stderrPath);
+        catch
+        {
+            TryKill(process);
+            try { process.Dispose(); } catch { }
+            throw;
+        }
     }
 
     public virtual bool IsProcessRunning(int processId)
@@ -360,7 +677,7 @@ public class ProcessRunner
             using var process = Process.GetProcessById(processId);
             return !process.HasExited;
         }
-        catch (ArgumentException)
+        catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception)
         {
             return false;
         }
@@ -400,7 +717,7 @@ public class ProcessRunner
             TryKill(process);
             return true;
         }
-        catch (ArgumentException)
+        catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception)
         {
             return false;
         }
@@ -486,16 +803,32 @@ public class ProcessRunner
 
     private static async Task DrainAsync(StreamReader reader, string path)
     {
-        await using var writer = new StreamWriter(
-            new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite),
-            Encoding.UTF8)
+        try
         {
-            AutoFlush = true
-        };
+            await using var writer = new StreamWriter(
+                new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite),
+                Encoding.UTF8)
+            {
+                AutoFlush = true
+            };
 
-        while (await reader.ReadLineAsync() is { } line)
+            while (await reader.ReadLineAsync() is { } line)
+            {
+                await writer.WriteLineAsync(line);
+            }
+        }
+        catch (Exception ex)
         {
-            await writer.WriteLineAsync(line);
+            Console.Error.WriteLine($"[ProcessRunner] Log drain error for '{path}': {ex.Message}");
+            try
+            {
+                while (await reader.ReadLineAsync() is not null)
+                {
+                }
+            }
+            catch
+            {
+            }
         }
     }
 
@@ -508,20 +841,22 @@ public class ProcessRunner
                 process.Kill(entireProcessTree: true);
             }
         }
-        catch (InvalidOperationException)
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or AggregateException or NotSupportedException)
         {
-            // Process exited between the check and kill.
+            // Process exited between the check and kill, or partial child termination failed.
         }
     }
 
-    private StartedProcess StartNativeOnDesktop(
+    private bool TryStartNativeOnDesktop(
         string fileName,
         IReadOnlyList<string> arguments,
         IReadOnlyDictionary<string, string?>? environment,
         string stdoutPath,
         string stderrPath,
-        string? instanceKey)
+        string? instanceKey,
+        out StartedProcess? started)
     {
+        started = null;
         var sa = new SECURITY_ATTRIBUTES
         {
             nLength = Marshal.SizeOf<SECURITY_ATTRIBUTES>(),
@@ -533,9 +868,22 @@ public class ProcessRunner
         const uint FILE_SHARE_WRITE = 2;
         const uint CREATE_ALWAYS = 2;
         const uint FILE_ATTRIBUTE_NORMAL = 0x80;
+        var invalidHandle = new IntPtr(-1);
 
         var hOut = CreateFile(stdoutPath, GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, ref sa, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, IntPtr.Zero);
+        if (hOut == IntPtr.Zero || hOut == invalidHandle)
+        {
+            Console.Error.WriteLine($"[ProcessRunner] CreateFile failed for stdout '{stdoutPath}' (Win32 {Marshal.GetLastPInvokeError()}). Falling back to Process.Start.");
+            return false;
+        }
+
         var hErr = CreateFile(stderrPath, GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, ref sa, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, IntPtr.Zero);
+        if (hErr == IntPtr.Zero || hErr == invalidHandle)
+        {
+            CloseHandle(hOut);
+            Console.Error.WriteLine($"[ProcessRunner] CreateFile failed for stderr '{stderrPath}' (Win32 {Marshal.GetLastPInvokeError()}). Falling back to Process.Start.");
+            return false;
+        }
 
         try
         {
@@ -550,7 +898,7 @@ public class ProcessRunner
             };
 
             var cmdLine = EscapeArgument(fileName) + (arguments.Count > 0 ? " " + string.Join(" ", arguments.Select(EscapeArgument)) : string.Empty);
-            var pi = new PROCESS_INFORMATION();
+            const uint CREATE_SUSPENDED = 0x00000004;
             const uint CREATE_NO_WINDOW = 0x08000000;
             const uint CREATE_UNICODE_ENVIRONMENT = 0x00000400;
 
@@ -564,18 +912,26 @@ public class ProcessRunner
 
             try
             {
-                var flags = CREATE_NO_WINDOW | (pEnv != IntPtr.Zero ? CREATE_UNICODE_ENVIRONMENT : 0);
-                if (!CreateProcess(null, cmdLine, IntPtr.Zero, IntPtr.Zero, true, flags, pEnv, null, ref si, out pi))
+                var flags = CREATE_SUSPENDED | CREATE_NO_WINDOW | (pEnv != IntPtr.Zero ? CREATE_UNICODE_ENVIRONMENT : 0);
+                if (!CreateProcess(null, cmdLine, IntPtr.Zero, IntPtr.Zero, true, flags, pEnv, null, ref si, out var pi))
                 {
-                    throw new System.ComponentModel.Win32Exception(Marshal.GetLastPInvokeError());
+                    Console.Error.WriteLine($"[ProcessRunner] CreateProcess failed (Win32 {Marshal.GetLastPInvokeError()}). Falling back to Process.Start.");
+                    return false;
                 }
 
+                // Process is now created: never fall back to a second Process.Start on post-creation errors.
                 try
                 {
                     if (!string.IsNullOrEmpty(instanceKey) && _jobObjects is not null)
                     {
-                        using var proc = Process.GetProcessById(pi.dwProcessId);
-                        _jobObjects.AssignProcess(instanceKey, proc);
+                        _jobObjects.AssignProcessHandle(instanceKey, pi.hProcess);
+                    }
+
+                    if (ResumeThread(pi.hThread) == uint.MaxValue)
+                    {
+                        var resumeErr = Marshal.GetLastPInvokeError();
+                        TerminateProcess(pi.hProcess, 1);
+                        throw new System.ComponentModel.Win32Exception(resumeErr);
                     }
 
                     var processStartedAt = DateTimeOffset.UtcNow;
@@ -588,7 +944,13 @@ public class ProcessRunner
                     {
                     }
 
-                    return new StartedProcess(pi.dwProcessId, processStartedAt, stdoutPath, stderrPath);
+                    started = new StartedProcess(pi.dwProcessId, processStartedAt, stdoutPath, stderrPath);
+                    return true;
+                }
+                catch
+                {
+                    TerminateProcess(pi.hProcess, 1);
+                    throw;
                 }
                 finally
                 {
@@ -606,8 +968,8 @@ public class ProcessRunner
         }
         finally
         {
-            if (hOut != IntPtr.Zero && hOut != new IntPtr(-1)) CloseHandle(hOut);
-            if (hErr != IntPtr.Zero && hErr != new IntPtr(-1)) CloseHandle(hErr);
+            if (hOut != IntPtr.Zero && hOut != invalidHandle) CloseHandle(hOut);
+            if (hErr != IntPtr.Zero && hErr != invalidHandle) CloseHandle(hErr);
         }
     }
 
@@ -757,6 +1119,13 @@ public class ProcessRunner
         uint dwFlagsAndAttributes,
         IntPtr hTemplateFile);
 
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern uint ResumeThread(IntPtr hThread);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool TerminateProcess(IntPtr hProcess, uint uExitCode);
+
     [DllImport("kernel32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool CloseHandle(IntPtr handle);
@@ -786,6 +1155,10 @@ public sealed class JsonlAuditLog
                 data
             }, JsonOptions);
             await File.AppendAllTextAsync(_path, line + Environment.NewLine, Encoding.UTF8, cancellationToken);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Console.Error.WriteLine($"[JsonlAuditLog] Failed to write audit event '{eventName}': {ex.Message}");
         }
         finally
         {
@@ -890,58 +1263,151 @@ public sealed class MemoryAdmission
 
 public sealed class JobObjectManager : IDisposable
 {
-    private readonly ConcurrentDictionary<string, IntPtr> _jobs = new(StringComparer.OrdinalIgnoreCase);
+    private const int JobObjectExtendedLimitInformation = 9;
+    private const uint JobObjectLimitKillOnJobClose = 0x00002000;
+
+    private readonly object _sync = new();
+    private readonly Dictionary<string, IntPtr> _jobs = new(StringComparer.OrdinalIgnoreCase);
+    private bool _disposed;
 
     public void AssignProcess(string instanceKey, Process process)
     {
-        var hJob = _jobs.GetOrAdd(instanceKey, _ => CreateJobObject(IntPtr.Zero, null));
-
-        if (hJob != IntPtr.Zero && !process.HasExited)
+        if (process.HasExited)
         {
-            try
+            return;
+        }
+
+        try
+        {
+            AssignProcessHandle(instanceKey, process.Handle);
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
+        {
+            // Process may have exited before assignment.
+        }
+    }
+
+    internal void AssignProcessHandle(string instanceKey, IntPtr processHandle)
+    {
+        if (processHandle == IntPtr.Zero)
+        {
+            return;
+        }
+
+        lock (_sync)
+        {
+            if (_disposed)
             {
-                AssignProcessToJobObject(hJob, process.Handle);
+                return;
             }
-            catch
+
+            if (!_jobs.TryGetValue(instanceKey, out var hJob) || hJob == IntPtr.Zero)
             {
-                // Process may have exited before assignment.
+                hJob = CreateJobWithKillOnClose();
+                if (hJob == IntPtr.Zero)
+                {
+                    Console.Error.WriteLine($"[JobObjectManager] CreateJobObject failed for '{instanceKey}' (Win32 {Marshal.GetLastPInvokeError()}).");
+                    return;
+                }
+                _jobs[instanceKey] = hJob;
+            }
+
+            if (!AssignProcessToJobObject(hJob, processHandle))
+            {
+                Console.Error.WriteLine($"[JobObjectManager] AssignProcessToJobObject failed for '{instanceKey}' (Win32 {Marshal.GetLastPInvokeError()}).");
             }
         }
     }
 
     public void TerminateAndRemove(string instanceKey)
     {
-        if (_jobs.TryRemove(instanceKey, out var hJob) && hJob != IntPtr.Zero)
+        IntPtr hJob;
+        lock (_sync)
         {
-            TerminateJobObject(hJob, 1);
-            CloseHandle(hJob);
+            if (!_jobs.Remove(instanceKey, out hJob) || hJob == IntPtr.Zero)
+            {
+                return;
+            }
         }
+
+        if (!TerminateJobObject(hJob, 1))
+        {
+            Console.Error.WriteLine($"[JobObjectManager] TerminateJobObject failed for '{instanceKey}' (Win32 {Marshal.GetLastPInvokeError()}).");
+        }
+        CloseHandle(hJob);
     }
 
     public void Dispose()
     {
-        foreach (var key in _jobs.Keys.ToArray())
+        IntPtr[] handles;
+        lock (_sync)
         {
-            if (_jobs.TryRemove(key, out var hJob) && hJob != IntPtr.Zero)
+            if (_disposed)
             {
-                CloseHandle(hJob);
+                return;
+            }
+            _disposed = true;
+            handles = _jobs.Values.Where(h => h != IntPtr.Zero).ToArray();
+            _jobs.Clear();
+        }
+
+        foreach (var hJob in handles)
+        {
+            _ = TerminateJobObject(hJob, 1);
+            _ = CloseHandle(hJob);
+        }
+    }
+
+    private static IntPtr CreateJobWithKillOnClose()
+    {
+        var hJob = CreateJobObject(IntPtr.Zero, null);
+        if (hJob == IntPtr.Zero)
+        {
+            return IntPtr.Zero;
+        }
+
+        var info = new JOBOBJECT_EXTENDED_LIMIT_INFORMATION
+        {
+            BasicLimitInformation = new JOBOBJECT_BASIC_LIMIT_INFORMATION
+            {
+                LimitFlags = JobObjectLimitKillOnJobClose
+            }
+        };
+        var length = Marshal.SizeOf<JOBOBJECT_EXTENDED_LIMIT_INFORMATION>();
+        var ptr = Marshal.AllocHGlobal(length);
+        try
+        {
+            Marshal.StructureToPtr(info, ptr, false);
+            if (!SetInformationJobObject(hJob, JobObjectExtendedLimitInformation, ptr, (uint)length))
+            {
+                Console.Error.WriteLine($"[JobObjectManager] SetInformationJobObject(KILL_ON_JOB_CLOSE) failed (Win32 {Marshal.GetLastPInvokeError()}).");
             }
         }
+        finally
+        {
+            Marshal.FreeHGlobal(ptr);
+        }
+
+        return hJob;
     }
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern IntPtr CreateJobObject(IntPtr lpJobAttributes, string? lpName);
 
     [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool SetInformationJobObject(IntPtr hJob, int JobObjectInformationClass, IntPtr lpJobObjectInformation, uint cbJobObjectInformationLength);
 
     [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool AssignProcessToJobObject(IntPtr hJob, IntPtr hProcess);
 
     [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool TerminateJobObject(IntPtr hJob, uint uExitCode);
 
     [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool CloseHandle(IntPtr hObject);
 
     [StructLayout(LayoutKind.Sequential)]

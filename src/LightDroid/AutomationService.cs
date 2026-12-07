@@ -34,6 +34,15 @@ public sealed partial class AutomationService
         AutomationAction action,
         CancellationToken cancellationToken)
     {
+        if (selector is null)
+        {
+            throw new LightDroidException("Target selector is required.");
+        }
+        if (action is null)
+        {
+            throw new LightDroidException("Automation action is required.");
+        }
+
         // A running instance may remain controllable even if a later host
         // acceleration probe fails; automation only requires the SDK tools.
         _toolchain.RequireSdkReady();
@@ -41,6 +50,12 @@ public sealed partial class AutomationService
         var targets = selector.RequireMatches(state);
 
         var command = BuildActionCommand(action);
+        var actionKind = action.Kind ?? string.Empty;
+        if (string.Equals(actionKind.Trim(), "install", StringComparison.OrdinalIgnoreCase) && command.Count >= 3)
+        {
+            ValidateInstallPathWithinDataRoot(command[2], _options.DataRoot);
+        }
+
         var timeout = TimeSpan.FromSeconds(Math.Clamp(action.TimeoutSeconds ?? _options.CommandTimeoutSeconds, 1, 300));
         using var concurrency = new SemaphoreSlim(Math.Max(1, _options.AutomationParallelism));
         var tasks = targets.Select(async device =>
@@ -48,7 +63,7 @@ public sealed partial class AutomationService
             await concurrency.WaitAsync(cancellationToken);
             try
             {
-                return await ExecuteOneAsync(state, device, command, action.Kind, timeout, cancellationToken);
+                return await ExecuteOneAsync(device, command, actionKind, timeout, cancellationToken);
             }
             finally
             {
@@ -61,7 +76,7 @@ public sealed partial class AutomationService
             targetType = selector.All ? "all" : selector.Group is not null ? "group" : "devices",
             selector.Group,
             targetCount = targets.Count,
-            action = action.Kind,
+            action = actionKind,
             successCount = results.Count(item => item.Outcome == "success"),
             failureCount = results.Count(item => item.Outcome == "failure"),
             timeoutCount = results.Count(item => item.Outcome == "timeout")
@@ -73,16 +88,17 @@ public sealed partial class AutomationService
     {
         _toolchain.RequireSdkReady();
         var state = await _store.ReadAsync(cancellationToken);
-        if (!state.Runtimes.TryGetValue(deviceId, out var runtime) ||
+        var device = state.Devices.FirstOrDefault(item =>
+            string.Equals(item.Id, deviceId, StringComparison.OrdinalIgnoreCase));
+        if (device is null ||
+            !state.Runtimes.TryGetValue(device.Id, out var runtime) ||
             runtime.Status != DeviceStatus.Running ||
             string.IsNullOrWhiteSpace(runtime.Serial))
         {
             return null;
         }
 
-        var device = state.Devices.FirstOrDefault(item =>
-            string.Equals(item.Id, deviceId, StringComparison.OrdinalIgnoreCase));
-        if (device is null || !(await _targets.VerifyAsync(device, runtime, cancellationToken)).Matches)
+        if (!(await _targets.VerifyAsync(device, runtime, cancellationToken)).Matches)
         {
             return null;
         }
@@ -100,6 +116,11 @@ public sealed partial class AutomationService
 
     public static IReadOnlyList<string> BuildActionCommand(AutomationAction action)
     {
+        if (action is null)
+        {
+            throw new LightDroidException("Automation action is required.");
+        }
+
         var kind = (action.Kind ?? string.Empty).Trim().ToLowerInvariant();
         switch (kind)
         {
@@ -128,18 +149,43 @@ public sealed partial class AutomationService
                 return ["shell", "input", "text", action.Value.Replace(" ", "%s", StringComparison.Ordinal)];
             case "shell" when action.Arguments is { Count: > 0 }:
                 if (action.Arguments.Count > 32 ||
+                    action.Arguments[0] is null ||
                     !AllowedShellCommands.Contains(action.Arguments[0], StringComparer.Ordinal) ||
-                    action.Arguments.Any(item => !ShellArgumentRegex().IsMatch(item)))
+                    action.Arguments.Any(item => item is null || !ShellArgumentRegex().IsMatch(item)))
                 {
                     throw new LightDroidException("Shell action is limited to allowlisted Android commands and safe argument sizes.");
                 }
                 return new[] { "shell" }.Concat(action.Arguments).ToArray();
             case "install" when !string.IsNullOrWhiteSpace(action.Value):
-                var apkPath = Path.GetFullPath(action.Value);
+                if (action.Value.StartsWith(@"\\", StringComparison.Ordinal) ||
+                    action.Value.StartsWith("//", StringComparison.Ordinal) ||
+                    !Path.IsPathFullyQualified(action.Value))
+                {
+                    throw new LightDroidException("Install action requires a local absolute APK path (UNC paths are prohibited).");
+                }
+
+                string apkPath;
+                try
+                {
+                    apkPath = Path.GetFullPath(action.Value);
+                    if (Uri.TryCreate(apkPath, UriKind.Absolute, out var uri) && uri.IsUnc)
+                    {
+                        throw new LightDroidException("Install action does not allow UNC paths.");
+                    }
+                }
+                catch (LightDroidException)
+                {
+                    throw;
+                }
+                catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+                {
+                    throw new LightDroidException("Install action APK path is invalid.");
+                }
+
                 if (!string.Equals(Path.GetExtension(apkPath), ".apk", StringComparison.OrdinalIgnoreCase) ||
                     !File.Exists(apkPath))
                 {
-                    throw new LightDroidException("Install action requires an existing absolute APK path.");
+                    throw new LightDroidException("Install action requires an existing local absolute APK path.");
                 }
                 return ["install", "-r", apkPath];
             default:
@@ -147,24 +193,39 @@ public sealed partial class AutomationService
         }
     }
 
+    private static void ValidateInstallPathWithinDataRoot(string apkPath, string dataRoot)
+    {
+        if (string.IsNullOrWhiteSpace(dataRoot))
+        {
+            return;
+        }
+
+        var allowedRoot = Path.GetFullPath(dataRoot)
+            .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        if (!apkPath.StartsWith(allowedRoot, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new LightDroidException("Install action APK path must reside within the LightDroid DataRoot directory.");
+        }
+    }
+
     private static readonly string[] AllowedShellCommands =
-        ["am", "cmd", "content", "dumpsys", "getprop", "input", "pm", "run-as", "settings", "sleep"];
+        ["am", "cmd", "content", "dumpsys", "getprop", "input", "pm", "settings", "sleep"];
 
     private async Task<AutomationResult> ExecuteOneAsync(
-        LightDroidState state,
         DeviceDefinition device,
         IReadOnlyList<string> command,
         string actionKind,
         TimeSpan timeout,
         CancellationToken cancellationToken)
     {
+        // Re-read current state after acquiring concurrency slot to avoid stale runtime TOCTOU.
+        var state = await _store.ReadAsync(cancellationToken);
         if (!state.Runtimes.TryGetValue(device.Id, out var runtime) ||
             runtime.Status != DeviceStatus.Running ||
             string.IsNullOrWhiteSpace(runtime.Serial))
         {
             return new AutomationResult(device.Id, runtime?.Serial, "failure", -1, 0, string.Empty, "Device is not running.");
         }
-
 
         var identity = await _targets.VerifyAsync(device, runtime, cancellationToken);
         if (!identity.Matches)

@@ -45,6 +45,7 @@ function Check-Notification {
  }finally{
   # Do not leave a game-control child orphaned if the watcher itself fails.
   if($child){if(-not $child.HasExited){$child.Kill($true);$child.WaitForExit()};$child.Dispose()};$snapshot.Remove('checkProcessId')
+  try{$checksRoot=Join-Path $root 'checks';if(Test-Path -LiteralPath $checksRoot){Get-ChildItem -LiteralPath $checksRoot -Directory|Sort-Object LastWriteTimeUtc -Descending|Select-Object -Skip 50|Remove-Item -Recurse -Force -ErrorAction SilentlyContinue}}catch{}
  }
 }
 try{

@@ -165,7 +165,7 @@ public sealed partial class FgoFlowReader {
   if(P(closure,"<>4__this")!=list||Flag(closure,"isFromTreasureBox"))throw new IOException("Foreign terminal item reward callback");
   ulong next=P(closure,"playEndAction");Object(next,"Action`1");ulong nc=P(next,"m_target");Object(nc,"<>c__DisplayClass287_0");
   if(P(nc,"<>4__this")!=list||!Flag(nc,"isMutliDisp")||Flag(nc,"isFromTreasureBox")||P(nc,"touchWaitAction")!=0)throw new IOException("Foreign terminal reward continuation");
-  ulong array=P(nc,"rewardInfoList");Object(array,"QuestRewardInfo[]");var rewards=Vector(array,checked((int)U(array+24)),8);
+  ulong array=P(nc,"rewardInfoList");Object(array,"QuestRewardInfo[]");var rewards=Vector(array,8);
   if(rewards.Length!=1||N(nc,"index")!=1)throw new IOException("Unsupported terminal item reward group");ulong reward=rewards[0];Object(reward,"QuestRewardInfo");
   int rewardType=experience?1:2,objectId=experience?9770400:silver?101:qp?1:seed?6502:thread?6547:stone?2:bone?6516:feather?6501:fluid?6530:ice?6535:territorySeed?6502:territoryBell?6538:territoryStake?6533:interludeCrown?6543:gold?100:102,count=experience?5:qp?1000000:(bone||fluid||ice||territorySeed||territoryBell||territoryStake)?3:(seed||thread||feather||interludeCrown)?2:1;ulong userSvt=P(reward,"userSvtId"),owner=0,entity=0;long qpBalance=0;int ownedCount=0;
   if(gold)ValidateTerminalKingGoldProfileInfo(reward);else if(interludeCrown)ValidateTerminalInterludeCrownProfileInfo(reward);else if(territoryStake)ValidateTerminalTerritoryStakeProfileInfo(reward);else if(territoryBell)ValidateTerminalTerritoryBellProfileInfo(reward);else if(territorySeed)ValidateTerminalTerritorySeedProfileInfo(reward);else if(ice)ValidateTerminalTerritoryIceProfileInfo(reward);else if(fluid)ValidateTerminalLaterDefenseFluidProfileInfo(reward);else if(feather)ValidateTerminalInterludeFeatherProfileInfo(reward);else if(bone)ValidateTerminalDefenseBoneProfileInfo(reward);else if(stone)ValidateTerminalSeventhStoneProfileInfo(reward);else if(thread)ValidateTerminalInterludeThreadProfileInfo(reward);else if(seed)ValidateTerminalInterludeSeedProfileInfo(reward);else if(qp)ValidateTerminalLandQpProfileInfo(reward);else if(silver)ValidateTerminalSilverRewardProfileInfo(reward);else ValidateTerminalItemRewardProfileInfo(reward,experience);
@@ -196,7 +196,7 @@ public sealed partial class FgoFlowReader {
   ulong touch=P(action,"mScreenTouchInfo");Object(touch,"ScreenTouchInformationComponent");Live(touch);ulong overlay=P(touch,"overSp");Object(overlay,"UISprite");Live(overlay);
   if(Flag(touch,"isOnClick")||String(P(overlay,"mSpriteName"))!="img_txt_touchscreen")throw new IOException("Terminal reward touch is already submitted");
   ulong panel=P(overlay,"panel");Object(panel,"UIPanel");Live(panel);if(N(panel,"mClipping")!=0)throw new IOException("Terminal reward touch is clipped");
-  ulong labels=P(action,"itemLabelDispList");Object(labels,"UILabel[]");var ls=Vector(labels,checked((int)U(labels+24)),8);if(ls.Length!=1)throw new IOException("Unsupported terminal reward labels");
+  ulong labels=P(action,"itemLabelDispList");Object(labels,"UILabel[]");var ls=Vector(labels,8);if(ls.Length!=1)throw new IOException("Unsupported terminal reward labels");
   var label=ReadWidget(ls[0],panel);if(label==null||!label.CenterVisible||label.Text!=(experience?"叡智の猛火×5 GET!":silver?"白銀の果実×1 GET!":qp?"QP+1,000,000 GET!":seed?"世界樹の種×2 GET!":thread?"虹の糸玉×2 GET!":stone?"聖晶石×1 GET!":bone?"凶骨×3 GET!":feather?"鳳凰の羽根×2 GET!":fluid?"魔術髄液×3 GET!":ice?"永遠結氷×3 GET!":territorySeed?"世界樹の種×3 GET!":territoryBell?"閑古鈴×3 GET!":territoryStake?"宵哭きの鉄杭×3 GET!":interludeCrown?"光銀の冠×2 GET!":gold?"黄金の果実×1 GET!":"赤銅の果実×1 GET!"))throw new IOException("Terminal reward label disagrees with the owned item");
   var camera=Floats(At(panel,"worldToLocal"),16);int width=N(overlay,"mWidth"),height=N(overlay,"mHeight"),pivot=N(overlay,"mPivot");
   var structural=observed;float[] first,second;try{observed=new();first=Floats(At(overlay,"mLocalToPanel"),16);observed=new();second=Floats(At(overlay,"mLocalToPanel"),16);}finally{observed=structural;}
@@ -226,10 +226,10 @@ public sealed partial class FgoFlowReader {
   ulong callback=P(action,"mEndAct");Object(callback,"Action");ulong closure=P(callback,"m_target");Object(closure,"<>c__DisplayClass290_0");
   ulong next=P(closure,"playEndAction");Object(next,"Action`1");ulong nc=P(next,"m_target");Object(nc,"<>c__DisplayClass287_0");
   if(P(closure,"<>4__this")!=list||Flag(closure,"isFromTreasureBox")||P(nc,"<>4__this")!=list||!Flag(nc,"isMutliDisp")||Flag(nc,"isFromTreasureBox")||P(nc,"touchWaitAction")!=0||N(nc,"index")!=1)throw new IOException("Foreign retired silver mission continuation");
-  ulong array=P(nc,"rewardInfoList");Object(array,"QuestRewardInfo[]");var rewards=Vector(array,checked((int)U(array+24)),8);if(rewards.Length!=1)throw new IOException("Unknown retired silver reward group");ValidateTerminalSilverRewardProfileInfo(rewards[0]);
+  ulong array=P(nc,"rewardInfoList");Object(array,"QuestRewardInfo[]");var rewards=Vector(array,8);if(rewards.Length!=1)throw new IOException("Unknown retired silver reward group");ValidateTerminalSilverRewardProfileInfo(rewards[0]);
   ulong touch=P(action,"mScreenTouchInfo");Object(touch,"ScreenTouchInformationComponent");ulong overlay=P(touch,"overSp");Object(overlay,"UISprite");
   if(P(touch,"m_CachedPtr")!=0||P(overlay,"m_CachedPtr")!=0||P(overlay,"panel")!=0||String(P(overlay,"mSpriteName"))!="img_txt_touchscreen")throw new IOException("Retired silver touch is not detached");
-  ulong labels=P(action,"itemLabelDispList");Object(labels,"UILabel[]");var ls=Vector(labels,checked((int)U(labels+24)),8);
+  ulong labels=P(action,"itemLabelDispList");Object(labels,"UILabel[]");var ls=Vector(labels,8);
   if(ls.Length!=1)throw new IOException("Unknown retired silver labels");Object(ls[0],"UILabel");if(P(ls[0],"m_CachedPtr")!=0||P(ls[0],"panel")!=0||String(P(ls[0],"mText"))!="白銀の果実×1 GET!")throw new IOException("Retired silver label is not detached");
   VerifySnapshot();return map.Root;
  }

@@ -137,7 +137,7 @@ function Invoke-FgoEventBattle {
   $null=$usedSkills.Add("$($turn.Turn)/$($turn.Wave)/$($command.uniqueId)/$($Skill.number)")
  }
  try {
-  $locked=$lock.WaitOne(0);if(-not $locked){throw 'Another battle operation is running'}
+  try{$locked=$lock.WaitOne(0)}catch [Threading.AbandonedMutexException]{$locked=$true};if(-not $locked){throw 'Another battle operation is running'}
   $context=& $CreateContext $Flow.repo
   if($null -ne $context.readinessSeconds){$clock.Restart()}
   if($context.battle.Status -ne 'matched'){throw 'One readable event battle is required'}

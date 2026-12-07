@@ -21,7 +21,7 @@ public sealed partial class FgoFlowReader {
   Object(action,type);if(retired){if(P(action,"m_CachedPtr")!=0)throw new IOException("Reward action is not retired");}else Live(action);manager=P(action,"mFSM");Object(manager,"CStateManager`1");machine=P(manager,"m_fsm");Object(machine,"CFSM`1");
   if(P(machine,"that")!=action)throw new IOException("Foreign map clear reward state machine");
   ulong state=P(machine,"m_current"),table=P(manager,"m_state_table");int index=N(manager,"m_state");
-  var states=Vector(table,checked((int)U(table+24)),16);
+  var states=Vector(table,16);
   if(index<0||index>=states.Length||states[index]!=state)throw new IOException("Map clear reward state table changed");return state;
  }
  public MapClearReward ReadEventMapClearReward(int warId,int eventId,int questId){
@@ -46,7 +46,7 @@ public sealed partial class FgoFlowReader {
   }
   var promptWidget=ReadWidget(prompt,panel);
   if(promptWidget==null||!promptWidget.FullyVisible||!promptWidget.CenterVisible||!promptWidget.GeometrySupportsInput)throw new IOException("Map item reward prompt is not visible");
-  ulong array=P(action,"itemLabelDispList");Object(array,"UILabel[]");var labels=Vector(array,checked((int)U(array+24)),4);var messages=new List<string>();
+  ulong array=P(action,"itemLabelDispList");Object(array,"UILabel[]");var labels=Vector(array,4);var messages=new List<string>();
   if(labels.Length<1)throw new IOException("Map clear reward has no item labels");
   foreach(ulong label in labels){Object(label,"UILabel");var widget=ReadWidget(label,panel);if(widget==null||!widget.CenterVisible||!widget.Text.EndsWith(" GET!",StringComparison.Ordinal))throw new IOException("Map clear reward label is not owned and visible");messages.Add(widget.Text);}
   var result=new MapClearReward{Kind="items",QuestId=questId,Root=map.Root,ListRoot=map.ListRoot,Map=map.Map,Fsm=map.Fsm,WarId=warId,EventId=eventId,Action=action,Manager=manager,Machine=machine,State=state,Callback=callback,CallbackTarget=target,Touch=touch,Overlay=overlay,Prompt=prompt,Panel=panel,Messages=messages.ToArray(),Labels=labels};
@@ -58,7 +58,7 @@ public sealed partial class FgoFlowReader {
   ulong action=P(t.ListRoot,"questRewardItemAction"),manager,machine;if(action==0){VerifySnapshot();return true;}if(action!=expectedAction)throw new IOException("Map clear reward action was replaced");
   ulong state=MapClearRewardState(action,"QuestRewardItemAction",out manager,out machine);
   if(Object(state).Name!="StateNone"||N(manager,"m_state")!=0){VerifySnapshot();return false;}
-  ulong array=P(action,"itemLabelDispList");Object(array,"UILabel[]");var labels=Vector(array,checked((int)U(array+24)),4);
+  ulong array=P(action,"itemLabelDispList");Object(array,"UILabel[]");var labels=Vector(array,4);
   foreach(ulong label in labels){Object(label,"UILabel");if(ReadWidget(label,P(label,"panel"))!=null){VerifySnapshot();return false;}}
   VerifySnapshot();return true;
  }
@@ -72,7 +72,7 @@ public sealed partial class FgoFlowReader {
   if(P(closure,"<>4__this")!=list)throw new IOException("Foreign retired map item reward continuation");
   Object(touch,"ScreenTouchInformationComponent");Object(overlay,"UISprite");Object(prompt,"UISprite");
   if(P(touch,"overSp")!=overlay||new[]{touch,overlay,prompt}.Any(a=>P(a,"m_CachedPtr")!=0)||P(overlay,"panel")!=0||P(prompt,"panel")!=0)throw new IOException("Map item reward touch surfaces are not retired");
-  ulong array=P(action,"itemLabelDispList");Object(array,"UILabel[]");var current=Vector(array,checked((int)U(array+24)),4);
+  ulong array=P(action,"itemLabelDispList");Object(array,"UILabel[]");var current=Vector(array,4);
   if(labels==null||labels.Length<1||labels.Length>4||!current.SequenceEqual(labels))throw new IOException("Retired map item reward labels changed");
   foreach(ulong label in current){Object(label,"UILabel");if(P(label,"m_CachedPtr")!=0||P(label,"panel")!=0)throw new IOException("Map item reward label is not retired");}
  }
@@ -274,13 +274,13 @@ public sealed partial class FgoFlowReader {
  public sealed class MapNpcSupportSource {public ulong NpcMasterId,Follower,Leader;public Widget Surface;}
  ulong ValidateMapNpcSupportSource(ulong follower,ulong leader,ulong user,int servantId){
   Object(follower,"FollowerInfo");Object(leader,"ServantLeaderInfo");ulong leaders=P(follower,"eventUserSvtLeaderHash");Object(leaders,"ServantLeaderInfo[]");
-  if(!Vector(leaders,checked((int)U(leaders+24)),512).Contains(leader)||P(follower,"userId")!=user||P(leader,"userId")!=user||N(leader,"npcFlag")!=1||N(leader,"classId")!=0||N(leader,"supportDeckId")!=1)throw new IOException("Foreign prepared NPC source");
+  if(!Vector(leaders,512).Contains(leader)||P(follower,"userId")!=user||P(leader,"userId")!=user||N(leader,"npcFlag")!=1||N(leader,"classId")!=0||N(leader,"supportDeckId")!=1)throw new IOException("Foreign prepared NPC source");
   ulong svt=At(leader,"svtId"),master=P(follower,"npcFollowerSvtId");if((I(svt)^I(svt+4))!=servantId||servantId<=0||master==0||master>int.MaxValue)throw new IOException("Prepared NPC servant differs from selection");return master;
  }
  public MapNpcSupportSource ReadEventMapNpcSupportSource(ulong manager,ulong root,ulong row,int index,int sort,int questId,int phase,ulong follower,ulong leader,ulong user,int servantId){
   var w=ReadEventSupportDragSurface(manager,root,row,index,sort,questId,phase);
   if(!Flag(row,"isNpc")||P(row,"followerInfo")!=follower||P(row,"servantEntity")!=P(leader,"baseServantEntity"))throw new IOException("Foreign NPC selection row");
-  ulong master=ValidateMapNpcSupportSource(follower,leader,user,servantId);int followerIndex=N(row,"followerIndex");ulong array=P(follower,"eventUserSvtLeaderHash");var leaders=Vector(array,checked((int)U(array+24)),512);
+  ulong master=ValidateMapNpcSupportSource(follower,leader,user,servantId);int followerIndex=N(row,"followerIndex");ulong array=P(follower,"eventUserSvtLeaderHash");var leaders=Vector(array,512);
   if(followerIndex<0||followerIndex>=leaders.Length||leaders[followerIndex]!=leader||N(follower,"npcInitIdx")!=followerIndex||N(row,"followerClassId")!=8||N(row,"supportDeckId")!=0||Flag(row,"<IsGrandSupport>k__BackingField"))throw new IOException("NPC selection slot changed");
   VerifySnapshot();return new MapNpcSupportSource{NpcMasterId=master,Follower=follower,Leader=leader,Surface=w};
  }
@@ -293,12 +293,12 @@ public sealed partial class FgoFlowReader {
  void ValidateMapNpcPartySlot(ulong root,ulong row,ulong follower,ulong leader,ulong npcMasterId){
   Object(root,"PartyOrganizationRootComponent");Object(row,"PartyOrganizationListViewItem");Object(follower,"FollowerInfo");
   if(npcMasterId==0||P(follower,"npcFollowerSvtId")!=npcMasterId||P(root,"followerInfo")!=follower||N(root,"followerClassId")!=0||N(root,"followerGrandGraphId")!=0||!Flag(row,"isFollower")||P(row,"followerInfo")!=follower||N(row,"followerClassId")!=0||N(row,"followerGrandGraphId")!=0||P(row,"npcFollowerSvtId")!=0)throw new IOException("Prepared NPC party route differs from selection");
-  int index=N(row,"followerIndex");ulong source=P(follower,"eventUserSvtLeaderHash");Object(source,"ServantLeaderInfo[]");var leaders=Vector(source,checked((int)U(source+24)),512);
+  int index=N(row,"followerIndex");ulong source=P(follower,"eventUserSvtLeaderHash");Object(source,"ServantLeaderInfo[]");var leaders=Vector(source,512);
   if(index<0||index>=leaders.Length||leaders[index]!=leader||N(follower,"npcInitIdx")!=index)throw new IOException("Prepared NPC party slot differs from selection");
   // The party copies NPC data into canonical class 0. Its native servant
   // getter chooses user/event hash by quest return type; both branches must
   // resolve to this exact current leader, independent of the old UI objects.
-  ulong normal=P(follower,"userSvtLeaderHash");Object(normal,"ServantLeaderInfo[]");var aliases=Vector(normal,checked((int)U(normal+24)),512);
+  ulong normal=P(follower,"userSvtLeaderHash");Object(normal,"ServantLeaderInfo[]");var aliases=Vector(normal,512);
   if(index>=aliases.Length||aliases[index]!=leader)throw new IOException("Prepared NPC party source routes disagree");
   ulong entity=P(leader,"baseServantEntity");Object(entity,"ServantEntity");
   if(P(row,"<BaseServantEntity>k__BackingField")!=entity)throw new IOException("Prepared NPC row servant disagrees with source");
@@ -310,10 +310,10 @@ public sealed partial class FgoFlowReader {
   if(P(party,"setupInfo")!=P(setup.Root,"setupInfo"))throw new IOException("Foreign NPC support party");
   ulong follower=P(setup.Root,"followerInfo");Object(follower,"FollowerInfo");
   ulong restriction=P(setup.Root,"questRestrictionInfo");Object(restriction,"QuestRestrictionInfo");if(N(restriction,"questId")!=questId||N(restriction,"questPhase")!=phase)throw new IOException("Foreign NPC party restriction");
-  ulong array=P(party,"memberList");Object(array,"PartyOrganizationListViewItem[]");var members=Vector(array,checked((int)U(array+24)),6);if(members.Length!=6)throw new IOException("Unsupported NPC support party size");
+  ulong array=P(party,"memberList");Object(array,"PartyOrganizationListViewItem[]");var members=Vector(array,6);if(members.Length!=6)throw new IOException("Unsupported NPC support party size");
   var selected=new List<ulong>();foreach(ulong row in members){Object(row,"PartyOrganizationListViewItem");if(P(row,"setupInfo")!=P(setup.Root,"setupInfo")||P(row,"questRestrictionInfo")!=restriction)throw new IOException("Foreign NPC support member");if(Flag(row,"isFollower")){if(P(row,"followerInfo")!=follower)throw new IOException("Prepared NPC support differs from selection");selected.Add(row);}}
   if(selected.Count!=1)throw new IOException("Prepared NPC support is ambiguous");
-  int index=N(selected[0],"followerIndex");ulong leaderArray=P(follower,"eventUserSvtLeaderHash");Object(leaderArray,"ServantLeaderInfo[]");var leaders=Vector(leaderArray,checked((int)U(leaderArray+24)),512);if(index<0||index>=leaders.Length)throw new IOException("Invalid copied NPC source index");ulong leader=leaders[index];
+  int index=N(selected[0],"followerIndex");ulong leaderArray=P(follower,"eventUserSvtLeaderHash");Object(leaderArray,"ServantLeaderInfo[]");var leaders=Vector(leaderArray,512);if(index<0||index>=leaders.Length)throw new IOException("Invalid copied NPC source index");ulong leader=leaders[index];
   if(ValidateMapNpcSupportSource(follower,leader,user,servantId)!=npcMasterId)throw new IOException("Prepared NPC master differs from selection");
   ValidateMapNpcPartySlot(setup.Root,selected[0],follower,leader,npcMasterId);
   ValidateMapNpcCopiedStats(leader,level,npLevel,hp,atk,skillIds,skillLevels);
@@ -836,7 +836,7 @@ public sealed partial class FgoFlowReader {
    FlagId=N(dialog,"eventFlagId"),Index=N(dialog,"CurrentIndex"),BasePanel=P(dialog,"basePanel")};
   Object(result.BasePanel,"UIPanel");Live(result.BasePanel);
   ulong panelArray=P(dialog,"basePanelList");Object(panelArray,"UIPanel[]");
-  if(!Vector(panelArray,checked((int)U(panelArray+24)),32).Contains(result.BasePanel))throw new IOException("Foreign tutorial base panel");
+  if(!Vector(panelArray,32).Contains(result.BasePanel))throw new IOException("Foreign tutorial base panel");
   var pages=List(P(dialog,"ImagePageList"),32);result.PageCount=pages.Length;
   if(result.PageCount<1||result.Index<0||result.Index>=result.PageCount||pages.Distinct().Count()!=pages.Length)throw new IOException("Invalid map tutorial page");
   foreach(var page in pages){Object(page,"GameObject");Live(page);}result.Page=pages[result.Index];
@@ -854,7 +854,7 @@ public sealed partial class FgoFlowReader {
     Object(action,"EventMissionActionInfo");if(N(action,"missionId")!=result.MissionId||N(action,"missionProgressType")!=5||!actionIds.Add(N(action,"id")))throw new IOException("Foreign mission tutorial action");
    }
    if(actionIds.Count==0)throw new IOException("Mission tutorial has no owned actions");result.ActionIds=string.Join(",",actionIds.OrderBy(x=>x));
-   ulong assets=P(dialog,"assetsImageLoadList");Object(assets,"String[]");var names=Vector(assets,checked((int)U(assets+24)),2).Select(String).ToArray();
+   ulong assets=P(dialog,"assetsImageLoadList");Object(assets,"String[]");var names=Vector(assets,2).Select(String).ToArray();
    if(names.Length!=2||names[0]!="Tutorial/"+names[1]||!System.Text.RegularExpressions.Regex.IsMatch(names[1],@"^tutorial_[1-9][0-9]*$"))throw new IOException("Unsupported mission tutorial asset");
    result.ImageAsset=names[0];result.ImageId=int.Parse(names[1].Substring(9));
   }else{
@@ -1229,7 +1229,7 @@ public sealed partial class FgoFlowReader {
    spot.StateManager=P(address,"mFSM");Object(spot.StateManager,"CStateManager`1");spot.StateMachine=P(spot.StateManager,"m_fsm");Object(spot.StateMachine,"CFSM`1");
    if(P(spot.StateMachine,"that")!=address)throw new IOException("Foreign event map spot FSM");
    spot.CurrentState=P(spot.StateMachine,"m_current");int stateIndex=N(spot.StateManager,"m_state");ulong states=P(spot.StateManager,"m_state_table");
-   var stateTable=Vector(states,checked((int)U(states+24)),32);
+   var stateTable=Vector(states,32);
    if(stateIndex<0||stateIndex>=stateTable.Length||stateTable[stateIndex]!=spot.CurrentState)throw new IOException("Event map spot state changed");
    spot.State=spot.CurrentState==0?null:Object(spot.CurrentState).Name;
    int[] available=EventMapIntList(P(info,"availableQuestIdList"));var questIds=new HashSet<int>();

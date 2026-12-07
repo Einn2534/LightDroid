@@ -32,8 +32,18 @@ function Write-FgoNotificationState {
  param([string]$Path,$State)
  $parent=Split-Path $Path -Parent;[IO.Directory]::CreateDirectory($parent)|Out-Null
  $temp=$Path+'.'+[guid]::NewGuid().ToString('N')+'.tmp'
- [IO.File]::WriteAllText($temp,($State|ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
- [IO.File]::Move($temp,$Path,$true)
+ try{
+  [IO.File]::WriteAllText($temp,($State|ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
+  for($attempt=0;$attempt -lt 8;$attempt++){
+   try{[IO.File]::Move($temp,$Path,$true);return}
+   catch [IO.IOException],[UnauthorizedAccessException]{
+    if($attempt -ge 7){throw}
+    Start-Sleep -Milliseconds (40*($attempt+1))
+   }
+  }
+ }finally{
+  if(Test-Path -LiteralPath $temp){Remove-Item -LiteralPath $temp -Force -ErrorAction SilentlyContinue}
+ }
 }
 
 function Test-FgoNotificationAttemptBlocked {

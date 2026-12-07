@@ -8,47 +8,126 @@ public sealed partial class DeviceManager
         string id,
         StartDeviceRequest request,
         CancellationToken cancellationToken) =>
-        StartCoreAsync(id, request, forceColdBoot: false, cancellationToken);
+        StartCoreAsync(id, request, forceColdBoot: false, requireQueued: false, expectedQueuedMode: null, cancellationToken);
 
-    internal Task<OperationResult> StartForRecoveryAsync(
+    internal Task<OperationResult> StartIfQueuedAsync(
         string id,
+        EmulatorMode expectedMode,
+        CancellationToken cancellationToken) =>
+        StartCoreAsync(
+            id,
+            new StartDeviceRequest(expectedMode, QueueIfInsufficientMemory: false),
+            forceColdBoot: false,
+            requireQueued: true,
+            expectedQueuedMode: expectedMode,
+            cancellationToken);
+
+    internal Task<OperationResult> StartForRecoveryUnlockedAsync(
+        string canonicalDeviceId,
         EmulatorMode mode,
         bool forceColdBoot,
         CancellationToken cancellationToken) =>
-        StartCoreAsync(id, new StartDeviceRequest(mode, QueueIfInsufficientMemory: false), forceColdBoot, cancellationToken);
+        StartCoreUnlockedAsync(
+            canonicalDeviceId,
+            new StartDeviceRequest(mode, QueueIfInsufficientMemory: false),
+            forceColdBoot,
+            requireQueued: false,
+            expectedQueuedMode: null,
+            cancellationToken);
 
     private async Task<OperationResult> StartCoreAsync(
         string id,
         StartDeviceRequest request,
         bool forceColdBoot,
+        bool requireQueued,
+        EmulatorMode? expectedQueuedMode,
+        CancellationToken cancellationToken)
+    {
+        _toolchain.RequireReady();
+        var initialState = await _store.ReadAsync(cancellationToken);
+        var initialDevice = FindDevice(initialState, id);
+        if (initialDevice is null)
+        {
+            return new OperationResult(false, "not-found", "Device not found.");
+        }
+
+        var deviceGate = GetDeviceGate(initialDevice.Id);
+        await deviceGate.WaitAsync(cancellationToken);
+        try
+        {
+            return await StartCoreUnlockedAsync(
+                initialDevice.Id,
+                request,
+                forceColdBoot,
+                requireQueued,
+                expectedQueuedMode,
+                cancellationToken);
+        }
+        finally
+        {
+            deviceGate.Release();
+        }
+    }
+
+    private async Task<OperationResult> StartCoreUnlockedAsync(
+        string canonicalDeviceId,
+        StartDeviceRequest request,
+        bool forceColdBoot,
+        bool requireQueued,
+        EmulatorMode? expectedQueuedMode,
         CancellationToken cancellationToken)
     {
         while (true)
         {
             _toolchain.RequireReady();
-            await _gate.WaitAsync(cancellationToken);
-            try
+            var state = await _store.ReadAsync(cancellationToken);
+            var device = FindDevice(state, canonicalDeviceId);
+            if (device is null)
             {
-                var state = await _store.ReadAsync(cancellationToken);
-                var device = FindDevice(state, id);
-                if (device is null)
+                return new OperationResult(false, "not-found", "Device not found.");
+            }
+
+            var current = GetRuntime(state, device.Id);
+            if (requireQueued && (current.Status != DeviceStatus.Queued || current.RequestedMode != expectedQueuedMode))
+            {
+                return new OperationResult(true, "dequeued", "Device is no longer queued for start.", ToView(device, current));
+            }
+
+            if (current.Status is DeviceStatus.Running or DeviceStatus.Starting or DeviceStatus.Recovering)
+            {
+                var identity = await _targets.VerifyAsync(device, current, cancellationToken);
+                var existing = await TryReuseProcessAsync(device, current, identity, cancellationToken);
+                if (existing is not null)
                 {
-                    return new OperationResult(false, "not-found", "Device not found.");
+                    return existing;
                 }
 
-                var current = GetRuntime(state, device.Id);
-                if (current.Status is DeviceStatus.Running or DeviceStatus.Starting or DeviceStatus.Recovering)
-                {
-                    var identity = await _targets.VerifyAsync(device, current, cancellationToken);
-                    var existing = await TryReuseProcessAsync(device, current, identity, cancellationToken);
-                    if (existing is not null)
-                    {
-                        return existing;
-                    }
+                current = current.WithoutProcess(DeviceStatus.Stopped, "A stale runtime binding was cleared before restart.");
+                await SaveRuntimeAsync(current, cancellationToken);
+                await _audit.WriteAsync("device-stale-runtime-cleared", new { deviceId = device.Id, identity.Reason }, cancellationToken);
+            }
 
-                    current = current.WithoutProcess(DeviceStatus.Stopped, "A stale runtime binding was cleared before restart.");
-                    await SaveRuntimeAsync(current, cancellationToken);
-                    await _audit.WriteAsync("device-stale-runtime-cleared", new { deviceId = device.Id, identity.Reason }, cancellationToken);
+            // Hold the short-lived admission gate only for storage/memory checks, port allocation, and Starting reservation.
+            DeviceRuntime starting;
+            int port;
+            string serial;
+            await _admissionGate.WaitAsync(cancellationToken);
+            try
+            {
+                var storage = _storageAdmission.Evaluate(_toolchain.InstanceRoot);
+                if (!storage.Allowed)
+                {
+                    var storageMessage = storage.AvailableBytes is null
+                        ? "保存先の空き容量を取得できないため、端末を起動できません。"
+                        : "保存先の空き容量が10 GiB未満のため、端末を起動できません。";
+                    await _audit.WriteAsync("device-start-rejected", new
+                    {
+                        deviceId = device.Id,
+                        reason = storage.Reason,
+                        storage.AvailableBytes,
+                        storage.RequiredBytes
+                    }, cancellationToken);
+                    return new OperationResult(false, "rejected", storageMessage, ToView(device, current));
                 }
 
                 var admission = _admission.Evaluate(device.EffectiveMemoryMb);
@@ -57,18 +136,34 @@ public sealed partial class DeviceManager
                     return await HandleInsufficientMemoryAsync(device, current, request, admission, cancellationToken);
                 }
 
-                var result = await LaunchAndBootAsync(device, request.Mode, forceColdBoot, cancellationToken);
-                if (result is not null)
+                port = await _ports.AllocateAsync(cancellationToken);
+                serial = $"emulator-{port}";
+                var now = DateTimeOffset.UtcNow;
+                starting = new DeviceRuntime
                 {
-                    return result;
-                }
-                // Quick Boot failed. Release the gate, then recheck state and admission for the cold attempt.
-                forceColdBoot = true;
+                    DeviceId = device.Id,
+                    Status = DeviceStatus.Starting,
+                    RequestedMode = request.Mode,
+                    Serial = serial,
+                    ConsolePort = port,
+                    StartedAt = now,
+                    UpdatedAt = now
+                };
+                await SaveRuntimeAsync(starting, cancellationToken);
             }
             finally
             {
-                _gate.Release();
+                _admissionGate.Release();
             }
+
+            var result = await LaunchAndBootAsync(device, starting, request.Mode, port, serial, forceColdBoot, cancellationToken);
+            if (result is not null)
+            {
+                return result;
+            }
+            // Quick Boot failed; retry cold boot under the same deviceGate without allowing Stop to slip in between.
+            forceColdBoot = true;
+            requireQueued = false;
         }
     }
 
@@ -167,25 +262,13 @@ public sealed partial class DeviceManager
     // A null result requests the single cold retry after a persistent device fails to boot.
     private async Task<OperationResult?> LaunchAndBootAsync(
         DeviceDefinition device,
+        DeviceRuntime starting,
         EmulatorMode mode,
+        int port,
+        string serial,
         bool forceColdBoot,
         CancellationToken cancellationToken)
     {
-        var port = await _ports.AllocateAsync(cancellationToken);
-        var serial = $"emulator-{port}";
-        var now = DateTimeOffset.UtcNow;
-        var starting = new DeviceRuntime
-        {
-            DeviceId = device.Id,
-            Status = DeviceStatus.Starting,
-            RequestedMode = mode,
-            Serial = serial,
-            ConsolePort = port,
-            StartedAt = now,
-            UpdatedAt = now
-        };
-        await SaveRuntimeAsync(starting, cancellationToken);
-
         var logDirectory = Path.Combine(_options.DataRoot, "logs", "emulators", device.Id);
         var timestamp = DateTimeOffset.UtcNow.ToString("yyyyMMdd-HHmmssfff");
         StartedProcess started;
@@ -199,11 +282,11 @@ public sealed partial class DeviceManager
                 Path.Combine(logDirectory, $"{timestamp}.stderr.log"),
                 device.Id);
         }
-        catch (Exception exception) when (exception is InvalidOperationException or System.ComponentModel.Win32Exception)
+        catch (Exception exception)
         {
             var failed = starting.WithoutProcess(DeviceStatus.Failed, exception.Message);
             await SaveRuntimeAsync(failed, CancellationToken.None);
-            await _audit.WriteAsync("device-launch-failed", new { deviceId = device.Id, exception.Message }, cancellationToken);
+            await _audit.WriteAsync("device-launch-failed", new { deviceId = device.Id, exception.Message }, CancellationToken.None);
             return new OperationResult(false, "failed", "Emulator process could not be launched.", ToView(device, failed));
         }
 
@@ -220,7 +303,7 @@ public sealed partial class DeviceManager
             var boot = await WaitForBootAsync(serial, started.ProcessId, cancellationToken);
             if (!boot.Success)
             {
-                var retryCold = device.Kind == DeviceKind.Persistent && !forceColdBoot;
+                var retryCold = device.Kind == DeviceKind.Persistent && !forceColdBoot && !device.PreferColdBoot;
                 var ended = await EndBootAttemptAsync(starting,
                     retryCold ? DeviceStatus.Stopped : DeviceStatus.Failed,
                     retryCold ? $"Quick Boot failed; retrying this device with a cold boot: {boot.Message}" : boot.Message);
@@ -259,6 +342,11 @@ public sealed partial class DeviceManager
             await EndBootAttemptAsync(starting, DeviceStatus.Failed, "Boot was cancelled or exceeded its caller deadline.");
             throw;
         }
+        catch (Exception exception)
+        {
+            await EndBootAttemptAsync(starting, DeviceStatus.Failed, $"Boot failed unexpectedly: {exception.Message}");
+            throw;
+        }
 
         await _audit.WriteAsync("device-started", new
         {
@@ -269,7 +357,7 @@ public sealed partial class DeviceManager
             mode,
             device.Kind,
             forceColdBoot
-        }, cancellationToken);
+        }, CancellationToken.None);
         return new OperationResult(true, "started", "Device boot completed.", ToView(device, running));
     }
 
@@ -278,6 +366,7 @@ public sealed partial class DeviceManager
         if (_targets.IsExpectedHostProcess(starting))
         {
             _processes.KillProcessTree(starting.ProcessId!.Value);
+            _processes.KillChildrenOf(starting.ProcessId!.Value);
         }
         _jobObjects.TerminateAndRemove(starting.DeviceId);
         var ended = starting.WithoutProcess(status, reason);
@@ -336,8 +425,11 @@ public sealed partial class DeviceManager
                 return (false, "Emulator process exited before Android completed booting.");
             }
 
-            var remaining = deadline - DateTimeOffset.UtcNow;
-            var attemptTimeout = remaining < TimeSpan.FromSeconds(5) ? remaining : TimeSpan.FromSeconds(5);
+            if (!TryComputeAttemptTimeout(deadline, out var attemptTimeout))
+            {
+                break;
+            }
+
             var result = await _processes.RunAsync(
                 _toolchain.AdbPath,
                 AdbCommandFactory.ForSerial(serial, "shell", "getprop", "sys.boot_completed"),
@@ -346,11 +438,16 @@ public sealed partial class DeviceManager
                 cancellationToken);
             if (result.Success && string.Equals(result.StandardOutput.Trim(), "1", StringComparison.Ordinal))
             {
+                if (!TryComputeAttemptTimeout(deadline, out var animTimeout))
+                {
+                    break;
+                }
+
                 var animation = await _processes.RunAsync(
                     _toolchain.AdbPath,
                     AdbCommandFactory.ForSerial(serial, "shell", "getprop", "init.svc.bootanim"),
                     _toolchain.EnvironmentVariables(),
-                    attemptTimeout,
+                    animTimeout,
                     cancellationToken);
                 if (animation.Success && string.Equals(animation.StandardOutput.Trim(), "stopped", StringComparison.Ordinal))
                 {
@@ -360,11 +457,16 @@ public sealed partial class DeviceManager
                 // both sys.boot_completed and a resolvable HOME activity.
                 if (animation.Success && string.IsNullOrWhiteSpace(animation.StandardOutput))
                 {
+                    if (!TryComputeAttemptTimeout(deadline, out var homeTimeout))
+                    {
+                        break;
+                    }
+
                     var home = await _processes.RunAsync(
                         _toolchain.AdbPath,
                         AdbCommandFactory.ForSerial(serial, "shell", "cmd", "package", "resolve-activity",
                             "--brief", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.HOME"),
-                        _toolchain.EnvironmentVariables(), attemptTimeout, cancellationToken);
+                        _toolchain.EnvironmentVariables(), homeTimeout, cancellationToken);
                     if (home.Success && Regex.IsMatch(home.StandardOutput, @"[A-Za-z0-9_.]+/[A-Za-z0-9_.$]+"))
                     {
                         return (true, "boot-complete-without-animation");
@@ -372,10 +474,29 @@ public sealed partial class DeviceManager
                 }
             }
 
-            await Task.Delay(TimeSpan.FromSeconds(2), cancellationToken);
+            var delayRemaining = deadline - DateTimeOffset.UtcNow;
+            if (delayRemaining <= TimeSpan.Zero)
+            {
+                break;
+            }
+            var delay = delayRemaining < TimeSpan.FromSeconds(2) ? delayRemaining : TimeSpan.FromSeconds(2);
+            await Task.Delay(delay, cancellationToken);
         }
 
         return (false, $"Android boot timed out after {_options.BootTimeoutSeconds} seconds.");
+    }
+
+    private static bool TryComputeAttemptTimeout(DateTimeOffset deadline, out TimeSpan attemptTimeout)
+    {
+        var remaining = deadline - DateTimeOffset.UtcNow;
+        if (remaining <= TimeSpan.Zero)
+        {
+            attemptTimeout = TimeSpan.Zero;
+            return false;
+        }
+
+        attemptTimeout = remaining < TimeSpan.FromSeconds(5) ? remaining : TimeSpan.FromSeconds(5);
+        return true;
     }
 
     private async Task<(bool Success, string Message)> PrepareGuiDisplayAsync(

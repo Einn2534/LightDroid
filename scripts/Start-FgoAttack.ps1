@@ -27,7 +27,7 @@ function Tap([int]$X,[int]$Y,[string]$Name) {
  if($sent.Count -ne 1 -or $sent[0].outcome -ne 'success'){throw 'Tap failed; no retry'}
 }
 try{
- $locked=$mutex.WaitOne(0);if(-not $locked){throw 'Another FGO operation is running'}
+ try{$locked=$mutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$locked=$true};if(-not $locked){throw 'Another FGO operation is running'}
  $before=Read-Battle
  if($Preview){if($Selection){$keys=Resolve-FgoCardSelection $before $choices};$plan=Get-FgoAttackPlan $before $keys;@{status='preview';plan=$plan;environment=$before.environment;turn=$before.turn}|ConvertTo-Json -Depth 5;exit 0}
  $dir=Join-Path $repo ('artifacts/runtime/fgo-attack-actions/'+[guid]::NewGuid().ToString('N'));New-Item -ItemType Directory -Force $dir|Out-Null

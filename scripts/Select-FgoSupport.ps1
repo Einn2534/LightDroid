@@ -163,7 +163,7 @@ try {
  if ($Mlb -and -not ($equipmentNames.Count -or $EquipmentId.Count -or $equipmentPool.names.Count)) { throw 'Mlb は礼装の指定と組み合わせてください。' }
  $criteria=@{Servant=$Servant;ServantId=$ServantId;Equipment=$equipmentNames;EquipmentId=@($EquipmentId | Where-Object { $null -ne $_ });EquipmentAnyOf=$equipmentPool.names;MinEquipmentMatches=$equipmentPool.minimum;MasterName=$MasterName;MinLevel=$MinLevel;MinNpLevel=$MinNpLevel;Mlb=[bool]$Mlb}
  if($PSBoundParameters.ContainsKey('ExactLevel')){$criteria.ExactLevel=$ExactLevel}
- $mutex=[Threading.Mutex]::new($false,'Local\LightDroid-FgoSkill');$locked=$mutex.WaitOne(0)
+ $mutex=[Threading.Mutex]::new($false,'Local\LightDroid-FgoSkill');try{$locked=$mutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$locked=$true}
  if (-not $locked) { throw '別の FGO 操作が実行中です。' }
  $before=Wait-FgoSupportReady -Probe {Read-Support -AllowUnavailable} -CheckLimit {Check-SupportSearchLimit} -ReadinessTimeoutSeconds 60
  if($UseVisibleRowScroll -and $before.versionCode -ne 503){throw 'Visible-row support scrolling is verified only for build503'}

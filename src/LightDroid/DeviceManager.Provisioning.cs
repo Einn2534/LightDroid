@@ -8,44 +8,58 @@ public sealed partial class DeviceManager
         CreateDeviceRequest request,
         CancellationToken cancellationToken)
     {
+        if (request is null)
+        {
+            throw new LightDroidException("Device creation request body is required.");
+        }
+
         _toolchain.RequireSdkReady();
         ValidateCreateRequest(request);
-        await _gate.WaitAsync(cancellationToken);
+
+        await _admissionGate.WaitAsync(cancellationToken);
         try
         {
-            if (request.Kind == DeviceKind.Persistent)
+            var storage = _storageAdmission.Evaluate(_toolchain.InstanceRoot);
+            if (!storage.Allowed)
             {
-                var storage = _storageAdmission.Evaluate(_toolchain.InstanceRoot);
-                if (!storage.Allowed)
+                await _audit.WriteAsync("device-create-rejected", new
                 {
-                    await _audit.WriteAsync("device-create-rejected", new
-                    {
-                        reason = storage.Reason,
-                        storage.AvailableBytes,
-                        storage.RequiredBytes
-                    }, cancellationToken);
-                    throw new LightDroidException(
-                        storage.AvailableBytes is null
-                            ? "保存先の空き容量を取得できないため、端末を作成できません。"
-                            : "保存先の空き容量が10 GiB未満です。空きを確保してから端末を作成してください。",
-                        StatusCodes.Status507InsufficientStorage);
-                }
+                    reason = storage.Reason,
+                    storage.AvailableBytes,
+                    storage.RequiredBytes
+                }, cancellationToken);
+                throw new LightDroidException(
+                    storage.AvailableBytes is null
+                        ? "保存先の空き容量を取得できないため、端末を作成できません。"
+                        : "保存先の空き容量が10 GiB未満です。空きを確保してから端末を作成してください。",
+                    StatusCodes.Status507InsufficientStorage);
             }
+        }
+        finally
+        {
+            _admissionGate.Release();
+        }
 
-            var id = Guid.NewGuid().ToString("N");
-            var avdName = $"lightdroid-{id}";
-            var avdPath = _toolchain.GetAvdPath(id);
-            var memoryMb = request.MemoryMb ?? _options.DefaultDeviceMemoryMb;
-            var groups = (request.Groups ?? [])
-                .Select(item => item.Trim())
-                .Where(item => item.Length > 0)
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .Order(StringComparer.OrdinalIgnoreCase)
-                .ToArray();
-            var (agentToken, protectedAgentToken) = SecretProtector.CreateForDevice(id);
+        var id = Guid.NewGuid().ToString("N");
+        var avdName = $"lightdroid-{id}";
+        var avdPath = _toolchain.GetAvdPath(id);
+        var avdIniPath = Path.Combine(_toolchain.AvdHome, $"{avdName}.ini");
+        var memoryMb = request.MemoryMb ?? _options.DefaultDeviceMemoryMb;
+        var groups = (request.Groups ?? [])
+            .Where(item => item is not null)
+            .Select(item => item.Trim())
+            .Where(item => item.Length > 0)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Order(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+        var (agentToken, protectedAgentToken) = SecretProtector.CreateForDevice(id);
 
-            Directory.CreateDirectory(_toolchain.AvdHome);
-            Directory.CreateDirectory(_toolchain.InstanceRoot);
+        Directory.CreateDirectory(_toolchain.AvdHome);
+        Directory.CreateDirectory(_toolchain.InstanceRoot);
+
+        var committed = false;
+        try
+        {
             var result = await _processes.RunAsync(
                 "java.exe",
                 BuildAvdManagerArguments(avdName, avdPath),
@@ -61,7 +75,7 @@ public sealed partial class DeviceManager
                     result.ExitCode,
                     result.TimedOut,
                     result.StandardError
-                }, cancellationToken);
+                }, CancellationToken.None);
                 throw new LightDroidException(
                     $"AVD creation failed: {SafeMessage(result.StandardError, result.StandardOutput)}",
                     StatusCodes.Status502BadGateway);
@@ -78,7 +92,7 @@ public sealed partial class DeviceManager
                     deviceId = id,
                     stage = "configure-avd",
                     exception.Message
-                }, cancellationToken);
+                }, CancellationToken.None);
                 throw new LightDroidException(
                     $"AVD profile configuration failed: {exception.Message}",
                     StatusCodes.Status502BadGateway);
@@ -102,6 +116,8 @@ public sealed partial class DeviceManager
                 Devices = state.Devices.Append(definition).ToArray(),
                 Runtimes = WithRuntime(state, runtime)
             }, cancellationToken);
+            committed = true;
+
             await _audit.WriteAsync("device-created", new
             {
                 deviceId = id,
@@ -111,13 +127,43 @@ public sealed partial class DeviceManager
                 definition.EffectiveMemoryMb,
                 definition.Groups,
                 definition.AvdPath
-            }, cancellationToken);
+            }, CancellationToken.None);
 
             return new CreateDeviceResult(ToView(definition, runtime), agentToken);
         }
         finally
         {
-            _gate.Release();
+            if (!committed)
+            {
+                TryCleanupOrphanAvd(avdPath, avdIniPath);
+            }
+        }
+    }
+
+    private static void TryCleanupOrphanAvd(string avdPath, string avdIniPath)
+    {
+        try
+        {
+            if (File.Exists(avdIniPath))
+            {
+                File.Delete(avdIniPath);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"[DeviceManager] Failed to clean up orphan AVD ini '{avdIniPath}': {ex.Message}");
+        }
+
+        try
+        {
+            if (Directory.Exists(avdPath))
+            {
+                Directory.Delete(avdPath, recursive: true);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"[DeviceManager] Failed to clean up orphan AVD dir '{avdPath}': {ex.Message}");
         }
     }
 
@@ -184,13 +230,29 @@ public sealed partial class DeviceManager
         settings["showDeviceFrame"] = "no";
 
         var temporaryPath = configPath + ".lightdroid.tmp";
-        await File.WriteAllLinesAsync(
-            temporaryPath,
-            settings.OrderBy(item => item.Key, StringComparer.OrdinalIgnoreCase)
-                .Select(item => $"{item.Key}={item.Value}"),
-            new System.Text.UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
-            cancellationToken);
-        File.Move(temporaryPath, configPath, overwrite: true);
+        try
+        {
+            await File.WriteAllLinesAsync(
+                temporaryPath,
+                settings.OrderBy(item => item.Key, StringComparer.OrdinalIgnoreCase)
+                    .Select(item => $"{item.Key}={item.Value}"),
+                new System.Text.UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
+                cancellationToken);
+            File.Move(temporaryPath, configPath, overwrite: true);
+        }
+        finally
+        {
+            try
+            {
+                if (File.Exists(temporaryPath))
+                {
+                    File.Delete(temporaryPath);
+                }
+            }
+            catch
+            {
+            }
+        }
     }
 
     private static void ValidateCreateRequest(CreateDeviceRequest request)
@@ -207,7 +269,7 @@ public sealed partial class DeviceManager
 
         foreach (var group in request.Groups ?? [])
         {
-            if (!GroupNameRegex().IsMatch(group.Trim()))
+            if (group is null || !GroupNameRegex().IsMatch(group.Trim()))
             {
                 throw new LightDroidException("Group names may contain letters, numbers, spaces, underscore, dot, and hyphen only.");
             }

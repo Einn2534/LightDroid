@@ -15,6 +15,11 @@ public sealed class FleetService
         FleetStartRequest request,
         CancellationToken cancellationToken)
     {
+        if (request?.Target is null)
+        {
+            throw new LightDroidException("Fleet start target selector is required.");
+        }
+
         var targets = await ResolveAsync(request.Target, cancellationToken);
         var tasks = targets.Select(device => _devices.StartAsync(
             device.Id,
@@ -27,6 +32,11 @@ public sealed class FleetService
         FleetStopRequest request,
         CancellationToken cancellationToken)
     {
+        if (request?.Target is null)
+        {
+            throw new LightDroidException("Fleet stop target selector is required.");
+        }
+
         var targets = await ResolveAsync(request.Target, cancellationToken);
         return await Task.WhenAll(targets.Select(device => _devices.StopAsync(device.Id, cancellationToken)));
     }

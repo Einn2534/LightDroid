@@ -65,7 +65,7 @@ public sealed partial class FgoFlowReader {
   ulong party=P(setup.Root,"partyItem");Object(party,"PartyListViewItem");
   if(matsunaga&&scene.SceneState=="WaitQuest"){
    ulong menu=P(setup.Root,"partyListMenu");Object(menu,"PartyListMenu");ulong manager=P(menu,"partyListViewManager");Object(manager,"PartyListViewManager");ulong indicator=P(manager,"indicator");Object(indicator,"PartyListViewIndicator");
-   ulong array=P(setup.Root,"baseDeckItemList");Object(array,"PartyListViewItem[]");var decks=Vector(array,checked((int)U(array+24)),16);int index=N(indicator,"pageIndex");
+   ulong array=P(setup.Root,"baseDeckItemList");Object(array,"PartyListViewItem[]");var decks=Vector(array,16);int index=N(indicator,"pageIndex");
    if(decks.Length!=15||index<0||index>=15||!decks.SequenceEqual(List(P(manager,"itemList"),16))||P(indicator,"manager")!=manager||N(indicator,"pageMax")!=15)throw new IOException("Unsupported eighth-main visible party selection");
    party=P(manager,"centerItem");Object(party,"PartyListViewItem");if(party!=decks[index])throw new IOException("Eighth-main visible party is not centered");
   }
@@ -74,7 +74,7 @@ public sealed partial class FgoFlowReader {
   var result=new IoriPartyRequirement{Root=setup.Root,Setup=setup.Setup,QuestId=questId,Phase=phase,EventId=eventId,Restriction=restriction,Rule=rule,Party=party,Owner=owner,DeckId=P(party,"id"),Cost=N(party,"cost"),MaxCost=N(party,"maxCost")};
   if(owner==0||result.DeckId==0||result.Cost<0||result.MaxCost<1||result.MaxCost>500)throw new IOException("Invalid Iori party cost or owner");
   var owned=Entities(Master("userSvt","UserServantMaster"),20000).ToHashSet();ulong members=P(party,"memberList");Object(members,"PartyOrganizationListViewItem[]");
-  var rows=Vector(members,checked((int)U(members+24)),6);if(rows.Length!=6)throw new IOException("Unsupported Iori party size");
+  var rows=Vector(members,6);if(rows.Length!=6)throw new IOException("Unsupported Iori party size");
   for(int i=0;i<rows.Length;i++){
    ulong row=rows[i];Object(row,"PartyOrganizationListViewItem");
    if(P(row,"setupInfo")!=P(setup.Root,"setupInfo")||P(row,"questRestrictionInfo")!=restriction)throw new IOException("Foreign Iori party member");
@@ -132,7 +132,7 @@ public sealed partial class FgoFlowReader {
   ulong control=P(menu,"autoOrganizationButton");Object(control,"UICommonButton");Live(control);var events=List(P(control,"onClick"),16);
   if(events.Length!=1||Flag(control,"isPassive")||!Flag(control,"mInitDone")||N(control,"mState")!=0)throw new IOException("Iori automatic formation button is not ready");
   ValidateOwnedNoArgumentCallback(events[0],menu,"OnClickAutoOrganization");
-  ulong array=P(control,"tweenTargets");Object(array,"GameObject[]");var targets=Vector(array,checked((int)U(array+24)),8);
+  ulong array=P(control,"tweenTargets");Object(array,"GameObject[]");var targets=Vector(array,8);
   foreach(ulong go in targets){Object(go,"GameObject");Live(go);}
   var buttons=new List<Widget>();
   foreach(ulong a in candidates){

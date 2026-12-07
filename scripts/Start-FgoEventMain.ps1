@@ -962,7 +962,7 @@ function Event-Child([string]$Name,[string[]]$Arguments,[switch]$ReturnStopped,[
   if(-not $child.Start()){throw 'Event child did not start'}
   $output=$child.StandardOutput.ReadToEndAsync();$errors=$child.StandardError.ReadToEndAsync();$childWaitSeconds=Get-FgoEventSupportChildWaitSeconds $Name $settings $state.activeQuest;$deadline=[DateTimeOffset]::UtcNow.AddSeconds($childWaitSeconds)
   while(-not $child.WaitForExit(200)){Check-EventLimit;if([DateTimeOffset]::UtcNow -ge $deadline){throw "Event child timed out: $Name"}}
-  $raw=$output.GetAwaiter().GetResult();$stderr=$errors.GetAwaiter().GetResult();$raw|Set-Content -LiteralPath $path -Encoding utf8
+  $raw=if($output.Wait(3000)){$output.Result}else{''};$stderr=if($errors.Wait(3000)){$errors.Result}else{''};$raw|Set-Content -LiteralPath $path -Encoding utf8
   $stderr|Set-Content -LiteralPath ($path+'.stderr') -Encoding utf8
   $value=$raw|ConvertFrom-Json
   if($child.ExitCode -ne 0 -and -not (($ReturnStopped -and $value.status -eq 'stopped') -or ($ReturnUnavailable -and $value.status -eq 'unavailable') -or ($ReturnUnsent -and (Test-FgoEventSupportUnsent $value)) -or ($ReturnSupportNotSelected -and $Name -ceq 'Select-FgoSupport.ps1' -and (Test-FgoEventMapSupportZeroSelection $value)))){throw "Event child stopped: $Name; $($value.reason); see $path"}
@@ -999,6 +999,7 @@ try {
  if(-not $locked){throw 'Another FGO flow is running; event automation did not start'}
  if(-not $Inspect -and (Test-Path -LiteralPath $stopPath)){Remove-Item -LiteralPath $stopPath}
  if(-not $Inspect -and (Test-Path -LiteralPath $statePath)){
+  $preserveSavedState=$true
   $previous=Get-Content -LiteralPath $statePath -Raw|ConvertFrom-Json -AsHashtable
   if($previous.goldRecoveryId){
    if(-not $UseGoldApples -or $previous.goldRecoveryId -cne $GoldRecoveryId -or $previous.goldAppleLimit -ne $GoldAppleLimit){
@@ -1090,6 +1091,7 @@ try {
    if(-not ($settings.expectedMasterSkill -and $UseGoldApples)){throw 'Previous apple consumption requires inspection; no automatic retry'}
    if(-not $state.apRecoveryPending.originRun){$state.apRecoveryPending.originRun=$previous.evidence}
   }
+  $preserveSavedState=$false
  }
  if($settings.navigationType -ceq 'map' -and $state.pending.action -ceq 'battle-input-attempt' -and $state.pending.data.action -ceq 'CS3-L' -and (Test-FgoTenthIoriScope $settings.expectedEvent $state.activeQuest)){
   Set-FgoTenthIoriSkillOrigin $repo $settings.expectedEvent $state $previous.evidence

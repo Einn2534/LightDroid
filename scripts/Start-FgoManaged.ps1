@@ -33,7 +33,7 @@ function Post([string]$Path, [object]$Body, [int]$Timeout = 900) {
     return $response
 }
 try {
-    $locked = $mutex.WaitOne(0)
+    try { $locked = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $locked = $true }
     if (-not $locked) { throw 'Another FGO launcher is already starting this device.' }
     $provision = Get-Content -LiteralPath (Join-Path $root 'provision.json') -Raw | ConvertFrom-Json
     $avdPath = Join-Path $root "instances/$id"

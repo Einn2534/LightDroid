@@ -9,7 +9,7 @@ $ErrorActionPreference='Stop';$repo=Split-Path $PSScriptRoot -Parent
 $ctx=$null;$locked=$false;$tapCount=0;$dir=$null
 $mutex=[Threading.Mutex]::new($false,'Local\LightDroid-FgoSkill')
 try{
- $locked=$mutex.WaitOne(0);if(-not $locked){throw 'Another FGO operation is running'}
+ try{$locked=$mutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$locked=$true};if(-not $locked){throw 'Another FGO operation is running'}
  $ctx=New-FgoAutomationContext $repo -InspectRuntime
  $owners=if($ctx.owners){@($ctx.owners)}elseif($ctx.environment){@($ctx.environment)}else{@()}
  $results=@(foreach($owner in $owners){try{$s=$ctx.session.Reader.ReadResultNavigation([ulong]$owner);if($s.Status -eq 'matched'){$s}}catch{}})

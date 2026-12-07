@@ -23,7 +23,7 @@ public sealed partial class FgoFlowReader {
   var games=Entities(Master("userGame","UserGameMaster"),2);if(games.Length!=1)throw new IOException("Tenth Iori user ambiguous");Object(games[0],"UserGameEntity");ulong owner=P(games[0],"userId");
   var result=new TenthIoriParty{Root=setup.Root,Setup=setup.Setup,Restriction=restriction,Rule=rule,Party=party,Owner=owner,DeckId=80632,QuestId=94162310,Phase=4,EventId=80632,MenuKind=7,Cost=N(party,"cost"),MaxCost=N(party,"maxCost")};
   if(owner==0||result.Cost<0||result.MaxCost<1||result.MaxCost>500)throw new IOException("Invalid tenth Iori owner or cost");
-  var owned=Entities(Master("userSvt","UserServantMaster"),20000).ToHashSet();ulong array=P(party,"memberList");Object(array,"PartyOrganizationListViewItem[]");var rows=Vector(array,checked((int)U(array+24)),6);if(rows.Length!=6)throw new IOException("Tenth Iori party size changed");
+  var owned=Entities(Master("userSvt","UserServantMaster"),20000).ToHashSet();ulong array=P(party,"memberList");Object(array,"PartyOrganizationListViewItem[]");var rows=Vector(array,6);if(rows.Length!=6)throw new IOException("Tenth Iori party size changed");
   int followers=0;
   for(int i=0;i<rows.Length;i++){
    ulong row=rows[i];Object(row,"PartyOrganizationListViewItem");if(P(row,"setupInfo")!=P(setup.Root,"setupInfo")||P(row,"questRestrictionInfo")!=restriction)throw new IOException("Foreign tenth Iori member model");

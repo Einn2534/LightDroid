@@ -37,9 +37,9 @@ public sealed partial class FgoFlowReader {
  ulong ValidatePointNpcDeckSlot(ulong restriction,PointNpcMember member){
   ulong row=member.Row,follower=member.Follower;
   if(member.Position!=1||member.Entity!=0||!member.IsFollower||member.IsFixNpc||member.NpcMasterId!=94164005||member.ServantId!=105100||!Flag(row,"isMyServantOrNpcRestriction")||N(row,"followerClassId")!=0||N(row,"followerGrandGraphId")!=0||N(row,"followerIndex")!=0)throw new IOException("Unsupported point NPC event-deck slot");
-  Object(follower,"FollowerInfo");ulong array=P(restriction,"deckNpcInfoList");Object(array,"FollowerInfo[]");var sources=Vector(array,checked((int)U(array+24)),16);
+  Object(follower,"FollowerInfo");ulong array=P(restriction,"deckNpcInfoList");Object(array,"FollowerInfo[]");var sources=Vector(array,16);
   if(sources.Length!=6||sources[1]!=follower||sources.Where((value,index)=>index!=1).Any(value=>value!=0)||P(follower,"npcFollowerSvtId")!=member.NpcMasterId||N(follower,"npcInitIdx")!=0||P(follower,"userId")!=1000)throw new IOException("Foreign point NPC restriction source");
-  ulong eventArray=P(follower,"eventUserSvtLeaderHash"),normalArray=P(follower,"userSvtLeaderHash");Object(eventArray,"ServantLeaderInfo[]");Object(normalArray,"ServantLeaderInfo[]");var events=Vector(eventArray,checked((int)U(eventArray+24)),512);var normal=Vector(normalArray,checked((int)U(normalArray+24)),512);
+  ulong eventArray=P(follower,"eventUserSvtLeaderHash"),normalArray=P(follower,"userSvtLeaderHash");Object(eventArray,"ServantLeaderInfo[]");Object(normalArray,"ServantLeaderInfo[]");var events=Vector(eventArray,512);var normal=Vector(normalArray,512);
   if(events.Length==0||normal.Length==0||events[0]==0||normal[0]!=events[0])throw new IOException("Point NPC source routes disagree");ulong leader=events[0];
   if(ValidateMapNpcSupportSource(follower,leader,1000,105100)!=94164005||P(leader,"baseServantEntity")!=member.Base)throw new IOException("Point NPC slot differs from restriction leader");
   return leader;
@@ -61,7 +61,7 @@ public sealed partial class FgoFlowReader {
   ulong party;
   if(scene.SceneState=="WaitQuest"){
    var items=List(P(manager,"itemList"),8);if(items.Length!=1)throw new IOException("Ambiguous point NPC event deck");party=items[0];
-   ulong array=P(root,"baseDeckItemList");Object(array,"PartyListViewItem[]");var decks=Vector(array,checked((int)U(array+24)),8);
+   ulong array=P(root,"baseDeckItemList");Object(array,"PartyListViewItem[]");var decks=Vector(array,8);
    if(decks.Length!=1||decks[0]!=party||N(root,"selectPartyNum")!=0)throw new IOException("Point NPC event deck selection changed");
   }else{
    ulong organization=P(root,"partyOrganizationMenu");Object(organization,"PartyOrganizationMenu");Live(organization);party=P(organization,"partyItem");
@@ -74,7 +74,7 @@ public sealed partial class FgoFlowReader {
   var result=new PointNpcParty{Root=root,Setup=setup.Setup,EventSetup=eventSetup,BattleEventSetup=battleEvent,Restriction=restriction,Menu=menu,Manager=manager,Party=party,Owner=owner,DeckId=P(party,"id"),QuestId=94164003,Phase=1,EventId=80639,
    Cost=N(party,"cost"),MaxCost=N(party,"maxCost"),FixedRule=P(restriction,"fixedMyServantPositionRestrictionEntity"),CountRule=P(restriction,"servantNumRestrictionEntity"),NpcRule=List(P(restriction,"myServantOrNpcRestrictionEntityList"),8)[0]};
   if(result.Cost<0||result.MaxCost<1||result.MaxCost>500)throw new IOException("Unsupported point NPC party cost");
-  var owned=Entities(Master("userSvt","UserServantMaster"),20000).ToHashSet();ulong rowsArray=P(party,"memberList");Object(rowsArray,"PartyOrganizationListViewItem[]");var rows=Vector(rowsArray,checked((int)U(rowsArray+24)),6);
+  var owned=Entities(Master("userSvt","UserServantMaster"),20000).ToHashSet();ulong rowsArray=P(party,"memberList");Object(rowsArray,"PartyOrganizationListViewItem[]");var rows=Vector(rowsArray,6);
   if(rows.Length!=6)throw new IOException("Unsupported point NPC party size");
   for(int i=0;i<rows.Length;i++){
    ulong row=rows[i];Object(row,"PartyOrganizationListViewItem");
@@ -99,7 +99,7 @@ public sealed partial class FgoFlowReader {
   if(events.Length!=1||Flag(control,"isPassive")||!Flag(control,"mInitDone")||N(control,"mState")!=0)throw new IOException("Point NPC automatic formation control is not ready");
   ValidateOwnedNoArgumentCallback(events[0],party.Menu,"OnClickAutoOrganization");
   ulong callback=P(party.Menu,"callbackFunc");Object(callback,"CallbackFunc");if(P(callback,"m_target")!=party.Root)throw new IOException("Foreign point NPC auto-entry continuation");
-  ulong targets=P(control,"tweenTargets");Object(targets,"GameObject[]");var objects=Vector(targets,checked((int)U(targets+24)),8);var buttons=new List<Widget>();
+  ulong targets=P(control,"tweenTargets");Object(targets,"GameObject[]");var objects=Vector(targets,8);var buttons=new List<Widget>();
   foreach(ulong candidate in candidates){Object(candidate,"UISprite");Live(candidate);if(!objects.Contains(P(candidate,"mGo")))continue;var widget=ReadWidget(candidate,P(candidate,"panel"));if(widget!=null&&widget.FullyVisible&&widget.CenterVisible&&widget.GeometrySupportsInput&&widget.Text=="buttontxt_formation_20")buttons.Add(widget);}
   if(buttons.Count!=1)throw new IOException("Owned point NPC automatic formation control is ambiguous");
   VerifySnapshot();return new PointNpcControl{Party=party,Callback=callback,Control=control,ClickEvent=events[0],Button=buttons[0],Kind="auto-open"};
@@ -112,7 +112,7 @@ public sealed partial class FgoFlowReader {
   ulong callback=P(menu,"callbackFunc");Object(callback,"CallbackFunc");if(P(callback,"m_target")!=party.Root)throw new IOException("Foreign point NPC proposal continuation");
   ulong control=P(menu,"partyDecideButton");Object(control,"UICommonButton");Live(control);var events=List(P(control,"onClick"),16);
   if(events.Length!=1||Flag(control,"isPassive")||!Flag(control,"mInitDone")||N(control,"mState")!=0)throw new IOException("Point NPC proposal confirmation is disabled");ValidateOwnedNoArgumentCallback(events[0],menu,"OnClickDecide");
-  ulong targets=P(control,"tweenTargets");Object(targets,"GameObject[]");var objects=Vector(targets,checked((int)U(targets+24)),8);var buttons=new List<Widget>();
+  ulong targets=P(control,"tweenTargets");Object(targets,"GameObject[]");var objects=Vector(targets,8);var buttons=new List<Widget>();
   foreach(ulong candidate in candidates){Object(candidate,"UISprite");Live(candidate);if(!objects.Contains(P(candidate,"mGo")))continue;var widget=ReadWidget(candidate,P(candidate,"panel"));if(widget!=null&&widget.FullyVisible&&widget.CenterVisible&&widget.GeometrySupportsInput&&widget.Text=="buttontxt_formation_05")buttons.Add(widget);}
   if(buttons.Count!=1)throw new IOException("Owned point NPC proposal control is ambiguous");
   VerifySnapshot();return new PointNpcControl{Party=party,Dialog=menu,Callback=callback,Control=control,ClickEvent=events[0],Button=buttons[0],Kind="proposal-accept"};

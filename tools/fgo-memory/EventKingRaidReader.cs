@@ -38,7 +38,7 @@ public sealed partial class FgoFlowReader {
   var followers=party.Members.Where(x=>x.Position<3&&x.Follower).ToArray();if(followers.Length!=1)throw new IOException("King raid frontline support is ambiguous");
   ulong follower=P(followers[0].Row,"followerInfo");Object(follower,"FollowerInfo");
   if(follower!=expectedFollower||P(follower,"userId")!=expectedUser||N(follower,"npcFollowerSvtId")!=0||Flag(follower,"isMySvtOrNpc")||Flag(follower,"isFixedNpc"))throw new IOException("King raid support owner or NPC status changed");
-  ulong array=P(follower,source);Object(array,"ServantLeaderInfo[]");if(U(array+16)!=0)throw new IOException("King raid support array is not a vector");var leaders=Vector(array,checked((int)U(array+24)),512);
+  ulong array=P(follower,source);Object(array,"ServantLeaderInfo[]");if(U(array+16)!=0)throw new IOException("King raid support array is not a vector");var leaders=Vector(array,512);
   if(leaders.Count(x=>x==expectedLeader)!=1)throw new IOException("Selected king raid support leader is absent");
   ulong leader=expectedLeader;Object(leader,"ServantLeaderInfo");ulong svt=At(leader,"svtId");int id=I(svt)^I(svt+4),level=N(leader,"lv");
   if(P(leader,"userId")!=expectedUser||id!=700600||level!=120||N(leader,"classId")!=7||N(leader,"supportDeckId")!=supportDeck||N(leader,"npcFlag")!=0)throw new IOException("Prepared support is not selected friend Kintoki120");

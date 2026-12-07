@@ -87,7 +87,7 @@ function Resume-RepeatWithApRecovery {
  Open-FgoMemoryQuest $ctx -StopAt Support -QuestName $QuestName -QuestId $quest.id -RequireQuestList @recoveryArgs
 }
 try{
- $locked=$mutex.WaitOne(0);if(-not $locked){throw 'Another memory flow is running'}
+ try{$locked=$mutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$locked=$true};if(-not $locked){throw 'Another memory flow is running'}
  Start-FgoFlowLap $timing 'login' 'アプリ起動＆ログイン・ダイアログ解除'
  if(-not $SkipLaunch -or $ForceRestart){
   $stage='app-start';$appStart.status='starting'

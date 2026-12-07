@@ -21,7 +21,6 @@ public sealed class EmulatorWindowManager
 {
     private const uint SpiGetWorkArea = 0x0030;
     private const int SwRestore = 9;
-    private const uint SwpNoActivate = 0x0010;
     private const uint SwpShowWindow = 0x0040;
     private static readonly nint HwndTopMost = new(-1);
     public static string LastDesktopDiag { get; private set; } = "";
@@ -58,7 +57,7 @@ public sealed class EmulatorWindowManager
         var results = new List<EmulatorWindowPlacement>(targets.Length);
         Rect workArea = default;
 
-        ExecuteOnInteractiveDesktop(() =>
+        await ExecuteOnInteractiveDesktopAsync(() =>
         {
             if (!SystemParametersInfo(SpiGetWorkArea, 0, out workArea, 0))
             {
@@ -68,7 +67,6 @@ public sealed class EmulatorWindowManager
             }
 
             var windows = EnumerateVisibleWindows();
-            Console.WriteLine($"[WindowManager] WorkArea: {workArea.Left},{workArea.Top} -> {workArea.Right},{workArea.Bottom}. Found {windows.Count} total windows.");
             var width = workArea.Right - workArea.Left;
             var height = workArea.Bottom - workArea.Top;
             var columns = targets.Length switch
@@ -87,14 +85,6 @@ public sealed class EmulatorWindowManager
                 cancellationToken.ThrowIfCancellationRequested();
                 var target = targets[index];
                 var expectedTitle = $"Android Emulator - {target.Device.AvdName}:{target.Runtime.ConsolePort}";
-                Console.WriteLine($"[WindowManager] Target {index}: DeviceId={target.Device.Id}, expectedTitle='{expectedTitle}', AvdName='{target.Device.AvdName}', Port={target.Runtime.ConsolePort}");
-                foreach (var w in windows)
-                {
-                    if (w.Title.Contains("Emulator", StringComparison.OrdinalIgnoreCase) || w.Title.Contains("lightdroid", StringComparison.OrdinalIgnoreCase))
-                    {
-                        Console.WriteLine($"[WindowManager] Detected candidate window: '{w.Title}' HWND={w.Handle} PID={w.ProcessId}");
-                    }
-                }
 
                 var matches = windows
                     .Where(window => string.Equals(window.Title, expectedTitle, StringComparison.OrdinalIgnoreCase) ||
@@ -108,7 +98,6 @@ public sealed class EmulatorWindowManager
                         matches = exact;
                     }
                 }
-                Console.WriteLine($"[WindowManager] Matches count: {matches.Length}");
 
                 if (matches.Length != 1)
                 {
@@ -201,6 +190,11 @@ public sealed class EmulatorWindowManager
         var windows = new List<WindowInfo>();
         _ = EnumWindows((handle, parameter) =>
         {
+            if (!IsWindowVisible(handle))
+            {
+                return true;
+            }
+
             var length = GetWindowTextLength(handle);
             if (length <= 0)
             {
@@ -305,7 +299,7 @@ public sealed class EmulatorWindowManager
         }
     }
 
-    private static void ExecuteOnInteractiveDesktop(Action action)
+    private static async Task ExecuteOnInteractiveDesktopAsync(Action action)
     {
         if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
@@ -313,7 +307,6 @@ public sealed class EmulatorWindowManager
             return;
         }
 
-        Exception? error = null;
         var hDesk = OpenDesktop("Default", 0, false, 0x01FF);
         if (hDesk == nint.Zero)
         {
@@ -324,41 +317,53 @@ public sealed class EmulatorWindowManager
             hDesk = OpenDesktop("Default", 0, false, 0x0001 /* DESKTOP_READOBJECTS */ | 0x0080 /* DESKTOP_WRITEOBJECTS */);
         }
         var errOpen = Marshal.GetLastPInvokeError();
-        var okSet = false;
-        var errSet = 0;
+        if (hDesk == nint.Zero)
+        {
+            LastDesktopDiag = $"hDesk=0, errOpen={errOpen}, okSet=false, errSet=0";
+            throw new LightDroidException(
+                $"Interactive desktop could not be opened (Win32 error {errOpen}).",
+                StatusCodes.Status500InternalServerError);
+        }
 
+        var tcs = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var thread = new Thread(() =>
         {
             try
             {
-                if (hDesk != nint.Zero)
+                var okSet = SetThreadDesktop(hDesk);
+                var errSet = Marshal.GetLastPInvokeError();
+                LastDesktopDiag = $"hDesk={hDesk}, errOpen={errOpen}, okSet={okSet}, errSet={errSet}";
+                if (!okSet)
                 {
-                    okSet = SetThreadDesktop(hDesk);
-                    errSet = Marshal.GetLastPInvokeError();
+                    tcs.TrySetException(new LightDroidException(
+                        $"Thread could not attach to interactive desktop (Win32 error {errSet}).",
+                        StatusCodes.Status500InternalServerError));
+                    return;
                 }
 
-                LastDesktopDiag = $"hDesk={hDesk}, errOpen={errOpen}, okSet={okSet}, errSet={errSet}";
                 action();
+                tcs.TrySetResult();
             }
             catch (Exception exception)
             {
-                error = exception;
-            }
-            finally
-            {
-                if (hDesk != nint.Zero)
-                {
-                    _ = CloseDesktop(hDesk);
-                }
+                tcs.TrySetException(exception);
             }
         });
         thread.SetApartmentState(ApartmentState.MTA);
-        thread.Start();
-        thread.Join();
 
-        if (error is not null)
+        try
         {
-            throw error;
+            thread.Start();
+            await tcs.Task;
+        }
+        finally
+        {
+            // CloseDesktop fails with ERROR_BUSY if called while a thread is still bound to hDesk.
+            if (thread.IsAlive)
+            {
+                await Task.Run(() => thread.Join(TimeSpan.FromSeconds(5)));
+            }
+            _ = CloseDesktop(hDesk);
         }
     }
 

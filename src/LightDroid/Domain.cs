@@ -21,6 +21,7 @@ public enum DeviceStatus
     Queued,
     Starting,
     Running,
+    Stopping,
     Unhealthy,
     Recovering,
     Failed
@@ -72,7 +73,8 @@ public sealed record DeviceRuntime
 
 public sealed record LightDroidState
 {
-    public int SchemaVersion { get; init; } = 1;
+    public const int CurrentSchemaVersion = 1;
+    public int SchemaVersion { get; init; } = CurrentSchemaVersion;
     public IReadOnlyList<DeviceDefinition> Devices { get; init; } = [];
     public IReadOnlyDictionary<string, DeviceRuntime> Runtimes { get; init; } =
         new Dictionary<string, DeviceRuntime>(StringComparer.OrdinalIgnoreCase);
@@ -115,7 +117,10 @@ public sealed record TargetSelector(IReadOnlyList<string>? DeviceIds = null, str
 {
     internal IReadOnlyList<DeviceDefinition> Match(LightDroidState state)
     {
-        var ids = (DeviceIds ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var ids = (DeviceIds ?? [])
+            .Where(id => !string.IsNullOrWhiteSpace(id))
+            .Select(id => id.Trim())
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
         var hasGroup = !string.IsNullOrWhiteSpace(Group);
         if ((All && hasGroup) || (ids.Count > 0 && (All || hasGroup)))
         {
@@ -214,15 +219,25 @@ public sealed class LightDroidOptions
     public int EmulatorOverheadMb { get; set; } = 768;
     [Range(2048, int.MaxValue)]
     public int MinimumCommitReserveMb { get; set; } = 2048;
+    [Range(1536, 8192)]
     public int DefaultDeviceMemoryMb { get; set; } = 2048;
+    [Range(1, 3600)]
     public int QueuePollSeconds { get; set; } = 5;
+    [Range(10, 3600)]
     public int BootTimeoutSeconds { get; set; } = 360;
+    [Range(1, 600)]
     public int CommandTimeoutSeconds { get; set; } = 30;
-    public int RecoveryDeadlineSeconds { get; set; } = 60;
+    [Range(10, 3600)]
+    public int RecoveryDeadlineSeconds { get; set; } = 180;
+    [Range(1, 32)]
     public int AutomationParallelism { get; set; } = 4;
+    [Range(1, 8)]
     public int OcrWorkerCount { get; set; } = 2;
+    [Range(1, 1024)]
     public int OcrQueueCapacity { get; set; } = 32;
+    [Range(1, 120)]
     public int OcrTimeoutSeconds { get; set; } = 20;
+    public bool RequireManagementAuth { get; set; }
 
     public void ApplyDefaults()
     {

@@ -36,7 +36,7 @@ public sealed partial class FgoFlowReader {
   if(!SupportedPartyArrowComponents(components.Select(x=>x.Type).ToArray()))throw new IOException("Unsupported native party arrow components");
   ulong control=components.Single(x=>x.Type=="UICommonButton").Managed;Live(control);var events=List(P(control,"onClick"),8);if(events.Length!=1||Flag(control,"isPassive")||!Flag(control,"mInitDone")||N(control,"mState")!=0)throw new IOException("Owned party arrow is not ready");
   ValidateOwnedNoArgumentCallback(events[0],party.Indicator,direction==1?"OnClickRight":"OnClickLeft");
-  ulong targets=P(control,"tweenTargets");Object(targets,"GameObject[]");if(!Vector(targets,checked((int)U(targets+24)),8).SequenceEqual(new[]{go}))throw new IOException("Foreign party arrow tween target");
+  ulong targets=P(control,"tweenTargets");Object(targets,"GameObject[]");if(!Vector(targets,8).SequenceEqual(new[]{go}))throw new IOException("Foreign party arrow tween target");
   ulong colliderAddress=components.Single(x=>x.Managed==0||x.Type=="BoxCollider").Native;
   var collider=Floats(colliderAddress+96,6);if(!collider.SequenceEqual(new float[]{0,0,0,32,54,0}))throw new IOException("Unsupported native party arrow collider");
   ulong transform=components.Single(x=>x.Type=="Transform").Native;var rotation=Floats(transform+56,4);var scale=Floats(transform+84,3);
@@ -69,7 +69,7 @@ public sealed partial class FgoFlowReader {
   if(N(restriction,"eventDeckNum")!=0||N(restriction,"servantNumMax")!=0)throw new IOException("Unsupported routed formation limits");
   bool restrictionReady=true;if(restricted){var required=ReadEventMapIoriParty(questId,phase,80639);if(required==null)throw new IOException("Unverified starting restriction");restrictionReady=required.Ready;}
   ulong manager=P(menu,"partyListViewManager");Object(manager,"PartyListViewManager");Live(manager);
-  ulong arr=P(root,"baseDeckItemList");Object(arr,"PartyListViewItem[]");var decks=Vector(arr,checked((int)U(arr+24)),32);var items=List(P(manager,"itemList"),32);
+  ulong arr=P(root,"baseDeckItemList");Object(arr,"PartyListViewItem[]");var decks=Vector(arr,32);var items=List(P(manager,"itemList"),32);
   int committed=N(root,"selectPartyNum");ulong committedParty=party;
   if(decks.Length!=15||!decks.SequenceEqual(items)||committed<0||committed>=decks.Length||decks.Distinct().Count()!=decks.Length)throw new IOException("Routed party numbering is ambiguous");
   ulong indicator=P(manager,"indicator");Object(indicator,"PartyListViewIndicator");Live(indicator);
@@ -85,11 +85,11 @@ public sealed partial class FgoFlowReader {
   var games=Entities(Master("userGame","UserGameMaster"),2);if(games.Length!=1)throw new IOException("Routed party owner is ambiguous");Object(games[0],"UserGameEntity");ulong owner=P(games[0],"userId");
   var result=new EventPartyRoute{Root=root,Setup=setup.Setup,Restriction=restriction,Menu=menu,Manager=manager,Indicator=indicator,Party=party,CommittedParty=committedParty,DeckId=P(party,"id"),Owner=owner,QuestId=questId,Phase=phase,PartyNumber=selected+1,CommittedPartyNumber=committed+1,Restricted=restricted,Cost=N(party,"cost"),MaxCost=N(party,"maxCost")};
   if(owner==0||result.DeckId==0||result.Cost<0||result.MaxCost<1||result.MaxCost>500)throw new IOException("Invalid routed party owner or cost");
-  var owned=Entities(Master("userSvt","UserServantMaster"),20000).ToHashSet();ulong members=P(party,"memberList");Object(members,"PartyOrganizationListViewItem[]");var rows=Vector(members,checked((int)U(members+24)),6);if(rows.Length!=6)throw new IOException("Unsupported routed party size");
+  var owned=Entities(Master("userSvt","UserServantMaster"),20000).ToHashSet();ulong members=P(party,"memberList");Object(members,"PartyOrganizationListViewItem[]");var rows=Vector(members,6);if(rows.Length!=6)throw new IOException("Unsupported routed party size");
   ulong[] preparedRows=null;
   if(preparedCopy){
    ulong array=P(committedParty,"memberList");Object(array,"PartyOrganizationListViewItem[]");
-   preparedRows=Vector(array,checked((int)U(array+24)),6);
+   preparedRows=Vector(array,6);
    if(preparedRows.Length!=rows.Length)throw new IOException("The prepared copy has a different party size");
   }
   for(int i=0;i<6;i++){

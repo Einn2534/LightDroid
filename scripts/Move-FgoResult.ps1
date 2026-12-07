@@ -18,7 +18,7 @@ function Screenshot($s,[string]$Name){
  $png=[IO.File]::ReadAllBytes($path);if($png.Length -lt 24 -or [Convert]::ToHexString($png[0..7]) -ne '89504E470D0A1A0A' -or [Convert]::ToHexString($png[16..23]) -ne '00000500000002D0'){throw 'Result navigation requires 1280x720 PNG'}
 }
 try{
- $locked=$mutex.WaitOne(0);if(-not $locked){throw 'Another FGO operation is running'}
+ try{$locked=$mutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$locked=$true};if(-not $locked){throw 'Another FGO operation is running'}
  $deadline=[DateTimeOffset]::Now.AddSeconds($WaitSeconds);$before=$null
  do{
   $s=Read-Screen

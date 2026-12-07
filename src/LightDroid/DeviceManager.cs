@@ -1,10 +1,12 @@
 using Microsoft.Extensions.Options;
+using System.Collections.Concurrent;
 
 namespace LightDroid;
 
 public sealed partial class DeviceManager
 {
-    private readonly SemaphoreSlim _gate = new(1, 1);
+    private readonly SemaphoreSlim _admissionGate = new(1, 1);
+    private readonly ConcurrentDictionary<string, SemaphoreSlim> _deviceGates = new(StringComparer.OrdinalIgnoreCase);
     private readonly StateStore _store;
     private readonly JsonlAuditLog _audit;
     private readonly ProcessRunner _processes;
@@ -40,6 +42,9 @@ public sealed partial class DeviceManager
         _options = options.Value;
     }
 
+    internal SemaphoreSlim GetDeviceGate(string canonicalDeviceId) =>
+        _deviceGates.GetOrAdd(canonicalDeviceId, _ => new SemaphoreSlim(1, 1));
+
     public async Task<IReadOnlyList<DeviceView>> ListAsync(CancellationToken cancellationToken)
     {
         var state = await _store.ReadAsync(cancellationToken);
@@ -48,67 +53,79 @@ public sealed partial class DeviceManager
 
     public async Task<OperationResult> StopAsync(string id, CancellationToken cancellationToken)
     {
-        await _gate.WaitAsync(cancellationToken);
+        var initialState = await _store.ReadAsync(cancellationToken);
+        var initialDevice = FindDevice(initialState, id);
+        if (initialDevice is null)
+        {
+            return new OperationResult(false, "not-found", "Device not found.");
+        }
+
+        var deviceGate = GetDeviceGate(initialDevice.Id);
+        await deviceGate.WaitAsync(cancellationToken);
         try
         {
             var state = await _store.ReadAsync(cancellationToken);
-            var device = FindDevice(state, id);
+            var device = FindDevice(state, initialDevice.Id);
             if (device is null)
             {
                 return new OperationResult(false, "not-found", "Device not found.");
             }
 
             var runtime = GetRuntime(state, device.Id);
-            if (runtime.Status == DeviceStatus.Stopped)
+            var expectedHostProcess = _targets.IsExpectedHostProcess(runtime);
+            if (runtime.Status == DeviceStatus.Stopped && !(runtime.ProcessId.HasValue && expectedHostProcess))
             {
                 return new OperationResult(true, "already-stopped", "Device is already stopped.", ToView(device, runtime));
             }
 
-            // Immediately mark status as Stopped in persistent state to prevent
-            // background health monitoring from mistaking normal exit for an unexpected crash.
+            // Transition to Stopping first; once started, complete termination even if the caller disconnects.
             var stopping = runtime with
             {
-                Status = DeviceStatus.Stopped,
+                Status = DeviceStatus.Stopping,
                 UpdatedAt = DateTimeOffset.UtcNow
             };
-            await SaveRuntimeAsync(stopping, cancellationToken);
+            await SaveRuntimeAsync(stopping, CancellationToken.None);
 
             ProcessResult? adbResult = null;
             TargetIdentityResult? identity = null;
             if (!string.IsNullOrWhiteSpace(runtime.Serial) && _toolchain.GetStatus().SdkReady)
             {
-                identity = await _targets.VerifyAsync(device, runtime, cancellationToken);
-                if (identity.Matches)
+                try
                 {
-                    adbResult = await _processes.RunAsync(
-                        _toolchain.AdbPath,
-                        AdbCommandFactory.ForSerial(runtime.Serial, "emu", "kill"),
-                        _toolchain.EnvironmentVariables(),
-                        TimeSpan.FromSeconds(10),
-                        cancellationToken);
+                    identity = await _targets.VerifyAsync(device, runtime, CancellationToken.None);
+                    if (identity.Matches)
+                    {
+                        adbResult = await _processes.RunAsync(
+                            _toolchain.AdbPath,
+                            AdbCommandFactory.ForSerial(runtime.Serial, "emu", "kill"),
+                            _toolchain.EnvironmentVariables(),
+                            TimeSpan.FromSeconds(10),
+                            CancellationToken.None);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.Error.WriteLine($"[DeviceManager] ADB stop probe failed for '{device.Id}': {ex.Message}");
                 }
             }
 
-            var expectedHostProcess = _targets.IsExpectedHostProcess(runtime);
+            expectedHostProcess = _targets.IsExpectedHostProcess(runtime);
             if (runtime.ProcessId.HasValue && expectedHostProcess)
             {
                 var deadline = DateTimeOffset.UtcNow.AddSeconds(10);
                 while (_targets.IsExpectedHostProcess(runtime) && DateTimeOffset.UtcNow < deadline)
                 {
-                    await Task.Delay(250, cancellationToken);
+                    await Task.Delay(250, CancellationToken.None);
                 }
 
                 if (_targets.IsExpectedHostProcess(runtime))
                 {
                     _processes.KillProcessTree(runtime.ProcessId.Value);
+                    _processes.KillChildrenOf(runtime.ProcessId.Value);
                 }
             }
 
             _jobObjects.TerminateAndRemove(device.Id);
-            if (runtime.ProcessId.HasValue)
-            {
-                _processes.KillChildrenOf(runtime.ProcessId.Value);
-            }
 
             var staleBinding = identity is { Matches: false } && !expectedHostProcess;
             var stopError = staleBinding
@@ -117,7 +134,7 @@ public sealed partial class DeviceManager
                     ? "ADB stop failed; the verified target process was terminated directly."
                     : null;
             var stopped = runtime.WithoutProcess(DeviceStatus.Stopped, stopError);
-            await SaveRuntimeAsync(stopped, cancellationToken);
+            await SaveRuntimeAsync(stopped, CancellationToken.None);
             await _audit.WriteAsync("device-stopped", new
             {
                 deviceId = device.Id,
@@ -126,13 +143,13 @@ public sealed partial class DeviceManager
                 adbSuccess = adbResult?.Success,
                 identityMatched = identity?.Matches,
                 expectedHostProcess
-            }, cancellationToken);
+            }, CancellationToken.None);
             var outcome = staleBinding ? "stale-binding-cleared" : "stopped";
             return new OperationResult(true, outcome, stopped.LastError ?? "Device stopped.", ToView(device, stopped));
         }
         finally
         {
-            _gate.Release();
+            deviceGate.Release();
         }
     }
 
@@ -140,7 +157,8 @@ public sealed partial class DeviceManager
         string id, CancellationToken cancellationToken)
     {
         var state = await _store.ReadAsync(cancellationToken);
-        return (FindDevice(state, id), state.Runtimes.GetValueOrDefault(id));
+        var device = FindDevice(state, id);
+        return (device, device is null ? null : GetRuntime(state, device.Id));
     }
 
     private static DeviceDefinition? FindDevice(LightDroidState state, string id) =>

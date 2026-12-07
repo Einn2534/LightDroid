@@ -79,7 +79,7 @@ public sealed partial class FgoFlowReader {
  public FgoGuestMemory.ClassSpec Object(ulong a,string expected=null){var c=Class(U(a));if(expected!=null&&c.Name!=expected)throw new IOException("Expected "+expected+", found "+c.Name);return c;}
  public int Field(FgoGuestMemory.ClassSpec c,string name){
   var key=(c.Address,name);if(offsets.TryGetValue(key,out var found))return found;
-  for(int d=0;d<16;d++){var f=c.Fields.SingleOrDefault(x=>x.Name==name);if(f!=null){if(f.Offset<0||f.Offset>65536)throw new IOException("Invalid flow field");offsets[key]=f.Offset;return f.Offset;}if(c.Parent==0)break;c=Class(c.Parent);}
+  for(int d=0;d<16;d++){var matches=c.Fields.Where(x=>x.Name==name).ToArray();if(matches.Length>1)throw new IOException("Ambiguous flow field "+name);if(matches.Length==1){var f=matches[0];if(f.Offset<0||f.Offset>65536)throw new IOException("Invalid flow field");offsets[key]=f.Offset;return f.Offset;}if(c.Parent==0)break;c=Class(c.Parent);}
   throw new IOException("Missing flow field "+name);
  }
  public ulong At(ulong a,string field)=>a+(ulong)Field(Object(a),field);
@@ -93,8 +93,12 @@ public sealed partial class FgoFlowReader {
  public ulong[] List(ulong a,int limit=8192){
   Object(a,"List`1");int n=N(a,"_size");ulong arr=P(a,"_items");if(n<0||n>limit)throw new IOException("Flow list limit");return Vector(arr,n,limit);
  }
+ public ulong[] Vector(ulong a,int limit=8192){
+  ulong length=U(a+24);if(length>(ulong)limit)throw new IOException("Flow array limit");
+  return Vector(a,(int)length,limit);
+ }
  public ulong[] Vector(ulong a,int n,int limit=8192){
-  var c=Object(a);if(!c.Name.EndsWith("[]")||c.InstanceSize!=32)throw new IOException("Expected flow reference array");
+  var c=Object(a);if(c.Name==null||!c.Name.EndsWith("[]")||c.InstanceSize!=32)throw new IOException("Expected flow reference array");
   ulong length=U(a+24);if(length>(ulong)Math.Max(16,limit*2)||n<0||n>limit||(ulong)n>length)throw new IOException("Flow array limit");
   var result=new ulong[n];for(int i=0;i<n;i++)result[i]=U(a+32+(ulong)i*8);return result;
  }

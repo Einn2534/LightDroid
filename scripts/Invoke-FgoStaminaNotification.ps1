@@ -7,7 +7,7 @@ $ErrorActionPreference='Stop';$repo=Split-Path $PSScriptRoot -Parent
 $statePath=Join-Path $repo 'artifacts/runtime/fgo-stamina-monitor/state.json'
 $mutex=[Threading.Mutex]::new($false,'Local\LightDroid-FgoStaminaNotification');$locked=$false
 try{
- $locked=$mutex.WaitOne(0)
+ try{$locked=$mutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$locked=$true}
  if(-not $locked){@{status='busy'}|ConvertTo-Json;return}
  $id='7ff1727df7b64fe5bf50979236450db0'
  $devices=Invoke-RestMethod 'http://127.0.0.1:5077/api/devices' -TimeoutSec 5
@@ -27,8 +27,8 @@ try{
   try{
    if(-not $p.Start()){throw 'ADB did not start'}
    $stdout=$p.StandardOutput.ReadToEndAsync();$stderr=$p.StandardError.ReadToEndAsync()
-   if(-not $p.WaitForExit(15000)){$p.Kill();throw 'ADB read timed out'}
-   $output=$stdout.GetAwaiter().GetResult();$errorText=$stderr.GetAwaiter().GetResult()
+   if(-not $p.WaitForExit(15000)){$p.Kill($true);$p.WaitForExit(3000)|Out-Null;throw 'ADB read timed out'}
+   $output=if($stdout.Wait(3000)){$stdout.Result}else{''};$errorText=if($stderr.Wait(3000)){$stderr.Result}else{''}
    if($p.ExitCode -ne 0){throw "ADB read failed: $errorText"};return $output
   }finally{$p.Dispose()}
  }
@@ -41,7 +41,7 @@ try{
  if($Execute){
   foreach($lockName in @('Local\LightDroid-FgoFlow','Local\LightDroid-FgoSkill')){
    $probe=[Threading.Mutex]::new($false,$lockName);$free=$false
-   try{$free=$probe.WaitOne(0);if(-not $free){@{status='busy'}|ConvertTo-Json;return}}
+   try{try{$free=$probe.WaitOne(0)}catch [Threading.AbandonedMutexException]{$free=$true};if(-not $free){@{status='busy'}|ConvertTo-Json;return}}
    finally{if($free){$probe.ReleaseMutex()};$probe.Dispose()}
   }
  }

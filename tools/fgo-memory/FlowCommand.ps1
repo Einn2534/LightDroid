@@ -66,10 +66,24 @@ function Assert-FgoFlowInputTarget($Context){
  Assert-FgoAutomationProcess $Context
  # Android input is serial-pinned and does not require Windows focus. The
  # emulator may be covered or minimized; FGO must still own Android input.
- $activity=(& $Context.adb -s $Context.target.device.serial shell dumpsys activity activities) -join "`n"
- if($LASTEXITCODE -ne 0 -or $activity -notmatch 'topResumedActivity=ActivityRecord\{[^\r\n]* com\.aniplex\.fategrandorder/'){throw 'Cannot verify FGO as the foreground Android activity; Windows focus is not required'}
- $size=(& $Context.adb -s $Context.target.device.serial shell wm size) -join "`n"
- if($LASTEXITCODE -ne 0 -or $size -notmatch '(?:Physical|Override) size: 720x1280'){throw 'Unverified Android viewport'}
+ function Invoke-FlowAdb([string[]]$Arguments,[int]$TimeoutMs=15000){
+  $info=[Diagnostics.ProcessStartInfo]::new($Context.adb);$info.UseShellExecute=$false;$info.CreateNoWindow=$true
+  $info.RedirectStandardOutput=$true;$info.RedirectStandardError=$true;$info.StandardOutputEncoding=[Text.Encoding]::UTF8
+  foreach($a in (@('-s',$Context.target.device.serial)+$Arguments)){$info.ArgumentList.Add($a)}
+  $p=[Diagnostics.Process]::new();$p.StartInfo=$info
+  try{
+   if(-not $p.Start()){throw 'ADB did not start'}
+   $outTask=$p.StandardOutput.ReadToEndAsync();$errTask=$p.StandardError.ReadToEndAsync()
+   if(-not $p.WaitForExit($TimeoutMs)){$p.Kill($true);$p.WaitForExit(3000)|Out-Null;throw "ADB command timed out: $($Arguments -join ' ')"}
+   $outText=if($outTask.Wait(3000)){$outTask.Result}else{''}
+   if($p.ExitCode -ne 0){throw "ADB command failed ($($p.ExitCode))"}
+   return $outText
+  }finally{$p.Dispose()}
+ }
+ $activity=Invoke-FlowAdb @('shell','dumpsys','activity','activities')
+ if($activity -notmatch 'topResumedActivity=ActivityRecord\{[^\r\n]* com\.aniplex\.fategrandorder/'){throw 'Cannot verify FGO as the foreground Android activity; Windows focus is not required'}
+ $size=Invoke-FlowAdb @('shell','wm','size')
+ if($size -notmatch '(?:Physical|Override) size: 720x1280'){throw 'Unverified Android viewport'}
 }
 function Send-FgoFlowTap($Context,[int]$X,[int]$Y){
  $body=@{target=@{deviceIds=@($Context.target.deviceId)};action=@{kind='tap';x=$X;y=$Y}}|ConvertTo-Json -Depth 5

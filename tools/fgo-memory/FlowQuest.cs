@@ -17,7 +17,7 @@ public sealed partial class FgoFlowReader {
   ulong actor=followers[0],id=At(actor,"svtId");var result=new BattleSupport{Quest=quest,Actor=actor,ServantId=I(id)^I(id+4)};
   if(result.ServantId<=0)throw new IOException("Invalid battle support servant");
   ulong array=P(actor,"equipList");Object(array,"BattleUserServantData[]");int slot=0;
-  foreach(ulong item in Vector(array,checked((int)U(array+24)),3)){
+  foreach(ulong item in Vector(array,3)){
    slot++;if(item==0)continue;Object(item,"BattleUserServantData");ulong at=At(item,"svtId");int equipId=I(at)^I(at+4),level=N(item,"lv");
    if(equipId<=0||level<1||level>200)throw new IOException("Invalid support equipment");
    result.Equipment.Add(new BattleSupportEquip{Slot=slot,Id=equipId,Level=level});

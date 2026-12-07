@@ -16,7 +16,7 @@ function Read-Target {
  if($LASTEXITCODE -ne 0){throw 'Could not obtain a stable target dialog state'};$raw|ConvertFrom-Json
 }
 try {
- $locked=$mutex.WaitOne(0);if(-not $locked){throw 'Another skill operation is running'}
+ try{$locked=$mutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$locked=$true};if(-not $locked){throw 'Another skill operation is running'}
  $before=Read-Battle
  $command=Get-FgoSkillCommand $before $Position $Skill $ExpectedSkillId $Target
  if($Preview){@{status='preview';command=$command}|ConvertTo-Json -Depth 5;exit 0}

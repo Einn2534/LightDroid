@@ -83,9 +83,15 @@ public sealed class DeviceAgentGrpcService : DeviceAgent.DeviceAgentBase
         }
         catch (LightDroidException exception)
         {
-            var status = exception.StatusCode == StatusCodes.Status404NotFound
-                ? StatusCode.NotFound
-                : StatusCode.FailedPrecondition;
+            var status = exception.StatusCode switch
+            {
+                StatusCodes.Status400BadRequest => StatusCode.InvalidArgument,
+                StatusCodes.Status404NotFound => StatusCode.NotFound,
+                StatusCodes.Status409Conflict => StatusCode.FailedPrecondition,
+                StatusCodes.Status503ServiceUnavailable => StatusCode.Unavailable,
+                StatusCodes.Status504GatewayTimeout => StatusCode.DeadlineExceeded,
+                _ => StatusCode.FailedPrecondition
+            };
             throw new RpcException(new Status(status, exception.Message));
         }
     }

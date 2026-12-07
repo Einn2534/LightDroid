@@ -24,8 +24,18 @@ $ctx=$null;$locked=$false;$state=$null;$dir=$null;$resume=$null
 $mutex=[Threading.Mutex]::new($false,'Local\LightDroid-FgoFlow')
 function Save-FriendSummonState {
  $script:state.updatedAt=[DateTimeOffset]::UtcNow.ToString('o');$temp=$statePath+'.'+[guid]::NewGuid().ToString('N')+'.tmp'
- $script:state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath $temp -Encoding utf8
- [IO.File]::Move($temp,$statePath,$true)
+ try{
+  $script:state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath $temp -Encoding utf8
+  for($attempt=0;$attempt -lt 8;$attempt++){
+   try{[IO.File]::Move($temp,$statePath,$true);return}
+   catch [IO.IOException],[UnauthorizedAccessException]{
+    if($attempt -ge 7){throw}
+    Start-Sleep -Milliseconds (40*($attempt+1))
+   }
+  }
+ }finally{
+  if(Test-Path -LiteralPath $temp){Remove-Item -LiteralPath $temp -Force -ErrorAction SilentlyContinue}
+ }
 }
 function Check-FriendSummonStop {if(Test-Path -LiteralPath $stopPath){throw 'stop-requested'}}
 function Record-FriendSummon([string]$Name,$Data){
