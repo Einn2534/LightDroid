@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "expectedEvent": {
+    "warId": 9208,
+    "eventId": 80639,
+    "name": "真冬の水着スペシャル ぐだぐだぷにぷにウォーズ！\n～史上最低の爆弾娘～"
+  },
+  "maxQuests": 50,
+  "maxTurns": 3,
+  "battleSeconds": 900,
+  "timeoutSeconds": 7200,
+  "textWaitMilliseconds": 800,
+  "choiceIndex": 1,
+  "cardPriority": ["NP", "Buster", "Arts", "Quick"],
+  "openingSkills": [],
+  "autoChargeAndBuffSkills": false,
+  "clearUnclearedQuestsWhilePointLocked": false,
+  "farmBottomQuestWhilePointLocked": false,
+  "supportServant": "",
+  "supportEquipment": [],
+  "useOwnedAttacker": true,
+  "expectedQuest": {"questId": 94164108, "phase": 0},
+  "expectedActors": {"left": 4000100, "center": 2801400},
+  "expectedMasterSkill": {"number": 3, "skillId": 980012},
+  "waves": [
+    {"wave": 1, "skills": ["LS2", "LS3", "LS1"], "cards": ["LBuster", "LQuick", "LArts"]},
+    {"wave": 2, "skills": ["CS2-L"], "cards": ["LBuster", "LNP", "LQuick"]},
+    {"wave": 3, "skills": ["MS3-L", "LS2", "LS3", "LS1"], "cards": ["LBuster", "LArts", "LBuster"]}
+  ]
+}

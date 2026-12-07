@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "maxQuests": 1,
+  "maxTurns": 5,
+  "battleSeconds": 900,
+  "timeoutSeconds": 1800,
+  "textWaitMilliseconds": 800,
+  "choiceIndex": 1,
+  "cardPriority": ["NP", "Buster", "Arts", "Quick"],
+  "openingSkills": ["CS2", "CS3", "CS1", "LS1-C", "LS2", "LS3", "RS2", "RS1"],
+  "supportServant": "Ｕ－オルガマリー",
+  "supportEquipment": [],
+  "expectedQuest": {"questId": 94160902, "phase": 0},
+  "expectedFrontline": [705400, 200200, 4000100]
+}

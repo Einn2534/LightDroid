@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "maxQuests": 50,
+  "maxTurns": 6,
+  "finishLastWaveWithNormalCards": true,
+  "battleSeconds": 900,
+  "timeoutSeconds": 7200,
+  "textWaitMilliseconds": 800,
+  "choiceIndex": 1,
+  "cardPriority": ["NP", "Buster", "Arts", "Quick"],
+  "openingSkills": [],
+  "autoChargeAndBuffSkills": false,
+  "clearUnclearedQuestsWhilePointLocked": false,
+  "farmBottomQuestWhilePointLocked": false,
+  "supportServant": "光のコヤンスカヤ",
+  "supportEquipment": [],
+  "expectedQuest": {"questId": 94161108, "phase": 0},
+  "expectedActors": {"left": 4000100, "center": 604200, "right": 300500},
+  "waves": [
+    {"wave": 1, "skills": ["LS2", "LS3", "LS1", "CS3-L", "CS2-L", "CS1-L", "RS1"], "cards": ["LBuster", "LArts", "LBuster"]},
+    {"wave": 2, "skills": [], "cards": ["LNP", "AnyNormal", "AnyNormal"]},
+    {"wave": 3, "skills": ["LS2", "LS1"], "cards": ["LNP", "LBuster", "LBuster"]}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "maxQuests": 50,
+  "maxTurns": 50,
+  "battleSeconds": 900,
+  "timeoutSeconds": 7200,
+  "textWaitMilliseconds": 800,
+  "choiceIndex": 1,
+  "cardPriority": ["NP", "Buster", "Arts", "Quick"],
+  "openingSkills": [],
+  "autoChargeAndBuffSkills": true,
+  "clearUnclearedQuestsWhilePointLocked": true,
+  "farmBottomQuestWhilePointLocked": true,
+  "supportServant": "",
+  "supportEquipment": []
+}

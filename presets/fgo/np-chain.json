@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "name": "右宝具 → 左宝具 → 中央宝具（スキルなし）",
+  "skills": [],
+  "attackSelection": ["RNP", "LNP", "CNP"],
+  "maxSeconds": 120
+}

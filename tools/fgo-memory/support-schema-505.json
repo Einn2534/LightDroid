@@ -1,0 +1,6722 @@
+{
+  "source": "Installed build 505 (2.141.0) APK names and native field offsets; BattleData, BattleServantData, BattleDropItem and ServantEntity updated. Sizes checked against live headers, initialized fields compared live. Uninitialized classes remain 504 candidates, strictly checked on first use. See artifacts/diagnostics/fgo-505-catalog/.",
+  "versionCode": 505,
+  "metadataSha256": "92DD2CC058A11508F6D267B4D0C10EA795B0C214A3BD830C3BADACEDFEC2419C",
+  "classes": [
+    {
+      "Name": "AppendPassiveSkillInfo",
+      "Namespace": "",
+      "InstanceSize": 24,
+      "Fields": [
+        {
+          "Name": "skillId",
+          "Offset": 16
+        },
+        {
+          "Name": "skillLv",
+          "Offset": 20
+        }
+      ]
+    },
+    {
+      "Name": "AppendPassiveSkillInfo[]",
+      "Namespace": "",
+      "InstanceSize": 32,
+      "Fields": []
+    },
+    {
+      "Name": "BaseMonoBehaviour",
+      "Namespace": "",
+      "InstanceSize": 32,
+      "Fields": []
+    },
+    {
+      "Name": "CallbackFunc",
+      "Namespace": "",
+      "InstanceSize": 128,
+      "Fields": []
+    },
+    {
+      "Name": "CombineCommandCodeListViewManager",
+      "Namespace": "",
+      "InstanceSize": 600,
+      "Fields": []
+    },
+    {
+      "Name": "EquipTargetInfo",
+      "Namespace": "",
+      "InstanceSize": 152,
+      "Fields": [
+        {
+          "Name": "LOT_RATE",
+          "Offset": 0
+        },
+        {
+          "Name": "userId",
+          "Offset": 16
+        },
+        {
+          "Name": "userSvtId",
+          "Offset": 24
+        },
+        {
+          "Name": "svtId",
+          "Offset": 56
+        },
+        {
+          "Name": "limitCount",
+          "Offset": 72
+        },
+        {
+          "Name": "lv",
+          "Offset": 76
+        },
+        {
+          "Name": "exp",
+          "Offset": 80
+        },
+        {
+          "Name": "hp",
+          "Offset": 84
+        },
+        {
+          "Name": "atk",
+          "Offset": 88
+        },
+        {
+          "Name": "skillId1",
+          "Offset": 92
+        },
+        {
+          "Name": "skillId2",
+          "Offset": 96
+        },
+        {
+          "Name": "skillId3",
+          "Offset": 100
+        },
+        {
+          "Name": "skillLv1",
+          "Offset": 104
+        },
+        {
+          "Name": "skillLv2",
+          "Offset": 108
+        },
+        {
+          "Name": "skillLv3",
+          "Offset": 112
+        },
+        {
+          "Name": "addSkills",
+          "Offset": 120
+        },
+        {
+          "Name": "updatedAt",
+          "Offset": 128
+        },
+        {
+          "Name": "<ImagePartsGroupIdxs>k__BackingField",
+          "Offset": 136
+        },
+        {
+          "Name": "<EquipSkillChange>k__BackingField",
+          "Offset": 144
+        }
+      ]
+    },
+    {
+      "Name": "EventTradeListViewItemManager",
+      "Namespace": "",
+      "InstanceSize": 600,
+      "Fields": []
+    },
+    {
+      "Name": "FollowerInfo",
+      "Namespace": "",
+      "InstanceSize": 168,
+      "Fields": [
+        {
+          "Name": "userId",
+          "Offset": 16
+        },
+        {
+          "Name": "userName",
+          "Offset": 24
+        },
+        {
+          "Name": "userLv",
+          "Offset": 32
+        },
+        {
+          "Name": "type",
+          "Offset": 36
+        },
+        {
+          "Name": "userSvtLeaderHash",
+          "Offset": 40
+        },
+        {
+          "Name": "eventUserSvtLeaderHash",
+          "Offset": 48
+        },
+        {
+          "Name": "userRecommendSupportHash",
+          "Offset": 56
+        },
+        {
+          "Name": "tutorial1",
+          "Offset": 64
+        },
+        {
+          "Name": "tutorial2",
+          "Offset": 72
+        },
+        {
+          "Name": "message",
+          "Offset": 80
+        },
+        {
+          "Name": "npcFollowerSvtId",
+          "Offset": 88
+        },
+        {
+          "Name": "npcInitIdx",
+          "Offset": 96
+        },
+        {
+          "Name": "pushUserSvtId",
+          "Offset": 104
+        },
+        {
+          "Name": "isMySvtOrNpc",
+          "Offset": 112
+        },
+        {
+          "Name": "isFixedNpc",
+          "Offset": 113
+        },
+        {
+          "Name": "imageSvtId",
+          "Offset": 116
+        },
+        {
+          "Name": "mainSupportDeckIds",
+          "Offset": 120
+        },
+        {
+          "Name": "eventSupportDeckIds",
+          "Offset": 128
+        },
+        {
+          "Name": "userClassBoardInfo",
+          "Offset": 136
+        },
+        {
+          "Name": "userSvtGrandHash",
+          "Offset": 144
+        },
+        {
+          "Name": "followerClassStatistics",
+          "Offset": 152
+        },
+        {
+          "Name": "<OverwriteTreasureDeviceName>k__BackingField",
+          "Offset": 160
+        }
+      ]
+    },
+    {
+      "Name": "FollowerRootComponent",
+      "Namespace": "",
+      "InstanceSize": 232,
+      "Fields": [
+        {
+          "Name": "LIST_UPDATE_MESSAGE_FONT_SIZE",
+          "Offset": 0
+        },
+        {
+          "Name": "partyOrganizationAtlasCache",
+          "Offset": 8
+        },
+        {
+          "Name": "partyOrganizationAtlas",
+          "Offset": 64
+        },
+        {
+          "Name": "backSkinSprite",
+          "Offset": 72
+        },
+        {
+          "Name": "followerQuestInfomationDraw",
+          "Offset": 80
+        },
+        {
+          "Name": "operationItemListViewManager",
+          "Offset": 88
+        },
+        {
+          "Name": "infomationLabel",
+          "Offset": 96
+        },
+        {
+          "Name": "refreshButtonBase",
+          "Offset": 104
+        },
+        {
+          "Name": "titleInfo",
+          "Offset": 112
+        },
+        {
+          "Name": "tutorialMaskBase",
+          "Offset": 120
+        },
+        {
+          "Name": "tutorialMaskBase2",
+          "Offset": 128
+        },
+        {
+          "Name": "commonConfirmDialog",
+          "Offset": 136
+        },
+        {
+          "Name": "battleSetupInfo",
+          "Offset": 144
+        },
+        {
+          "Name": "friendPointUpVal",
+          "Offset": 152
+        },
+        {
+          "Name": "friendPointUpMaxVal",
+          "Offset": 156
+        },
+        {
+          "Name": "friendPointCampaignEntityList",
+          "Offset": 160
+        },
+        {
+          "Name": "RETURN_TERMINAL_MESSAGE_FONT_SIZE",
+          "Offset": 16
+        },
+        {
+          "Name": "RETURN_TERMINAL_MESSAGE_POSITION_Y",
+          "Offset": 20
+        },
+        {
+          "Name": "RETURN_TERMINAL_MESSAGE_SPACING_Y",
+          "Offset": 24
+        },
+        {
+          "Name": "tutorialMode",
+          "Offset": 168
+        },
+        {
+          "Name": "tutorialState",
+          "Offset": 172
+        },
+        {
+          "Name": "state",
+          "Offset": 176
+        },
+        {
+          "Name": "selectItemNum",
+          "Offset": 180
+        },
+        {
+          "Name": "selectFriendCode",
+          "Offset": 184
+        },
+        {
+          "Name": "openScroll",
+          "Offset": 192
+        },
+        {
+          "Name": "openOffset",
+          "Offset": 204
+        },
+        {
+          "Name": "isForceFadeOut",
+          "Offset": 212
+        },
+        {
+          "Name": "backupBgmName",
+          "Offset": 216
+        },
+        {
+          "Name": "isInitRecommendRequest",
+          "Offset": 224
+        }
+      ]
+    },
+    {
+      "Name": "FollowerSelectItemListViewItem",
+      "Namespace": "",
+      "InstanceSize": 288,
+      "Fields": [
+        {
+          "Name": "SORT_VALUE_NPC",
+          "Offset": 0
+        },
+        {
+          "Name": "SORT_VALUE_RECOMMENDED_USER",
+          "Offset": 0
+        },
+        {
+          "Name": "followerInfo",
+          "Offset": 120
+        },
+        {
+          "Name": "followerClassId",
+          "Offset": 128
+        },
+        {
+          "Name": "followerIndex",
+          "Offset": 132
+        },
+        {
+          "Name": "servantEntity",
+          "Offset": 136
+        },
+        {
+          "Name": "iconLabelInfo1",
+          "Offset": 144
+        },
+        {
+          "Name": "iconLabelInfo2",
+          "Offset": 152
+        },
+        {
+          "Name": "isNpc",
+          "Offset": 160
+        },
+        {
+          "Name": "friendPointCampaignEntity",
+          "Offset": 168
+        },
+        {
+          "Name": "isQuestRestriction",
+          "Offset": 176
+        },
+        {
+          "Name": "isUniqueSvtRestriction",
+          "Offset": 177
+        },
+        {
+          "Name": "isUniqueIndividualityRestriction",
+          "Offset": 178
+        },
+        {
+          "Name": "isMessageDisp",
+          "Offset": 179
+        },
+        {
+          "Name": "isLockUser",
+          "Offset": 180
+        },
+        {
+          "Name": "isServantEventUpVal",
+          "Offset": 181
+        },
+        {
+          "Name": "isEquipEventUpVal",
+          "Offset": 182
+        },
+        {
+          "Name": "isEventUpVal",
+          "Offset": 183
+        },
+        {
+          "Name": "eventUpValInfo",
+          "Offset": 184
+        },
+        {
+          "Name": "eventUpValItemList",
+          "Offset": 192
+        },
+        {
+          "Name": "isRecommended",
+          "Offset": 200
+        },
+        {
+          "Name": "hp",
+          "Offset": 204
+        },
+        {
+          "Name": "atk",
+          "Offset": 208
+        },
+        {
+          "Name": "<IsDataLost>k__BackingField",
+          "Offset": 212
+        },
+        {
+          "Name": "<TimesToRestart>k__BackingField",
+          "Offset": 216
+        },
+        {
+          "Name": "classBoardMaxNumDictionary",
+          "Offset": 224
+        },
+        {
+          "Name": "openClassBoardNum",
+          "Offset": 232
+        },
+        {
+          "Name": "openGrandClassBoardNum",
+          "Offset": 236
+        },
+        {
+          "Name": "isMaxOpenClassBoard",
+          "Offset": 240
+        },
+        {
+          "Name": "isMaxOpenGrandClassBoard",
+          "Offset": 241
+        },
+        {
+          "Name": "<IsReleasedClassBoard>k__BackingField",
+          "Offset": 242
+        },
+        {
+          "Name": "<IsSlotRestriction>k__BackingField",
+          "Offset": 243
+        },
+        {
+          "Name": "<IsRecommendFollower>k__BackingField",
+          "Offset": 244
+        },
+        {
+          "Name": "<IsGrandSupport>k__BackingField",
+          "Offset": 245
+        },
+        {
+          "Name": "<IsGrandSvt>k__BackingField",
+          "Offset": 246
+        },
+        {
+          "Name": "<GrandGraphId>k__BackingField",
+          "Offset": 248
+        },
+        {
+          "Name": "<Option>k__BackingField",
+          "Offset": 256
+        },
+        {
+          "Name": "<IsClassRestriction>k__BackingField",
+          "Offset": 264
+        },
+        {
+          "Name": "classIndex",
+          "Offset": 268
+        },
+        {
+          "Name": "supportDeckId",
+          "Offset": 272
+        },
+        {
+          "Name": "deckPriority",
+          "Offset": 276
+        },
+        {
+          "Name": "grandFollowerClassId",
+          "Offset": 280
+        },
+        {
+          "Name": "<IsGrandServantRestrictionSupport>k__BackingField",
+          "Offset": 284
+        },
+        {
+          "Name": "<isRecommendedUser>k__BackingField",
+          "Offset": 285
+        }
+      ]
+    },
+    {
+      "Name": "FollowerSelectItemListViewItemDraw",
+      "Namespace": "",
+      "InstanceSize": 728,
+      "Fields": [
+        {
+          "Name": "CAMPAIGN_TOP_COLOR",
+          "Offset": 0
+        },
+        {
+          "Name": "CAMPAIGN_BOT_COLOR",
+          "Offset": 16
+        },
+        {
+          "Name": "CLASS_BOARD_NORMAL_LABEL_POS_Y",
+          "Offset": 32
+        },
+        {
+          "Name": "CLASS_BOARD_NOT_LABEL_POS_Y",
+          "Offset": 36
+        },
+        {
+          "Name": "CLASS_BOARD_LABEL_POS",
+          "Offset": 40
+        },
+        {
+          "Name": "FRIEND_POINT_ICON_LABEL_POS_Y",
+          "Offset": 0
+        },
+        {
+          "Name": "FRIEND_POINT_DATA_LABEL_POS_Y",
+          "Offset": 0
+        },
+        {
+          "Name": "FRIEND_POINT_LABEL_ADD_POS_Y",
+          "Offset": 0
+        },
+        {
+          "Name": "GrandMaskWidth01",
+          "Offset": 48
+        },
+        {
+          "Name": "GrandMaskHeight01",
+          "Offset": 52
+        },
+        {
+          "Name": "GrandMaskPosition01",
+          "Offset": 56
+        },
+        {
+          "Name": "rangeSprite",
+          "Offset": 32
+        },
+        {
+          "Name": "baseSprite",
+          "Offset": 40
+        },
+        {
+          "Name": "baseButton",
+          "Offset": 48
+        },
+        {
+          "Name": "servantFaceIcon",
+          "Offset": 56
+        },
+        {
+          "Name": "playerNameLabel",
+          "Offset": 64
+        },
+        {
+          "Name": "playerLevelIconLabel",
+          "Offset": 72
+        },
+        {
+          "Name": "svtNameRangeLabel",
+          "Offset": 80
+        },
+        {
+          "Name": "svtNpRangeLabel",
+          "Offset": 88
+        },
+        {
+          "Name": "svtNpCommandCard",
+          "Offset": 96
+        },
+        {
+          "Name": "loginTitleSprite",
+          "Offset": 104
+        },
+        {
+          "Name": "loginDataLabel",
+          "Offset": 112
+        },
+        {
+          "Name": "friendPointIconLabel",
+          "Offset": 120
+        },
+        {
+          "Name": "friendPointData2Label",
+          "Offset": 128
+        },
+        {
+          "Name": "campaignLabel",
+          "Offset": 136
+        },
+        {
+          "Name": "typeTextSprite",
+          "Offset": 144
+        },
+        {
+          "Name": "eventUpValIcon",
+          "Offset": 152
+        },
+        {
+          "Name": "skillBaseList",
+          "Offset": 160
+        },
+        {
+          "Name": "skillIconList",
+          "Offset": 168
+        },
+        {
+          "Name": "skillLevelIconLabelList",
+          "Offset": 176
+        },
+        {
+          "Name": "skillButtonList",
+          "Offset": 184
+        },
+        {
+          "Name": "skillIconSprite",
+          "Offset": 192
+        },
+        {
+          "Name": "skillTitleSprite",
+          "Offset": 200
+        },
+        {
+          "Name": "appendSkillBaseList",
+          "Offset": 208
+        },
+        {
+          "Name": "appendSkillIconList",
+          "Offset": 216
+        },
+        {
+          "Name": "appendSkillLevelIconLabelList",
+          "Offset": 224
+        },
+        {
+          "Name": "appendSkillButtonList",
+          "Offset": 232
+        },
+        {
+          "Name": "appendSkillIconSprite",
+          "Offset": 240
+        },
+        {
+          "Name": "appendSkillTitleSprite",
+          "Offset": 248
+        },
+        {
+          "Name": "svtCommandCardList",
+          "Offset": 256
+        },
+        {
+          "Name": "supportInfoButton",
+          "Offset": 264
+        },
+        {
+          "Name": "maskSprite",
+          "Offset": 272
+        },
+        {
+          "Name": "maskMessageLabel",
+          "Offset": 280
+        },
+        {
+          "Name": "warningBase",
+          "Offset": 288
+        },
+        {
+          "Name": "warningIcon",
+          "Offset": 296
+        },
+        {
+          "Name": "warningMessageLabel",
+          "Offset": 304
+        },
+        {
+          "Name": "messageLabel",
+          "Offset": 312
+        },
+        {
+          "Name": "playerProfileObj",
+          "Offset": 320
+        },
+        {
+          "Name": "svtProfileObj",
+          "Offset": 328
+        },
+        {
+          "Name": "svtProfileBackSpr",
+          "Offset": 336
+        },
+        {
+          "Name": "gradeIcon",
+          "Offset": 344
+        },
+        {
+          "Name": "recommendedIcon",
+          "Offset": 352
+        },
+        {
+          "Name": "recommendedIconText",
+          "Offset": 360
+        },
+        {
+          "Name": "lockMarkSprite",
+          "Offset": 368
+        },
+        {
+          "Name": "pushSprite",
+          "Offset": 376
+        },
+        {
+          "Name": "classCompatibilityIcon",
+          "Offset": 384
+        },
+        {
+          "Name": "numberOfUsabletimes",
+          "Offset": 392
+        },
+        {
+          "Name": "numberOfUsabletimesSprite",
+          "Offset": 400
+        },
+        {
+          "Name": "numberOfUsabletimesLabel",
+          "Offset": 408
+        },
+        {
+          "Name": "numberOfUsabletimesPrefixLabel",
+          "Offset": 416
+        },
+        {
+          "Name": "numberOfUsabletimesSuffixLabel",
+          "Offset": 424
+        },
+        {
+          "Name": "friendChocolateSprite",
+          "Offset": 432
+        },
+        {
+          "Name": "recommendedUser",
+          "Offset": 440
+        },
+        {
+          "Name": "switchSkillInfo",
+          "Offset": 448
+        },
+        {
+          "Name": "skillInfoUiWidget",
+          "Offset": 456
+        },
+        {
+          "Name": "appendSkillInfoUiWidget",
+          "Offset": 464
+        },
+        {
+          "Name": "dataLostMaskSprite",
+          "Offset": 472
+        },
+        {
+          "Name": "dataLostMaskMessageLabel",
+          "Offset": 480
+        },
+        {
+          "Name": "openClassBoardNumLabel",
+          "Offset": 488
+        },
+        {
+          "Name": "classBoardOpenButton",
+          "Offset": 496
+        },
+        {
+          "Name": "classBoardOpenButtonLabel",
+          "Offset": 504
+        },
+        {
+          "Name": "classBoardBackSprite",
+          "Offset": 512
+        },
+        {
+          "Name": "grandServantFaceIcon",
+          "Offset": 520
+        },
+        {
+          "Name": "grandPlayerProfileObj",
+          "Offset": 528
+        },
+        {
+          "Name": "grandPlayerNameLabel",
+          "Offset": 536
+        },
+        {
+          "Name": "grandPlayerLevelIconLabel",
+          "Offset": 544
+        },
+        {
+          "Name": "grandGradeIcon",
+          "Offset": 552
+        },
+        {
+          "Name": "grandPlayerBaseLineSprite",
+          "Offset": 560
+        },
+        {
+          "Name": "grandSvtProfileObj",
+          "Offset": 568
+        },
+        {
+          "Name": "grandSvtProfileBackSpr",
+          "Offset": 576
+        },
+        {
+          "Name": "grandSvtNameRangeLabel",
+          "Offset": 584
+        },
+        {
+          "Name": "grandSvtNpRangeLabel",
+          "Offset": 592
+        },
+        {
+          "Name": "grandSvtNpCommandCard",
+          "Offset": 600
+        },
+        {
+          "Name": "grandMessageLabel",
+          "Offset": 608
+        },
+        {
+          "Name": "grandSvtEquipObj",
+          "Offset": 616
+        },
+        {
+          "Name": "grandEquipHeaderSprite",
+          "Offset": 624
+        },
+        {
+          "Name": "grandSvtEquip1",
+          "Offset": 632
+        },
+        {
+          "Name": "grandSvtEquip2",
+          "Offset": 640
+        },
+        {
+          "Name": "grandSvtEquip3",
+          "Offset": 648
+        },
+        {
+          "Name": "switchSkillUIList",
+          "Offset": 656
+        },
+        {
+          "Name": "displaySkill",
+          "Offset": 664
+        },
+        {
+          "Name": "defaultMaskAtlas",
+          "Offset": 672
+        },
+        {
+          "Name": "defaultMaskName",
+          "Offset": 680
+        },
+        {
+          "Name": "defaultMaskWidth",
+          "Offset": 688
+        },
+        {
+          "Name": "defaultMaskHeight",
+          "Offset": 692
+        },
+        {
+          "Name": "defaultMaskPosition",
+          "Offset": 696
+        },
+        {
+          "Name": "skillInfoList",
+          "Offset": 704
+        },
+        {
+          "Name": "appendSkillInfoList",
+          "Offset": 712
+        },
+        {
+          "Name": "warningMessageWidth",
+          "Offset": 720
+        }
+      ]
+    },
+    {
+      "Name": "FollowerSelectItemListViewManager",
+      "Namespace": "",
+      "InstanceSize": 600,
+      "Fields": [
+        {
+          "Name": "classButtonControl",
+          "Offset": 328
+        },
+        {
+          "Name": "tutorialListViewObject",
+          "Offset": 336
+        },
+        {
+          "Name": "sortExplanationSprite",
+          "Offset": 344
+        },
+        {
+          "Name": "sortCondensedScalLabel",
+          "Offset": 352
+        },
+        {
+          "Name": "bonusFilterKindButton",
+          "Offset": 360
+        },
+        {
+          "Name": "bonusFilterKindLabel",
+          "Offset": 368
+        },
+        {
+          "Name": "bonusFilterSprite",
+          "Offset": 376
+        },
+        {
+          "Name": "refreshButtonSprite",
+          "Offset": 384
+        },
+        {
+          "Name": "refreshTitleSprite",
+          "Offset": 392
+        },
+        {
+          "Name": "refreshButtonObject",
+          "Offset": 400
+        },
+        {
+          "Name": "refreshTitleObject",
+          "Offset": 408
+        },
+        {
+          "Name": "refreshRemainLabel",
+          "Offset": 416
+        },
+        {
+          "Name": "changeSkillButton",
+          "Offset": 424
+        },
+        {
+          "Name": "changeSkillButtonSprite",
+          "Offset": 432
+        },
+        {
+          "Name": "classInfoSprite",
+          "Offset": 440
+        },
+        {
+          "Name": "classInfoButtonObject",
+          "Offset": 448
+        },
+        {
+          "Name": "SORT_SAVE_KEY",
+          "Offset": 0
+        },
+        {
+          "Name": "CLASS_ID_SAVE_KEY",
+          "Offset": 0
+        },
+        {
+          "Name": "OLD_CLASS_ID_SAVE_KEY",
+          "Offset": 0
+        },
+        {
+          "Name": "MAIN_QUEST",
+          "Offset": 0
+        },
+        {
+          "Name": "EVENT_QUEST",
+          "Offset": 0
+        },
+        {
+          "Name": "LIST_VIEW_SORT",
+          "Offset": 0
+        },
+        {
+          "Name": "followerClassId",
+          "Offset": 8
+        },
+        {
+          "Name": "oldFollowerClassId",
+          "Offset": 12
+        },
+        {
+          "Name": "lastSelectedQuestId",
+          "Offset": 16
+        },
+        {
+          "Name": "lastSelectedQuestPhase",
+          "Offset": 20
+        },
+        {
+          "Name": "REFRESH_DARK_COLOR",
+          "Offset": 24
+        },
+        {
+          "Name": "initMode",
+          "Offset": 456
+        },
+        {
+          "Name": "displaySkill",
+          "Offset": 460
+        },
+        {
+          "Name": "callbackFunc",
+          "Offset": 464
+        },
+        {
+          "Name": "callbackFunc2",
+          "Offset": 472
+        },
+        {
+          "Name": "callbackCount",
+          "Offset": 480
+        },
+        {
+          "Name": "questId",
+          "Offset": 484
+        },
+        {
+          "Name": "questPhase",
+          "Offset": 488
+        },
+        {
+          "Name": "setupInfo",
+          "Offset": 496
+        },
+        {
+          "Name": "questRestrictionInfo",
+          "Offset": 504
+        },
+        {
+          "Name": "isBonusFilterEnable",
+          "Offset": 512
+        },
+        {
+          "Name": "isServantBonusFilterEnable",
+          "Offset": 513
+        },
+        {
+          "Name": "isServantEquipBonusFilterEnable",
+          "Offset": 514
+        },
+        {
+          "Name": "bonusFilterEventId",
+          "Offset": 516
+        },
+        {
+          "Name": "mixItemList",
+          "Offset": 520
+        },
+        {
+          "Name": "originalItemList",
+          "Offset": 528
+        },
+        {
+          "Name": "recommendItemList",
+          "Offset": 536
+        },
+        {
+          "Name": "grandItemList",
+          "Offset": 544
+        },
+        {
+          "Name": "isRefreshClear",
+          "Offset": 552
+        },
+        {
+          "Name": "refreshCheckTime",
+          "Offset": 560
+        },
+        {
+          "Name": "isRefreshBtnHide",
+          "Offset": 568
+        },
+        {
+          "Name": "isGetRecommendSupport",
+          "Offset": 569
+        },
+        {
+          "Name": "classBoardMaxDictionary",
+          "Offset": 576
+        },
+        {
+          "Name": "equipBonusFilterEventIds",
+          "Offset": 584
+        },
+        {
+          "Name": "followerSelectItemOption",
+          "Offset": 592
+        }
+      ]
+    },
+    {
+      "Name": "FollowerSelectItemListViewObject",
+      "Namespace": "",
+      "InstanceSize": 160,
+      "Fields": [
+        {
+          "Name": "state",
+          "Offset": 116
+        },
+        {
+          "Name": "callbackFunc",
+          "Offset": 120
+        },
+        {
+          "Name": "itemDraw",
+          "Offset": 128
+        },
+        {
+          "Name": "dispMode",
+          "Offset": 136
+        },
+        {
+          "Name": "dragObject",
+          "Offset": 144
+        },
+        {
+          "Name": "<EquipIdx>k__BackingField",
+          "Offset": 152
+        }
+      ]
+    },
+    {
+      "Name": "FollowerSelectItemOption",
+      "Namespace": "",
+      "InstanceSize": 72,
+      "Fields": [
+        {
+          "Name": "friendPointUpVal",
+          "Offset": 16
+        },
+        {
+          "Name": "friendPointUpMaxVal",
+          "Offset": 20
+        },
+        {
+          "Name": "friendPointCampaignEntityList",
+          "Offset": 24
+        },
+        {
+          "Name": "isBonusFilterEnable",
+          "Offset": 32
+        },
+        {
+          "Name": "isServantBonusFilterEnable",
+          "Offset": 33
+        },
+        {
+          "Name": "isServantEquipBonusFilterEnable",
+          "Offset": 34
+        },
+        {
+          "Name": "setupInfo",
+          "Offset": 40
+        },
+        {
+          "Name": "questRestrictionInfo",
+          "Offset": 48
+        },
+        {
+          "Name": "classBoardMaxNumDictionary",
+          "Offset": 56
+        },
+        {
+          "Name": "isReleasedClassBoard",
+          "Offset": 64
+        },
+        {
+          "Name": "isNoneSupportFriendPoint",
+          "Offset": 65
+        },
+        {
+          "Name": "isUseGrandBoard",
+          "Offset": 66
+        }
+      ]
+    },
+    {
+      "Name": "ListViewItem",
+      "Namespace": "",
+      "InstanceSize": 120,
+      "Fields": [
+        {
+          "Name": "selectNum",
+          "Offset": 16
+        },
+        {
+          "Name": "index",
+          "Offset": 20
+        },
+        {
+          "Name": "sortIndex",
+          "Offset": 24
+        },
+        {
+          "Name": "loopIndex",
+          "Offset": 28
+        },
+        {
+          "Name": "sortValue0",
+          "Offset": 32
+        },
+        {
+          "Name": "sortValue0B",
+          "Offset": 40
+        },
+        {
+          "Name": "sortValue1",
+          "Offset": 48
+        },
+        {
+          "Name": "sortStr1",
+          "Offset": 56
+        },
+        {
+          "Name": "sortValue1B",
+          "Offset": 64
+        },
+        {
+          "Name": "sortValue2",
+          "Offset": 72
+        },
+        {
+          "Name": "sortValue2B",
+          "Offset": 80
+        },
+        {
+          "Name": "sortValueLast",
+          "Offset": 88
+        },
+        {
+          "Name": "isTermination",
+          "Offset": 96
+        },
+        {
+          "Name": "isTerminationSpace",
+          "Offset": 97
+        },
+        {
+          "Name": "basePosition",
+          "Offset": 100
+        },
+        {
+          "Name": "viewObject",
+          "Offset": 112
+        }
+      ]
+    },
+    {
+      "Name": "ListViewItem[]",
+      "Namespace": "",
+      "InstanceSize": 32,
+      "Fields": []
+    },
+    {
+      "Name": "ListViewManager",
+      "Namespace": "",
+      "InstanceSize": 328,
+      "Fields": [
+        {
+          "Name": "dropObjectList",
+          "Offset": 32
+        },
+        {
+          "Name": "indicator",
+          "Offset": 40
+        },
+        {
+          "Name": "emptyMessageBase",
+          "Offset": 48
+        },
+        {
+          "Name": "emptyMessageLabel",
+          "Offset": 56
+        },
+        {
+          "Name": "sortKindLabel",
+          "Offset": 64
+        },
+        {
+          "Name": "sortOrderSprite",
+          "Offset": 72
+        },
+        {
+          "Name": "scrollView",
+          "Offset": 80
+        },
+        {
+          "Name": "scrollBar",
+          "Offset": 88
+        },
+        {
+          "Name": "seed",
+          "Offset": 96
+        },
+        {
+          "Name": "dropDragPrefab",
+          "Offset": 104
+        },
+        {
+          "Name": "clipRange",
+          "Offset": 112
+        },
+        {
+          "Name": "dragParentObject",
+          "Offset": 120
+        },
+        {
+          "Name": "dropList",
+          "Offset": 128
+        },
+        {
+          "Name": "sortKindButton",
+          "Offset": 136
+        },
+        {
+          "Name": "sortOrderButton",
+          "Offset": 144
+        },
+        {
+          "Name": "listDragPrefab",
+          "Offset": 152
+        },
+        {
+          "Name": "clipOffset",
+          "Offset": 160
+        },
+        {
+          "Name": "topFocusOffset",
+          "Offset": 168
+        },
+        {
+          "Name": "isLoop",
+          "Offset": 172
+        },
+        {
+          "Name": "SortObject",
+          "Offset": 176
+        },
+        {
+          "Name": "sort",
+          "Offset": 184
+        },
+        {
+          "Name": "itemList",
+          "Offset": 192
+        },
+        {
+          "Name": "itemSortList",
+          "Offset": 200
+        },
+        {
+          "Name": "objectList",
+          "Offset": 208
+        },
+        {
+          "Name": "isInput",
+          "Offset": 216
+        },
+        {
+          "Name": "isScrollRefresh",
+          "Offset": 217
+        },
+        {
+          "Name": "execObjectExtraFlag",
+          "Offset": 218
+        },
+        {
+          "Name": "objectStock",
+          "Offset": 224
+        },
+        {
+          "Name": "topItem",
+          "Offset": 232
+        },
+        {
+          "Name": "bottomItem",
+          "Offset": 240
+        },
+        {
+          "Name": "leftItem",
+          "Offset": 248
+        },
+        {
+          "Name": "rightItem",
+          "Offset": 256
+        },
+        {
+          "Name": "centerItem",
+          "Offset": 264
+        },
+        {
+          "Name": "horizontalItem",
+          "Offset": 272
+        },
+        {
+          "Name": "verticalItem",
+          "Offset": 280
+        },
+        {
+          "Name": "isAllDisp",
+          "Offset": 288
+        },
+        {
+          "Name": "terminalIndex",
+          "Offset": 292
+        },
+        {
+          "Name": "callbackAfterScroll",
+          "Offset": 296
+        },
+        {
+          "Name": "oldScrollPosition",
+          "Offset": 304
+        },
+        {
+          "Name": "isIndecatorRefresh",
+          "Offset": 316
+        },
+        {
+          "Name": "scrollBarValue",
+          "Offset": 320
+        },
+        {
+          "Name": "lastSelectIndex",
+          "Offset": 324
+        },
+        {
+          "Name": "SVTEQ_SCROLL_SAVE_KEY",
+          "Offset": 0
+        }
+      ]
+    },
+    {
+      "Name": "ListViewObject",
+      "Namespace": "",
+      "InstanceSize": 120,
+      "Fields": [
+        {
+          "Name": "BASE_MOVE_TIME",
+          "Offset": 0
+        },
+        {
+          "Name": "dispObject",
+          "Offset": 32
+        },
+        {
+          "Name": "manager",
+          "Offset": 40
+        },
+        {
+          "Name": "dragObjectPrefab",
+          "Offset": 48
+        },
+        {
+          "Name": "linkItem",
+          "Offset": 56
+        },
+        {
+          "Name": "mCollider",
+          "Offset": 64
+        },
+        {
+          "Name": "mDragDrop",
+          "Offset": 72
+        },
+        {
+          "Name": "baseParent",
+          "Offset": 80
+        },
+        {
+          "Name": "basePosition",
+          "Offset": 88
+        },
+        {
+          "Name": "baseScale",
+          "Offset": 100
+        },
+        {
+          "Name": "isBusy",
+          "Offset": 112
+        }
+      ]
+    },
+    {
+      "Name": "PlayMakerFSM",
+      "Namespace": "",
+      "InstanceSize": 64,
+      "Fields": [
+        {
+          "Name": "fsmList",
+          "Offset": 0
+        },
+        {
+          "Name": "MaximizeFileCompatibility",
+          "Offset": 8
+        },
+        {
+          "Name": "ApplicationIsQuitting",
+          "Offset": 9
+        },
+        {
+          "Name": "NotMainThread",
+          "Offset": 10
+        },
+        {
+          "Name": "fsm",
+          "Offset": 32
+        },
+        {
+          "Name": "fsmTemplate",
+          "Offset": 40
+        },
+        {
+          "Name": "eventHandlerComponentsAdded",
+          "Offset": 48
+        },
+        {
+          "Name": "<DrawGizmos>k__BackingField",
+          "Offset": 11
+        },
+        {
+          "Name": "addEventHandlers",
+          "Offset": 56
+        }
+      ]
+    },
+    {
+      "Name": "SceneRootComponent",
+      "Namespace": "",
+      "InstanceSize": 64,
+      "Fields": [
+        {
+          "Name": "myFSM",
+          "Offset": 32
+        },
+        {
+          "Name": "uiRoot",
+          "Offset": 40
+        },
+        {
+          "Name": "manualWidth",
+          "Offset": 48
+        },
+        {
+          "Name": "manualHeight",
+          "Offset": 52
+        },
+        {
+          "Name": "kind",
+          "Offset": 56
+        },
+        {
+          "Name": "depth",
+          "Offset": 60
+        }
+      ]
+    },
+    {
+      "Name": "ServantEntity",
+      "Namespace": "",
+      "InstanceSize": 240,
+      "Fields": [
+        {
+          "Name": "id",
+          "Offset": 16
+        },
+        {
+          "Name": "baseSvtId",
+          "Offset": 32
+        },
+        {
+          "Name": "name",
+          "Offset": 48
+        },
+        {
+          "Name": "nameSave",
+          "Offset": 56
+        },
+        {
+          "Name": "ruby",
+          "Offset": 64
+        },
+        {
+          "Name": "battleName",
+          "Offset": 72
+        },
+        {
+          "Name": "classId",
+          "Offset": 80
+        },
+        {
+          "Name": "type",
+          "Offset": 84
+        },
+        {
+          "Name": "limitMax",
+          "Offset": 88
+        },
+        {
+          "Name": "rewardLv",
+          "Offset": 92
+        },
+        {
+          "Name": "friendshipId",
+          "Offset": 96
+        },
+        {
+          "Name": "maxFriendshipRank",
+          "Offset": 100
+        },
+        {
+          "Name": "genderType",
+          "Offset": 104
+        },
+        {
+          "Name": "attri",
+          "Offset": 108
+        },
+        {
+          "Name": "combineSkillId",
+          "Offset": 112
+        },
+        {
+          "Name": "combineLimitId",
+          "Offset": 116
+        },
+        {
+          "Name": "sellQp",
+          "Offset": 120
+        },
+        {
+          "Name": "sellMana",
+          "Offset": 128
+        },
+        {
+          "Name": "sellRarePri",
+          "Offset": 132
+        },
+        {
+          "Name": "expType",
+          "Offset": 136
+        },
+        {
+          "Name": "combineMaterialId",
+          "Offset": 140
+        },
+        {
+          "Name": "cardIds",
+          "Offset": 144
+        },
+        {
+          "Name": "cost",
+          "Offset": 152
+        },
+        {
+          "Name": "battleSize",
+          "Offset": 156
+        },
+        {
+          "Name": "hpGaugeY",
+          "Offset": 160
+        },
+        {
+          "Name": "classPassive",
+          "Offset": 168
+        },
+        {
+          "Name": "individuality",
+          "Offset": 176
+        },
+        {
+          "Name": "starRate",
+          "Offset": 184
+        },
+        {
+          "Name": "attackAttri",
+          "Offset": 188
+        },
+        {
+          "Name": "script",
+          "Offset": 192
+        },
+        {
+          "Name": "illustratorId",
+          "Offset": 200
+        },
+        {
+          "Name": "cvId",
+          "Offset": 204
+        },
+        {
+          "Name": "collectionNo",
+          "Offset": 208
+        },
+        {
+          "Name": "materialStoryPriority",
+          "Offset": 212
+        },
+        {
+          "Name": "relateQuestIds",
+          "Offset": 216
+        },
+        {
+          "Name": "flag",
+          "Offset": 224
+        },
+        {
+          "Name": "mergedScript",
+          "Offset": 232
+        }
+      ]
+    },
+    {
+      "Name": "ServantLeaderInfo",
+      "Namespace": "",
+      "InstanceSize": 328,
+      "Fields": [
+        {
+          "Name": "supportDeckId",
+          "Offset": 16
+        },
+        {
+          "Name": "userId",
+          "Offset": 24
+        },
+        {
+          "Name": "classId",
+          "Offset": 32
+        },
+        {
+          "Name": "userSvtId",
+          "Offset": 40
+        },
+        {
+          "Name": "svtId",
+          "Offset": 48
+        },
+        {
+          "Name": "limitCount",
+          "Offset": 64
+        },
+        {
+          "Name": "lv",
+          "Offset": 68
+        },
+        {
+          "Name": "exp",
+          "Offset": 72
+        },
+        {
+          "Name": "hp",
+          "Offset": 76
+        },
+        {
+          "Name": "atk",
+          "Offset": 80
+        },
+        {
+          "Name": "adjustHp",
+          "Offset": 84
+        },
+        {
+          "Name": "adjustAtk",
+          "Offset": 88
+        },
+        {
+          "Name": "skillId1",
+          "Offset": 92
+        },
+        {
+          "Name": "skillId2",
+          "Offset": 96
+        },
+        {
+          "Name": "skillId3",
+          "Offset": 100
+        },
+        {
+          "Name": "skillLv1",
+          "Offset": 104
+        },
+        {
+          "Name": "skillLv2",
+          "Offset": 108
+        },
+        {
+          "Name": "skillLv3",
+          "Offset": 112
+        },
+        {
+          "Name": "classPassive",
+          "Offset": 120
+        },
+        {
+          "Name": "treasureDeviceId",
+          "Offset": 128
+        },
+        {
+          "Name": "treasureDeviceLv",
+          "Offset": 132
+        },
+        {
+          "Name": "exceedCount",
+          "Offset": 136
+        },
+        {
+          "Name": "equipTarget1",
+          "Offset": 144
+        },
+        {
+          "Name": "equipTarget2",
+          "Offset": 152
+        },
+        {
+          "Name": "equipTarget3",
+          "Offset": 160
+        },
+        {
+          "Name": "updatedAt",
+          "Offset": 168
+        },
+        {
+          "Name": "imageLimitCount",
+          "Offset": 176
+        },
+        {
+          "Name": "dispLimitCount",
+          "Offset": 180
+        },
+        {
+          "Name": "commandCardLimitCount",
+          "Offset": 184
+        },
+        {
+          "Name": "iconLimitCount",
+          "Offset": 188
+        },
+        {
+          "Name": "portraitLimitCount",
+          "Offset": 192
+        },
+        {
+          "Name": "randomLimitCountTargets",
+          "Offset": 200
+        },
+        {
+          "Name": "commandCode",
+          "Offset": 208
+        },
+        {
+          "Name": "commandCardParam",
+          "Offset": 216
+        },
+        {
+          "Name": "appendPassiveSkill",
+          "Offset": 224
+        },
+        {
+          "Name": "script",
+          "Offset": 232
+        },
+        {
+          "Name": "eventSvtPoint",
+          "Offset": 240
+        },
+        {
+          "Name": "imagePartsGroupInfo",
+          "Offset": 248
+        },
+        {
+          "Name": "afterTransformSvtInfo",
+          "Offset": 256
+        },
+        {
+          "Name": "grandSvt",
+          "Offset": 264
+        },
+        {
+          "Name": "grandGraphId",
+          "Offset": 268
+        },
+        {
+          "Name": "npcFlag",
+          "Offset": 272
+        },
+        {
+          "Name": "overwriteStatus",
+          "Offset": 280
+        },
+        {
+          "Name": "overwriteStatusLimitCount",
+          "Offset": 288
+        },
+        {
+          "Name": "grandInfo",
+          "Offset": 296
+        },
+        {
+          "Name": "<IsUserServant>k__BackingField",
+          "Offset": 304
+        },
+        {
+          "Name": "baseServantEntity",
+          "Offset": 312
+        },
+        {
+          "Name": "saveTransformServantEntity",
+          "Offset": 320
+        }
+      ]
+    },
+    {
+      "Name": "ServantLeaderInfo[]",
+      "Namespace": "",
+      "InstanceSize": 32,
+      "Fields": []
+    },
+    {
+      "Name": "ServantStatusListViewItem",
+      "Namespace": "",
+      "InstanceSize": 600,
+      "Fields": [
+        {
+          "Name": "userGameEntity",
+          "Offset": 16
+        },
+        {
+          "Name": "partyItem",
+          "Offset": 24
+        },
+        {
+          "Name": "memberItem",
+          "Offset": 32
+        },
+        {
+          "Name": "memberNum",
+          "Offset": 40
+        },
+        {
+          "Name": "warBoardPartyItem",
+          "Offset": 48
+        },
+        {
+          "Name": "userSvtEntity",
+          "Offset": 56
+        },
+        {
+          "Name": "equipIdList",
+          "Offset": 64
+        },
+        {
+          "Name": "questRestrictionInfo",
+          "Offset": 72
+        },
+        {
+          "Name": "userSvtCollectionEntity",
+          "Offset": 80
+        },
+        {
+          "Name": "servantLeaderInfo",
+          "Offset": 88
+        },
+        {
+          "Name": "equipTargetInfo",
+          "Offset": 96
+        },
+        {
+          "Name": "userCommandCodeEntity",
+          "Offset": 104
+        },
+        {
+          "Name": "userCommandCodeCollectionEntity",
+          "Offset": 112
+        },
+        {
+          "Name": "isEquipShowMode",
+          "Offset": 120
+        },
+        {
+          "Name": "isNpcFollowerServantEquip",
+          "Offset": 121
+        },
+        {
+          "Name": "isEnableServantQuest",
+          "Offset": 122
+        },
+        {
+          "Name": "baseSvtEntity",
+          "Offset": 128
+        },
+        {
+          "Name": "svtEntity",
+          "Offset": 136
+        },
+        {
+          "Name": "svtLimitEntity",
+          "Offset": 144
+        },
+        {
+          "Name": "svtExpEntity",
+          "Offset": 152
+        },
+        {
+          "Name": "svtCommentEntityList",
+          "Offset": 160
+        },
+        {
+          "Name": "favoriteUserSvtId",
+          "Offset": 168
+        },
+        {
+          "Name": "pushUserSvtId",
+          "Offset": 176
+        },
+        {
+          "Name": "commandCodeEntity",
+          "Offset": 184
+        },
+        {
+          "Name": "commandCodeCommentEntity",
+          "Offset": 192
+        },
+        {
+          "Name": "commandCodeIdList",
+          "Offset": 200
+        },
+        {
+          "Name": "commandCardParam",
+          "Offset": 208
+        },
+        {
+          "Name": "tempLimitCountSetting",
+          "Offset": 216
+        },
+        {
+          "Name": "tempTransformLimitCountSetting",
+          "Offset": 224
+        },
+        {
+          "Name": "currentLimitCountSetting",
+          "Offset": 232
+        },
+        {
+          "Name": "<ModifyTransformVal>k__BackingField",
+          "Offset": 240
+        },
+        {
+          "Name": "svtCommonFlag",
+          "Offset": 244
+        },
+        {
+          "Name": "enableTdSpeed",
+          "Offset": 248
+        },
+        {
+          "Name": "changeVoiceFlag",
+          "Offset": 252
+        },
+        {
+          "Name": "enableChangeVoice",
+          "Offset": 256
+        },
+        {
+          "Name": "enableVoiceEffect",
+          "Offset": 257
+        },
+        {
+          "Name": "isLock",
+          "Offset": 258
+        },
+        {
+          "Name": "isChoice",
+          "Offset": 259
+        },
+        {
+          "Name": "isUse",
+          "Offset": 260
+        },
+        {
+          "Name": "isDisplayRandomLimitCount",
+          "Offset": 261
+        },
+        {
+          "Name": "oldEquipTargetId1",
+          "Offset": 264
+        },
+        {
+          "Name": "equipTargetId1",
+          "Offset": 272
+        },
+        {
+          "Name": "equipUserSvtEntity",
+          "Offset": 280
+        },
+        {
+          "Name": "equipServantEntity",
+          "Offset": 288
+        },
+        {
+          "Name": "equipSvtLimitEntity",
+          "Offset": 296
+        },
+        {
+          "Name": "equipGrandServantEntityList",
+          "Offset": 304
+        },
+        {
+          "Name": "equipUserGrandServantEntityList",
+          "Offset": 312
+        },
+        {
+          "Name": "equipGrandServantLimitEntityList",
+          "Offset": 320
+        },
+        {
+          "Name": "grandServantEquipIdList",
+          "Offset": 328
+        },
+        {
+          "Name": "grandServantSkillInfoList",
+          "Offset": 336
+        },
+        {
+          "Name": "grandServantEquipTargetIdList",
+          "Offset": 344
+        },
+        {
+          "Name": "isCollection",
+          "Offset": 352
+        },
+        {
+          "Name": "collectionLv",
+          "Offset": 356
+        },
+        {
+          "Name": "collectionHp",
+          "Offset": 360
+        },
+        {
+          "Name": "collectionAtk",
+          "Offset": 364
+        },
+        {
+          "Name": "isTdResult",
+          "Offset": 368
+        },
+        {
+          "Name": "tdInfo",
+          "Offset": 376
+        },
+        {
+          "Name": "skillInfoList",
+          "Offset": 384
+        },
+        {
+          "Name": "passiveSkillIdList",
+          "Offset": 392
+        },
+        {
+          "Name": "passiveSkillTitleMessageList",
+          "Offset": 400
+        },
+        {
+          "Name": "passiveSkillExplanationMessageList",
+          "Offset": 408
+        },
+        {
+          "Name": "appendPassiveSkillIdList",
+          "Offset": 416
+        },
+        {
+          "Name": "appendPassiveSkillLvList",
+          "Offset": 424
+        },
+        {
+          "Name": "appendPassiveSkillTitleMessageList",
+          "Offset": 432
+        },
+        {
+          "Name": "appendPassiveSkillExplanationMessageList",
+          "Offset": 440
+        },
+        {
+          "Name": "appendPassiveSkillReleaseStateList",
+          "Offset": 448
+        },
+        {
+          "Name": "equipSkillInfoList",
+          "Offset": 456
+        },
+        {
+          "Name": "<CanMoveCombine>k__BackingField",
+          "Offset": 464
+        },
+        {
+          "Name": "<IsDisplayCombineButton>k__BackingField",
+          "Offset": 465
+        },
+        {
+          "Name": "<IsTransformed>k__BackingField",
+          "Offset": 466
+        },
+        {
+          "Name": "<IsTransformServant>k__BackingField",
+          "Offset": 467
+        },
+        {
+          "Name": "<TransformedSvtId>k__BackingField",
+          "Offset": 468
+        },
+        {
+          "Name": "<TransformedServantDispLimitCount>k__BackingField",
+          "Offset": 472
+        },
+        {
+          "Name": "<TransformedServant>k__BackingField",
+          "Offset": 480
+        },
+        {
+          "Name": "transformInfoBefore",
+          "Offset": 488
+        },
+        {
+          "Name": "transformInfoAfter",
+          "Offset": 496
+        },
+        {
+          "Name": "transformedAtk",
+          "Offset": 504
+        },
+        {
+          "Name": "transformedHp",
+          "Offset": 508
+        },
+        {
+          "Name": "transformedServantLimitEntity",
+          "Offset": 512
+        },
+        {
+          "Name": "transformedSkillInfoList",
+          "Offset": 520
+        },
+        {
+          "Name": "transformedPassiveSkillIdList",
+          "Offset": 528
+        },
+        {
+          "Name": "transformedPassiveSkillTitleMessageList",
+          "Offset": 536
+        },
+        {
+          "Name": "transformedPassiveSkillExplanationMessageList",
+          "Offset": 544
+        },
+        {
+          "Name": "transformedTdInfo",
+          "Offset": 552
+        },
+        {
+          "Name": "<TempOverwriteTreasureDeviceLv>k__BackingField",
+          "Offset": 560
+        },
+        {
+          "Name": "isFriendShipEquipSkillChange",
+          "Offset": 564
+        },
+        {
+          "Name": "overwriteStatus",
+          "Offset": 568
+        },
+        {
+          "Name": "<GrandInfo>k__BackingField",
+          "Offset": 576
+        },
+        {
+          "Name": "<IsGrandServant>k__BackingField",
+          "Offset": 584
+        },
+        {
+          "Name": "<IsMyEquip>k__BackingField",
+          "Offset": 585
+        },
+        {
+          "Name": "<BeforeClearQuestId>k__BackingField",
+          "Offset": 588
+        },
+        {
+          "Name": "<IsOpenSourceMySvt>k__BackingField",
+          "Offset": 592
+        },
+        {
+          "Name": "<IsOpenSourceOtherSvt>k__BackingField",
+          "Offset": 593
+        }
+      ]
+    },
+    {
+      "Name": "UILabel",
+      "Namespace": "",
+      "InstanceSize": 680,
+      "Fields": [
+        {
+          "Name": "keepCrispWhenShrunk",
+          "Offset": 392
+        },
+        {
+          "Name": "mTrueTypeFont",
+          "Offset": 400
+        },
+        {
+          "Name": "mFont",
+          "Offset": 408
+        },
+        {
+          "Name": "mText",
+          "Offset": 416
+        },
+        {
+          "Name": "mFontSize",
+          "Offset": 424
+        },
+        {
+          "Name": "mFontStyle",
+          "Offset": 428
+        },
+        {
+          "Name": "mAlignment",
+          "Offset": 432
+        },
+        {
+          "Name": "mEncoding",
+          "Offset": 436
+        },
+        {
+          "Name": "mMaxLineCount",
+          "Offset": 440
+        },
+        {
+          "Name": "mEffectStyle",
+          "Offset": 444
+        },
+        {
+          "Name": "mEffectColor",
+          "Offset": 448
+        },
+        {
+          "Name": "mSymbols",
+          "Offset": 464
+        },
+        {
+          "Name": "mEffectDistance",
+          "Offset": 468
+        },
+        {
+          "Name": "mOverflow",
+          "Offset": 476
+        },
+        {
+          "Name": "mMaterial",
+          "Offset": 480
+        },
+        {
+          "Name": "mApplyGradient",
+          "Offset": 488
+        },
+        {
+          "Name": "mGradientTop",
+          "Offset": 492
+        },
+        {
+          "Name": "mGradientBottom",
+          "Offset": 508
+        },
+        {
+          "Name": "mSpacingX",
+          "Offset": 524
+        },
+        {
+          "Name": "mSpacingY",
+          "Offset": 528
+        },
+        {
+          "Name": "mUseFloatSpacing",
+          "Offset": 532
+        },
+        {
+          "Name": "mFloatSpacingX",
+          "Offset": 536
+        },
+        {
+          "Name": "mFloatSpacingY",
+          "Offset": 540
+        },
+        {
+          "Name": "mShrinkToFit",
+          "Offset": 544
+        },
+        {
+          "Name": "mMaxLineWidth",
+          "Offset": 548
+        },
+        {
+          "Name": "mMaxLineHeight",
+          "Offset": 552
+        },
+        {
+          "Name": "mLineWidth",
+          "Offset": 556
+        },
+        {
+          "Name": "mMultiline",
+          "Offset": 560
+        },
+        {
+          "Name": "specificGradientTop",
+          "Offset": 564
+        },
+        {
+          "Name": "specificGradientBottom",
+          "Offset": 580
+        },
+        {
+          "Name": "specificOutline",
+          "Offset": 596
+        },
+        {
+          "Name": "localKey",
+          "Offset": 616
+        },
+        {
+          "Name": "mActiveTTF",
+          "Offset": 624
+        },
+        {
+          "Name": "mDensity",
+          "Offset": 632
+        },
+        {
+          "Name": "mShouldBeProcessed",
+          "Offset": 636
+        },
+        {
+          "Name": "mProcessedText",
+          "Offset": 640
+        },
+        {
+          "Name": "mPremultiply",
+          "Offset": 648
+        },
+        {
+          "Name": "mCalculatedSize",
+          "Offset": 652
+        },
+        {
+          "Name": "mScale",
+          "Offset": 660
+        },
+        {
+          "Name": "mPrintedSize",
+          "Offset": 664
+        },
+        {
+          "Name": "mLastWidth",
+          "Offset": 668
+        },
+        {
+          "Name": "mLastHeight",
+          "Offset": 672
+        },
+        {
+          "Name": "mList",
+          "Offset": 0
+        },
+        {
+          "Name": "mFontUsage",
+          "Offset": 8
+        },
+        {
+          "Name": "mTexRebuildAdded",
+          "Offset": 16
+        },
+        {
+          "Name": "mTempVerts",
+          "Offset": 24
+        },
+        {
+          "Name": "mTempIndices",
+          "Offset": 32
+        },
+        {
+          "Name": "defaultFont",
+          "Offset": 40
+        }
+      ]
+    },
+    {
+      "Name": "UIRangeLabel",
+      "Namespace": "",
+      "InstanceSize": 64,
+      "Fields": [
+        {
+          "Name": "textBase",
+          "Offset": 32
+        },
+        {
+          "Name": "textLabel",
+          "Offset": 40
+        },
+        {
+          "Name": "iconSprite",
+          "Offset": 48
+        },
+        {
+          "Name": "blankSize",
+          "Offset": 56
+        },
+        {
+          "Name": "textWidth",
+          "Offset": 60
+        }
+      ]
+    },
+    {
+      "Name": "UIRect",
+      "Namespace": "",
+      "InstanceSize": 152,
+      "Fields": [
+        {
+          "Name": "leftAnchor",
+          "Offset": 32
+        },
+        {
+          "Name": "rightAnchor",
+          "Offset": 40
+        },
+        {
+          "Name": "bottomAnchor",
+          "Offset": 48
+        },
+        {
+          "Name": "topAnchor",
+          "Offset": 56
+        },
+        {
+          "Name": "updateAnchors",
+          "Offset": 64
+        },
+        {
+          "Name": "mGo",
+          "Offset": 72
+        },
+        {
+          "Name": "mTrans",
+          "Offset": 80
+        },
+        {
+          "Name": "mChildren",
+          "Offset": 88
+        },
+        {
+          "Name": "mChanged",
+          "Offset": 96
+        },
+        {
+          "Name": "mStarted",
+          "Offset": 97
+        },
+        {
+          "Name": "mParentFound",
+          "Offset": 98
+        },
+        {
+          "Name": "mUpdateAnchors",
+          "Offset": 99
+        },
+        {
+          "Name": "mUpdateFrame",
+          "Offset": 100
+        },
+        {
+          "Name": "mAnchorsCached",
+          "Offset": 104
+        },
+        {
+          "Name": "mRoot",
+          "Offset": 112
+        },
+        {
+          "Name": "mParent",
+          "Offset": 120
+        },
+        {
+          "Name": "mRootSet",
+          "Offset": 128
+        },
+        {
+          "Name": "mCam",
+          "Offset": 136
+        },
+        {
+          "Name": "finalAlpha",
+          "Offset": 144
+        },
+        {
+          "Name": "mSides",
+          "Offset": 0
+        }
+      ]
+    },
+    {
+      "Name": "UIWidget",
+      "Namespace": "",
+      "InstanceSize": 392,
+      "Fields": [
+        {
+          "Name": "mColor",
+          "Offset": 148
+        },
+        {
+          "Name": "mPivot",
+          "Offset": 164
+        },
+        {
+          "Name": "mWidth",
+          "Offset": 168
+        },
+        {
+          "Name": "mHeight",
+          "Offset": 172
+        },
+        {
+          "Name": "mDepth",
+          "Offset": 176
+        },
+        {
+          "Name": "mUseOriginalMaterial",
+          "Offset": 180
+        },
+        {
+          "Name": "onChange",
+          "Offset": 184
+        },
+        {
+          "Name": "onPostFill",
+          "Offset": 192
+        },
+        {
+          "Name": "mOnRender",
+          "Offset": 200
+        },
+        {
+          "Name": "autoResizeBoxCollider",
+          "Offset": 208
+        },
+        {
+          "Name": "hideIfOffScreen",
+          "Offset": 209
+        },
+        {
+          "Name": "keepAspectRatio",
+          "Offset": 212
+        },
+        {
+          "Name": "aspectRatio",
+          "Offset": 216
+        },
+        {
+          "Name": "hitCheck",
+          "Offset": 224
+        },
+        {
+          "Name": "panel",
+          "Offset": 232
+        },
+        {
+          "Name": "geometry",
+          "Offset": 240
+        },
+        {
+          "Name": "fillGeometry",
+          "Offset": 248
+        },
+        {
+          "Name": "mPlayMode",
+          "Offset": 249
+        },
+        {
+          "Name": "mDrawRegion",
+          "Offset": 252
+        },
+        {
+          "Name": "mLocalToPanel",
+          "Offset": 268
+        },
+        {
+          "Name": "mIsVisibleByAlpha",
+          "Offset": 332
+        },
+        {
+          "Name": "mIsVisibleByPanel",
+          "Offset": 333
+        },
+        {
+          "Name": "mIsInFront",
+          "Offset": 334
+        },
+        {
+          "Name": "mLastAlpha",
+          "Offset": 336
+        },
+        {
+          "Name": "mMoved",
+          "Offset": 340
+        },
+        {
+          "Name": "drawCall",
+          "Offset": 344
+        },
+        {
+          "Name": "mCorners",
+          "Offset": 352
+        },
+        {
+          "Name": "mAlphaFrameID",
+          "Offset": 360
+        },
+        {
+          "Name": "mMatrixFrame",
+          "Offset": 364
+        },
+        {
+          "Name": "mOldV0",
+          "Offset": 368
+        },
+        {
+          "Name": "mOldV1",
+          "Offset": 380
+        }
+      ]
+    },
+    {
+      "Name": "Fsm",
+      "Namespace": "HutongGames.PlayMaker",
+      "InstanceSize": 488,
+      "Fields": [
+        {
+          "Name": "CurrentDataVersion",
+          "Offset": 0
+        },
+        {
+          "Name": "DefaultMaxLoops",
+          "Offset": 0
+        },
+        {
+          "Name": "updateHelperSetDirty",
+          "Offset": 16
+        },
+        {
+          "Name": "StartStateName",
+          "Offset": 0
+        },
+        {
+          "Name": "EventData",
+          "Offset": 0
+        },
+        {
+          "Name": "debugLookAtColor",
+          "Offset": 8
+        },
+        {
+          "Name": "debugRaycastColor",
+          "Offset": 24
+        },
+        {
+          "Name": "dataVersion",
+          "Offset": 24
+        },
+        {
+          "Name": "owner",
+          "Offset": 32
+        },
+        {
+          "Name": "usedInTemplate",
+          "Offset": 40
+        },
+        {
+          "Name": "name",
+          "Offset": 48
+        },
+        {
+          "Name": "startState",
+          "Offset": 56
+        },
+        {
+          "Name": "states",
+          "Offset": 64
+        },
+        {
+          "Name": "events",
+          "Offset": 72
+        },
+        {
+          "Name": "globalTransitions",
+          "Offset": 80
+        },
+        {
+          "Name": "variables",
+          "Offset": 88
+        },
+        {
+          "Name": "description",
+          "Offset": 96
+        },
+        {
+          "Name": "docUrl",
+          "Offset": 104
+        },
+        {
+          "Name": "showStateLabel",
+          "Offset": 112
+        },
+        {
+          "Name": "maxLoopCount",
+          "Offset": 116
+        },
+        {
+          "Name": "watermark",
+          "Offset": 120
+        },
+        {
+          "Name": "password",
+          "Offset": 128
+        },
+        {
+          "Name": "locked",
+          "Offset": 136
+        },
+        {
+          "Name": "manualUpdate",
+          "Offset": 137
+        },
+        {
+          "Name": "keepDelayedEventsOnStateExit",
+          "Offset": 138
+        },
+        {
+          "Name": "preprocessed",
+          "Offset": 139
+        },
+        {
+          "Name": "host",
+          "Offset": 144
+        },
+        {
+          "Name": "rootFsm",
+          "Offset": 152
+        },
+        {
+          "Name": "subFsmList",
+          "Offset": 160
+        },
+        {
+          "Name": "setDirty",
+          "Offset": 168
+        },
+        {
+          "Name": "activeStateEntered",
+          "Offset": 169
+        },
+        {
+          "Name": "ExposedEvents",
+          "Offset": 176
+        },
+        {
+          "Name": "myLog",
+          "Offset": 184
+        },
+        {
+          "Name": "RestartOnEnable",
+          "Offset": 192
+        },
+        {
+          "Name": "<Started>k__BackingField",
+          "Offset": 193
+        },
+        {
+          "Name": "EnableDebugFlow",
+          "Offset": 194
+        },
+        {
+          "Name": "EnableBreakpoints",
+          "Offset": 195
+        },
+        {
+          "Name": "StepFrame",
+          "Offset": 196
+        },
+        {
+          "Name": "delayedEvents",
+          "Offset": 200
+        },
+        {
+          "Name": "updateEvents",
+          "Offset": 208
+        },
+        {
+          "Name": "removeEvents",
+          "Offset": 216
+        },
+        {
+          "Name": "editorFlags",
+          "Offset": 224
+        },
+        {
+          "Name": "<EventTarget>k__BackingField",
+          "Offset": 232
+        },
+        {
+          "Name": "initialized",
+          "Offset": 240
+        },
+        {
+          "Name": "<Finished>k__BackingField",
+          "Offset": 241
+        },
+        {
+          "Name": "activeStateName",
+          "Offset": 248
+        },
+        {
+          "Name": "activeState",
+          "Offset": 256
+        },
+        {
+          "Name": "switchToState",
+          "Offset": 264
+        },
+        {
+          "Name": "previousActiveState",
+          "Offset": 272
+        },
+        {
+          "Name": "<LastTransition>k__BackingField",
+          "Offset": 280
+        },
+        {
+          "Name": "StateChanged",
+          "Offset": 288
+        },
+        {
+          "Name": "<IsModifiedPrefabInstance>k__BackingField",
+          "Offset": 296
+        },
+        {
+          "Name": "StateColors",
+          "Offset": 40
+        },
+        {
+          "Name": "editState",
+          "Offset": 304
+        },
+        {
+          "Name": "<LastClickedObject>k__BackingField",
+          "Offset": 48
+        },
+        {
+          "Name": "<BreakpointsEnabled>k__BackingField",
+          "Offset": 56
+        },
+        {
+          "Name": "<HitBreakpoint>k__BackingField",
+          "Offset": 57
+        },
+        {
+          "Name": "<BreakAtFsm>k__BackingField",
+          "Offset": 64
+        },
+        {
+          "Name": "<BreakAtState>k__BackingField",
+          "Offset": 72
+        },
+        {
+          "Name": "<IsBreak>k__BackingField",
+          "Offset": 80
+        },
+        {
+          "Name": "<IsErrorBreak>k__BackingField",
+          "Offset": 81
+        },
+        {
+          "Name": "<LastError>k__BackingField",
+          "Offset": 88
+        },
+        {
+          "Name": "<StepToStateChange>k__BackingField",
+          "Offset": 96
+        },
+        {
+          "Name": "<StepFsm>k__BackingField",
+          "Offset": 104
+        },
+        {
+          "Name": "<SwitchedState>k__BackingField",
+          "Offset": 312
+        },
+        {
+          "Name": "mouseEvents",
+          "Offset": 313
+        },
+        {
+          "Name": "handleLevelLoaded",
+          "Offset": 314
+        },
+        {
+          "Name": "handleTriggerEnter2D",
+          "Offset": 315
+        },
+        {
+          "Name": "handleTriggerExit2D",
+          "Offset": 316
+        },
+        {
+          "Name": "handleTriggerStay2D",
+          "Offset": 317
+        },
+        {
+          "Name": "handleCollisionEnter2D",
+          "Offset": 318
+        },
+        {
+          "Name": "handleCollisionExit2D",
+          "Offset": 319
+        },
+        {
+          "Name": "handleCollisionStay2D",
+          "Offset": 320
+        },
+        {
+          "Name": "handleTriggerEnter",
+          "Offset": 321
+        },
+        {
+          "Name": "handleTriggerExit",
+          "Offset": 322
+        },
+        {
+          "Name": "handleTriggerStay",
+          "Offset": 323
+        },
+        {
+          "Name": "handleCollisionEnter",
+          "Offset": 324
+        },
+        {
+          "Name": "handleCollisionExit",
+          "Offset": 325
+        },
+        {
+          "Name": "handleCollisionStay",
+          "Offset": 326
+        },
+        {
+          "Name": "handleParticleCollision",
+          "Offset": 327
+        },
+        {
+          "Name": "handleControllerColliderHit",
+          "Offset": 328
+        },
+        {
+          "Name": "handleJointBreak",
+          "Offset": 329
+        },
+        {
+          "Name": "handleJointBreak2D",
+          "Offset": 330
+        },
+        {
+          "Name": "handleOnGUI",
+          "Offset": 331
+        },
+        {
+          "Name": "handleFixedUpdate",
+          "Offset": 332
+        },
+        {
+          "Name": "handleLateUpdate",
+          "Offset": 333
+        },
+        {
+          "Name": "handleApplicationEvents",
+          "Offset": 334
+        },
+        {
+          "Name": "handleUiEvents",
+          "Offset": 336
+        },
+        {
+          "Name": "handleLegacyNetworking",
+          "Offset": 340
+        },
+        {
+          "Name": "<CollisionInfo>k__BackingField",
+          "Offset": 344
+        },
+        {
+          "Name": "<TriggerCollider>k__BackingField",
+          "Offset": 352
+        },
+        {
+          "Name": "<Collision2DInfo>k__BackingField",
+          "Offset": 360
+        },
+        {
+          "Name": "<TriggerCollider2D>k__BackingField",
+          "Offset": 368
+        },
+        {
+          "Name": "<JointBreakForce>k__BackingField",
+          "Offset": 376
+        },
+        {
+          "Name": "<BrokenJoint2D>k__BackingField",
+          "Offset": 384
+        },
+        {
+          "Name": "<ParticleCollisionGO>k__BackingField",
+          "Offset": 392
+        },
+        {
+          "Name": "<TriggerName>k__BackingField",
+          "Offset": 400
+        },
+        {
+          "Name": "<CollisionName>k__BackingField",
+          "Offset": 408
+        },
+        {
+          "Name": "<Trigger2dName>k__BackingField",
+          "Offset": 416
+        },
+        {
+          "Name": "<Collision2dName>k__BackingField",
+          "Offset": 424
+        },
+        {
+          "Name": "<ControllerCollider>k__BackingField",
+          "Offset": 432
+        },
+        {
+          "Name": "<RaycastHitInfo>k__BackingField",
+          "Offset": 440
+        },
+        {
+          "Name": "lastRaycastHit2DInfoLUT",
+          "Offset": 112
+        },
+        {
+          "Name": "handleAnimatorMove",
+          "Offset": 484
+        },
+        {
+          "Name": "handleAnimatorIK",
+          "Offset": 485
+        },
+        {
+          "Name": "targetSelf",
+          "Offset": 120
+        }
+      ]
+    },
+    {
+      "Name": "Delegate",
+      "Namespace": "System",
+      "InstanceSize": 120,
+      "Fields": [
+        {
+          "Name": "method_ptr",
+          "Offset": 16
+        },
+        {
+          "Name": "invoke_impl",
+          "Offset": 24
+        },
+        {
+          "Name": "m_target",
+          "Offset": 32
+        },
+        {
+          "Name": "method",
+          "Offset": 40
+        },
+        {
+          "Name": "delegate_trampoline",
+          "Offset": 48
+        },
+        {
+          "Name": "extra_arg",
+          "Offset": 56
+        },
+        {
+          "Name": "method_code",
+          "Offset": 64
+        },
+        {
+          "Name": "interp_method",
+          "Offset": 72
+        },
+        {
+          "Name": "interp_invoke_impl",
+          "Offset": 80
+        },
+        {
+          "Name": "method_info",
+          "Offset": 88
+        },
+        {
+          "Name": "original_method_info",
+          "Offset": 96
+        },
+        {
+          "Name": "data",
+          "Offset": 104
+        },
+        {
+          "Name": "method_is_virtual",
+          "Offset": 112
+        }
+      ]
+    },
+    {
+      "Name": "MulticastDelegate",
+      "Namespace": "System",
+      "InstanceSize": 128,
+      "Fields": [
+        {
+          "Name": "delegates",
+          "Offset": 120
+        }
+      ]
+    },
+    {
+      "Name": "String",
+      "Namespace": "System",
+      "InstanceSize": 24,
+      "Fields": [
+        {
+          "Name": "StackallocIntBufferSizeLimit",
+          "Offset": 0
+        },
+        {
+          "Name": "PROBABILISTICMAP_BLOCK_INDEX_MASK",
+          "Offset": 0
+        },
+        {
+          "Name": "PROBABILISTICMAP_BLOCK_INDEX_SHIFT",
+          "Offset": 0
+        },
+        {
+          "Name": "PROBABILISTICMAP_SIZE",
+          "Offset": 0
+        },
+        {
+          "Name": "_stringLength",
+          "Offset": 16
+        },
+        {
+          "Name": "_firstChar",
+          "Offset": 20
+        },
+        {
+          "Name": "Empty",
+          "Offset": 0
+        }
+      ]
+    },
+    {
+      "Name": "List`1",
+      "Namespace": "System.Collections.Generic",
+      "InstanceSize": 40,
+      "Fields": [
+        {
+          "Name": "_items",
+          "Offset": 16
+        },
+        {
+          "Name": "_size",
+          "Offset": 24
+        },
+        {
+          "Name": "_version",
+          "Offset": 28
+        },
+        {
+          "Name": "_syncRoot",
+          "Offset": 32
+        },
+        {
+          "Name": "s_emptyArray",
+          "Offset": 0
+        }
+      ]
+    },
+    {
+      "Name": "Behaviour",
+      "Namespace": "UnityEngine",
+      "InstanceSize": 24,
+      "Fields": []
+    },
+    {
+      "Name": "Component",
+      "Namespace": "UnityEngine",
+      "InstanceSize": 24,
+      "Fields": []
+    },
+    {
+      "Name": "MonoBehaviour",
+      "Namespace": "UnityEngine",
+      "InstanceSize": 32,
+      "Fields": [
+        {
+          "Name": "m_CancellationTokenSource",
+          "Offset": 24
+        }
+      ]
+    },
+    {
+      "Name": "Object",
+      "Namespace": "UnityEngine",
+      "InstanceSize": 24,
+      "Fields": [
+        {
+          "Name": "kInstanceID_None",
+          "Offset": 0
+        },
+        {
+          "Name": "m_CachedPtr",
+          "Offset": 16
+        },
+        {
+          "Name": "OffsetOfInstanceIDInCPlusPlusObject",
+          "Offset": 0
+        },
+        {
+          "Name": "objectIsNullMessage",
+          "Offset": 0
+        },
+        {
+          "Name": "cloneDestroyedMessage",
+          "Offset": 0
+        }
+      ]
+    }
+  ],
+  "metadataTypes": [
+    {
+      "Name": "AppendPassiveSkillInfo",
+      "NameOffset": 1328642,
+      "InstanceSize": 24
+    },
+    {
+      "Name": "BaseMonoBehaviour",
+      "NameOffset": 1286112,
+      "InstanceSize": 32
+    },
+    {
+      "Name": "CallbackFunc",
+      "NameOffset": 899008,
+      "InstanceSize": 128
+    },
+    {
+      "Name": "CombineCommandCodeListViewManager",
+      "NameOffset": 2071435,
+      "InstanceSize": 600
+    },
+    {
+      "Name": "EquipTargetInfo",
+      "NameOffset": 1350254,
+      "InstanceSize": 152
+    },
+    {
+      "Name": "EventTradeListViewItemManager",
+      "NameOffset": 2210739,
+      "InstanceSize": 600
+    },
+    {
+      "Name": "FollowerInfo",
+      "NameOffset": 1354612,
+      "InstanceSize": 168
+    },
+    {
+      "Name": "FollowerRootComponent",
+      "NameOffset": 2235978,
+      "InstanceSize": 232
+    },
+    {
+      "Name": "FollowerSelectItemListViewItem",
+      "NameOffset": 2237446,
+      "InstanceSize": 288
+    },
+    {
+      "Name": "FollowerSelectItemListViewItemDraw",
+      "NameOffset": 2239914,
+      "InstanceSize": 728
+    },
+    {
+      "Name": "FollowerSelectItemListViewManager",
+      "NameOffset": 2241141,
+      "InstanceSize": 600
+    },
+    {
+      "Name": "FollowerSelectItemListViewObject",
+      "NameOffset": 2243063,
+      "InstanceSize": 160
+    },
+    {
+      "Name": "FollowerSelectItemOption",
+      "NameOffset": 2242647,
+      "InstanceSize": 72
+    },
+    {
+      "Name": "ListViewItem",
+      "NameOffset": 1241844,
+      "InstanceSize": 120
+    },
+    {
+      "Name": "ListViewObject",
+      "NameOffset": 1551548,
+      "InstanceSize": 120
+    },
+    {
+      "Name": "PlayMakerFSM",
+      "NameOffset": 3873890,
+      "InstanceSize": 64
+    },
+    {
+      "Name": "SceneRootComponent",
+      "NameOffset": 1319552,
+      "InstanceSize": 64
+    },
+    {
+      "Name": "ServantEntity",
+      "NameOffset": 1247063,
+      "InstanceSize": 240
+    },
+    {
+      "Name": "ServantStatusListViewItem",
+      "NameOffset": 1065229,
+      "InstanceSize": 600
+    },
+    {
+      "Name": "UILabel",
+      "NameOffset": 3808461,
+      "InstanceSize": 680
+    },
+    {
+      "Name": "UIRangeLabel",
+      "NameOffset": 1275659,
+      "InstanceSize": 64
+    },
+    {
+      "Name": "UIRect",
+      "NameOffset": 3804001,
+      "InstanceSize": 152
+    },
+    {
+      "Name": "UIWidget",
+      "NameOffset": 3804637,
+      "InstanceSize": 392
+    },
+    {
+      "Name": "Fsm",
+      "NameOffset": 3874584,
+      "InstanceSize": 488
+    },
+    {
+      "Name": "Delegate",
+      "NameOffset": 2869356,
+      "InstanceSize": 120
+    },
+    {
+      "Name": "MulticastDelegate",
+      "NameOffset": 2908236,
+      "InstanceSize": 128
+    },
+    {
+      "Name": "String",
+      "NameOffset": 2861474,
+      "InstanceSize": 24
+    },
+    {
+      "Name": "List`1",
+      "NameOffset": 3033739,
+      "InstanceSize": 40
+    },
+    {
+      "Name": "Behaviour",
+      "NameOffset": 3587305,
+      "InstanceSize": 24
+    },
+    {
+      "Name": "Component",
+      "NameOffset": 2497412,
+      "InstanceSize": 24
+    },
+    {
+      "Name": "MonoBehaviour",
+      "NameOffset": 3589880,
+      "InstanceSize": 32
+    },
+    {
+      "Name": "Object",
+      "NameOffset": 2888159,
+      "InstanceSize": 24
+    }
+  ],
+  "metadataNames": [
+    {
+      "offset": 890244,
+      "value": ""
+    },
+    {
+      "offset": 890467,
+      "value": "index"
+    },
+    {
+      "offset": 890623,
+      "value": "individuality"
+    },
+    {
+      "offset": 890832,
+      "value": "svtId"
+    },
+    {
+      "offset": 891837,
+      "value": "message"
+    },
+    {
+      "offset": 892134,
+      "value": "id"
+    },
+    {
+      "offset": 892651,
+      "value": "messageLabel"
+    },
+    {
+      "offset": 892830,
+      "value": "method"
+    },
+    {
+      "offset": 892918,
+      "value": "password"
+    },
+    {
+      "offset": 895319,
+      "value": "scrollView"
+    },
+    {
+      "offset": 895481,
+      "value": "callbackFunc"
+    },
+    {
+      "offset": 895494,
+      "value": "state"
+    },
+    {
+      "offset": 896040,
+      "value": "data"
+    },
+    {
+      "offset": 896520,
+      "value": "name"
+    },
+    {
+      "offset": 896893,
+      "value": "seed"
+    },
+    {
+      "offset": 896906,
+      "value": "itemDraw"
+    },
+    {
+      "offset": 897461,
+      "value": "type"
+    },
+    {
+      "offset": 897571,
+      "value": "depth"
+    },
+    {
+      "offset": 897781,
+      "value": "maskSprite"
+    },
+    {
+      "offset": 898108,
+      "value": "basePosition"
+    },
+    {
+      "offset": 898128,
+      "value": "isInput"
+    },
+    {
+      "offset": 898543,
+      "value": "baseSprite"
+    },
+    {
+      "offset": 898554,
+      "value": "baseButton"
+    },
+    {
+      "offset": 898565,
+      "value": "servantFaceIcon"
+    },
+    {
+      "offset": 898931,
+      "value": "callbackCount"
+    },
+    {
+      "offset": 899008,
+      "value": "CallbackFunc"
+    },
+    {
+      "offset": 899192,
+      "value": "dispMode"
+    },
+    {
+      "offset": 899254,
+      "value": "questId"
+    },
+    {
+      "offset": 899262,
+      "value": "questPhase"
+    },
+    {
+      "offset": 899319,
+      "value": "kind"
+    },
+    {
+      "offset": 899935,
+      "value": "isRecommended"
+    },
+    {
+      "offset": 901242,
+      "value": "lv"
+    },
+    {
+      "offset": 901280,
+      "value": "skillId"
+    },
+    {
+      "offset": 903178,
+      "value": "flag"
+    },
+    {
+      "offset": 906032,
+      "value": "script"
+    },
+    {
+      "offset": 906670,
+      "value": "partyItem"
+    },
+    {
+      "offset": 906687,
+      "value": "setupInfo"
+    },
+    {
+      "offset": 906952,
+      "value": "sort"
+    },
+    {
+      "offset": 907145,
+      "value": "isServantBonusFilterEnable"
+    },
+    {
+      "offset": 907172,
+      "value": "isServantEquipBonusFilterEnable"
+    },
+    {
+      "offset": 907204,
+      "value": "equipBonusFilterEventIds"
+    },
+    {
+      "offset": 907385,
+      "value": "userSvtId"
+    },
+    {
+      "offset": 907395,
+      "value": "userSvtEntity"
+    },
+    {
+      "offset": 907428,
+      "value": "equipIdList"
+    },
+    {
+      "offset": 907440,
+      "value": "questRestrictionInfo"
+    },
+    {
+      "offset": 907527,
+      "value": "userSvtCollectionEntity"
+    },
+    {
+      "offset": 907551,
+      "value": "imageLimitCount"
+    },
+    {
+      "offset": 907567,
+      "value": "servantLeaderInfo"
+    },
+    {
+      "offset": 907585,
+      "value": "userCommandCodeEntity"
+    },
+    {
+      "offset": 907607,
+      "value": "userCommandCodeCollectionEntity"
+    },
+    {
+      "offset": 907692,
+      "value": "isUse"
+    },
+    {
+      "offset": 907741,
+      "value": "equipTargetInfo"
+    },
+    {
+      "offset": 910608,
+      "value": "genderType"
+    },
+    {
+      "offset": 913680,
+      "value": "exceedCount"
+    },
+    {
+      "offset": 915562,
+      "value": "isAllDisp"
+    },
+    {
+      "offset": 919280,
+      "value": "itemList"
+    },
+    {
+      "offset": 922031,
+      "value": "commonConfirmDialog"
+    },
+    {
+      "offset": 939346,
+      "value": "titleInfo"
+    },
+    {
+      "offset": 940164,
+      "value": "manager"
+    },
+    {
+      "offset": 942374,
+      "value": "panel"
+    },
+    {
+      "offset": 943485,
+      "value": "servantEntity"
+    },
+    {
+      "offset": 944761,
+      "value": "isBusy"
+    },
+    {
+      "offset": 948701,
+      "value": "selectNum"
+    },
+    {
+      "offset": 950368,
+      "value": "classId"
+    },
+    {
+      "offset": 950393,
+      "value": "isLock"
+    },
+    {
+      "offset": 950400,
+      "value": "isChoice"
+    },
+    {
+      "offset": 950452,
+      "value": "isEventUpVal"
+    },
+    {
+      "offset": 950580,
+      "value": "iconLabelInfo1"
+    },
+    {
+      "offset": 950595,
+      "value": "iconLabelInfo2"
+    },
+    {
+      "offset": 953720,
+      "value": "SORT_SAVE_KEY"
+    },
+    {
+      "offset": 953928,
+      "value": "sortExplanationSprite"
+    },
+    {
+      "offset": 953976,
+      "value": "bonusFilterKindButton"
+    },
+    {
+      "offset": 953998,
+      "value": "bonusFilterKindLabel"
+    },
+    {
+      "offset": 954099,
+      "value": "initMode"
+    },
+    {
+      "offset": 954118,
+      "value": "callbackFunc2"
+    },
+    {
+      "offset": 954731,
+      "value": "dragObject"
+    },
+    {
+      "offset": 955121,
+      "value": "cost"
+    },
+    {
+      "offset": 955126,
+      "value": "hp"
+    },
+    {
+      "offset": 955129,
+      "value": "atk"
+    },
+    {
+      "offset": 955157,
+      "value": "equipUserSvtEntity"
+    },
+    {
+      "offset": 955176,
+      "value": "equipServantEntity"
+    },
+    {
+      "offset": 957765,
+      "value": "skillIconSprite"
+    },
+    {
+      "offset": 961261,
+      "value": "locked"
+    },
+    {
+      "offset": 963294,
+      "value": "initialized"
+    },
+    {
+      "offset": 978190,
+      "value": "scrollBar"
+    },
+    {
+      "offset": 983000,
+      "value": "objectList"
+    },
+    {
+      "offset": 987657,
+      "value": "iconSprite"
+    },
+    {
+      "offset": 990149,
+      "value": "dispObject"
+    },
+    {
+      "offset": 990172,
+      "value": "baseParent"
+    },
+    {
+      "offset": 990183,
+      "value": "baseScale"
+    },
+    {
+      "offset": 1001377,
+      "value": "linkItem"
+    },
+    {
+      "offset": 1001437,
+      "value": "textLabel"
+    },
+    {
+      "offset": 1003532,
+      "value": "mCollider"
+    },
+    {
+      "offset": 1004311,
+      "value": "textWidth"
+    },
+    {
+      "offset": 1010945,
+      "value": "oldScrollPosition"
+    },
+    {
+      "offset": 1010963,
+      "value": "isScrollRefresh"
+    },
+    {
+      "offset": 1012656,
+      "value": "commandCodeEntity"
+    },
+    {
+      "offset": 1017368,
+      "value": "rangeSprite"
+    },
+    {
+      "offset": 1023737,
+      "value": "warningMessageLabel"
+    },
+    {
+      "offset": 1029400,
+      "value": "selectItemNum"
+    },
+    {
+      "offset": 1034351,
+      "value": "userGameEntity"
+    },
+    {
+      "offset": 952668,
+      "value": "eventUpValIcon"
+    },
+    {
+      "offset": 1045768,
+      "value": "limitCount"
+    },
+    {
+      "offset": 1046050,
+      "value": "dispLimitCount"
+    },
+    {
+      "offset": 1046065,
+      "value": "tdInfo"
+    },
+    {
+      "offset": 1048840,
+      "value": "skillInfoList"
+    },
+    {
+      "offset": 1050326,
+      "value": "userId"
+    },
+    {
+      "offset": 1050496,
+      "value": "randomLimitCountTargets"
+    },
+    {
+      "offset": 1051673,
+      "value": "baseSvtId"
+    },
+    {
+      "offset": 1052037,
+      "value": "adjustHp"
+    },
+    {
+      "offset": 1052046,
+      "value": "adjustAtk"
+    },
+    {
+      "offset": 1052174,
+      "value": "grandInfo"
+    },
+    {
+      "offset": 1059257,
+      "value": "pushSprite"
+    },
+    {
+      "offset": 1064563,
+      "value": "viewObject"
+    },
+    {
+      "offset": 1065204,
+      "value": "limitMax"
+    },
+    {
+      "offset": 1065229,
+      "value": "ServantStatusListViewItem"
+    },
+    {
+      "offset": 1066127,
+      "value": "isEnableServantQuest"
+    },
+    {
+      "offset": 1066160,
+      "value": "enableTdSpeed"
+    },
+    {
+      "offset": 1066233,
+      "value": "isEquipShowMode"
+    },
+    {
+      "offset": 1066249,
+      "value": "isNpcFollowerServantEquip"
+    },
+    {
+      "offset": 1066285,
+      "value": "commandCode"
+    },
+    {
+      "offset": 1067424,
+      "value": "exp"
+    },
+    {
+      "offset": 1070100,
+      "value": "memberItem"
+    },
+    {
+      "offset": 1070111,
+      "value": "memberNum"
+    },
+    {
+      "offset": 1070121,
+      "value": "warBoardPartyItem"
+    },
+    {
+      "offset": 1070139,
+      "value": "baseSvtEntity"
+    },
+    {
+      "offset": 1070153,
+      "value": "svtEntity"
+    },
+    {
+      "offset": 1070163,
+      "value": "svtLimitEntity"
+    },
+    {
+      "offset": 1070178,
+      "value": "svtExpEntity"
+    },
+    {
+      "offset": 1070191,
+      "value": "svtCommentEntityList"
+    },
+    {
+      "offset": 1070212,
+      "value": "favoriteUserSvtId"
+    },
+    {
+      "offset": 1070230,
+      "value": "pushUserSvtId"
+    },
+    {
+      "offset": 1070244,
+      "value": "commandCodeCommentEntity"
+    },
+    {
+      "offset": 1070269,
+      "value": "commandCodeIdList"
+    },
+    {
+      "offset": 1070287,
+      "value": "commandCardParam"
+    },
+    {
+      "offset": 1070304,
+      "value": "tempLimitCountSetting"
+    },
+    {
+      "offset": 1070326,
+      "value": "tempTransformLimitCountSetting"
+    },
+    {
+      "offset": 1070357,
+      "value": "currentLimitCountSetting"
+    },
+    {
+      "offset": 1070382,
+      "value": "<ModifyTransformVal>k__BackingField"
+    },
+    {
+      "offset": 1070418,
+      "value": "svtCommonFlag"
+    },
+    {
+      "offset": 1070432,
+      "value": "changeVoiceFlag"
+    },
+    {
+      "offset": 1070448,
+      "value": "enableChangeVoice"
+    },
+    {
+      "offset": 1070466,
+      "value": "enableVoiceEffect"
+    },
+    {
+      "offset": 1070484,
+      "value": "isDisplayRandomLimitCount"
+    },
+    {
+      "offset": 1070510,
+      "value": "oldEquipTargetId1"
+    },
+    {
+      "offset": 1070528,
+      "value": "equipTargetId1"
+    },
+    {
+      "offset": 1070543,
+      "value": "equipSvtLimitEntity"
+    },
+    {
+      "offset": 1070563,
+      "value": "equipGrandServantEntityList"
+    },
+    {
+      "offset": 1070591,
+      "value": "equipUserGrandServantEntityList"
+    },
+    {
+      "offset": 1070623,
+      "value": "equipGrandServantLimitEntityList"
+    },
+    {
+      "offset": 1070656,
+      "value": "grandServantEquipIdList"
+    },
+    {
+      "offset": 1070680,
+      "value": "grandServantSkillInfoList"
+    },
+    {
+      "offset": 1070706,
+      "value": "grandServantEquipTargetIdList"
+    },
+    {
+      "offset": 1070736,
+      "value": "isCollection"
+    },
+    {
+      "offset": 1070749,
+      "value": "collectionLv"
+    },
+    {
+      "offset": 1070762,
+      "value": "collectionHp"
+    },
+    {
+      "offset": 1070775,
+      "value": "collectionAtk"
+    },
+    {
+      "offset": 1070789,
+      "value": "isTdResult"
+    },
+    {
+      "offset": 1070800,
+      "value": "passiveSkillIdList"
+    },
+    {
+      "offset": 1070819,
+      "value": "passiveSkillTitleMessageList"
+    },
+    {
+      "offset": 1070848,
+      "value": "passiveSkillExplanationMessageList"
+    },
+    {
+      "offset": 1070883,
+      "value": "appendPassiveSkillIdList"
+    },
+    {
+      "offset": 1070908,
+      "value": "appendPassiveSkillLvList"
+    },
+    {
+      "offset": 1070933,
+      "value": "appendPassiveSkillTitleMessageList"
+    },
+    {
+      "offset": 1070968,
+      "value": "appendPassiveSkillExplanationMessageList"
+    },
+    {
+      "offset": 1071009,
+      "value": "appendPassiveSkillReleaseStateList"
+    },
+    {
+      "offset": 1071044,
+      "value": "equipSkillInfoList"
+    },
+    {
+      "offset": 1071063,
+      "value": "<CanMoveCombine>k__BackingField"
+    },
+    {
+      "offset": 1071095,
+      "value": "<IsDisplayCombineButton>k__BackingField"
+    },
+    {
+      "offset": 1071135,
+      "value": "<IsTransformed>k__BackingField"
+    },
+    {
+      "offset": 1071166,
+      "value": "<IsTransformServant>k__BackingField"
+    },
+    {
+      "offset": 1071202,
+      "value": "<TransformedSvtId>k__BackingField"
+    },
+    {
+      "offset": 1071236,
+      "value": "<TransformedServantDispLimitCount>k__BackingField"
+    },
+    {
+      "offset": 1071286,
+      "value": "<TransformedServant>k__BackingField"
+    },
+    {
+      "offset": 1071322,
+      "value": "transformInfoBefore"
+    },
+    {
+      "offset": 1071342,
+      "value": "transformInfoAfter"
+    },
+    {
+      "offset": 1071361,
+      "value": "transformedAtk"
+    },
+    {
+      "offset": 1071376,
+      "value": "transformedHp"
+    },
+    {
+      "offset": 1071390,
+      "value": "transformedServantLimitEntity"
+    },
+    {
+      "offset": 1071420,
+      "value": "transformedSkillInfoList"
+    },
+    {
+      "offset": 1071445,
+      "value": "transformedPassiveSkillIdList"
+    },
+    {
+      "offset": 1071475,
+      "value": "transformedPassiveSkillTitleMessageList"
+    },
+    {
+      "offset": 1071515,
+      "value": "transformedPassiveSkillExplanationMessageList"
+    },
+    {
+      "offset": 1071561,
+      "value": "transformedTdInfo"
+    },
+    {
+      "offset": 1071579,
+      "value": "<TempOverwriteTreasureDeviceLv>k__BackingField"
+    },
+    {
+      "offset": 1071626,
+      "value": "isFriendShipEquipSkillChange"
+    },
+    {
+      "offset": 1071655,
+      "value": "overwriteStatus"
+    },
+    {
+      "offset": 1071671,
+      "value": "<GrandInfo>k__BackingField"
+    },
+    {
+      "offset": 1071698,
+      "value": "<IsGrandServant>k__BackingField"
+    },
+    {
+      "offset": 1071730,
+      "value": "<IsMyEquip>k__BackingField"
+    },
+    {
+      "offset": 1071757,
+      "value": "<BeforeClearQuestId>k__BackingField"
+    },
+    {
+      "offset": 1071793,
+      "value": "<IsOpenSourceMySvt>k__BackingField"
+    },
+    {
+      "offset": 1071828,
+      "value": "<IsOpenSourceOtherSvt>k__BackingField"
+    },
+    {
+      "offset": 1073895,
+      "value": "commandCardLimitCount"
+    },
+    {
+      "offset": 1073917,
+      "value": "iconLimitCount"
+    },
+    {
+      "offset": 1073932,
+      "value": "portraitLimitCount"
+    },
+    {
+      "offset": 1075859,
+      "value": "skillBaseList"
+    },
+    {
+      "offset": 1075873,
+      "value": "skillIconList"
+    },
+    {
+      "offset": 1086055,
+      "value": "skillLv"
+    },
+    {
+      "offset": 1101634,
+      "value": "startState"
+    },
+    {
+      "offset": 1108267,
+      "value": "fsm"
+    },
+    {
+      "offset": 1132775,
+      "value": "mParent"
+    },
+    {
+      "offset": 1177121,
+      "value": "EVENT_QUEST"
+    },
+    {
+      "offset": 1188524,
+      "value": "isNpc"
+    },
+    {
+      "offset": 1192266,
+      "value": "followerInfo"
+    },
+    {
+      "offset": 1199678,
+      "value": "Empty"
+    },
+    {
+      "offset": 1224263,
+      "value": "defaultMaskAtlas"
+    },
+    {
+      "offset": 1230049,
+      "value": "imageSvtId"
+    },
+    {
+      "offset": 1232920,
+      "value": "treasureDeviceId"
+    },
+    {
+      "offset": 1241844,
+      "value": "ListViewItem"
+    },
+    {
+      "offset": 1247063,
+      "value": "ServantEntity"
+    },
+    {
+      "offset": 1254125,
+      "value": "sortKindLabel"
+    },
+    {
+      "offset": 1254139,
+      "value": "sortOrderSprite"
+    },
+    {
+      "offset": 1258506,
+      "value": "classCompatibilityIcon"
+    },
+    {
+      "offset": 1259614,
+      "value": "uiRoot"
+    },
+    {
+      "offset": 1261048,
+      "value": "eventUpValItemList"
+    },
+    {
+      "offset": 1262375,
+      "value": "mTrans"
+    },
+    {
+      "offset": 1262586,
+      "value": "classBoardMaxNumDictionary"
+    },
+    {
+      "offset": 1263234,
+      "value": "playerNameLabel"
+    },
+    {
+      "offset": 1263250,
+      "value": "playerLevelIconLabel"
+    },
+    {
+      "offset": 1263304,
+      "value": "svtNpCommandCard"
+    },
+    {
+      "offset": 1263321,
+      "value": "loginDataLabel"
+    },
+    {
+      "offset": 1263336,
+      "value": "skillLevelIconLabelList"
+    },
+    {
+      "offset": 1263360,
+      "value": "skillButtonList"
+    },
+    {
+      "offset": 1263376,
+      "value": "skillTitleSprite"
+    },
+    {
+      "offset": 1263393,
+      "value": "svtCommandCardList"
+    },
+    {
+      "offset": 1263420,
+      "value": "gradeIcon"
+    },
+    {
+      "offset": 1263430,
+      "value": "appendSkillBaseList"
+    },
+    {
+      "offset": 1263450,
+      "value": "appendSkillIconList"
+    },
+    {
+      "offset": 1263470,
+      "value": "appendSkillLevelIconLabelList"
+    },
+    {
+      "offset": 1263500,
+      "value": "appendSkillIconSprite"
+    },
+    {
+      "offset": 1263522,
+      "value": "appendSkillTitleSprite"
+    },
+    {
+      "offset": 1263545,
+      "value": "switchSkillInfo"
+    },
+    {
+      "offset": 1263561,
+      "value": "skillInfoUiWidget"
+    },
+    {
+      "offset": 1263579,
+      "value": "appendSkillInfoUiWidget"
+    },
+    {
+      "offset": 1263603,
+      "value": "switchSkillUIList"
+    },
+    {
+      "offset": 1263621,
+      "value": "openClassBoardNumLabel"
+    },
+    {
+      "offset": 1263644,
+      "value": "classBoardOpenButton"
+    },
+    {
+      "offset": 1263665,
+      "value": "classBoardBackSprite"
+    },
+    {
+      "offset": 1263686,
+      "value": "svtProfileObj"
+    },
+    {
+      "offset": 1263700,
+      "value": "playerProfileObj"
+    },
+    {
+      "offset": 1263717,
+      "value": "grandServantFaceIcon"
+    },
+    {
+      "offset": 1263738,
+      "value": "grandPlayerProfileObj"
+    },
+    {
+      "offset": 1263760,
+      "value": "grandPlayerNameLabel"
+    },
+    {
+      "offset": 1263781,
+      "value": "grandPlayerLevelIconLabel"
+    },
+    {
+      "offset": 1263807,
+      "value": "grandPlayerBaseLineSprite"
+    },
+    {
+      "offset": 1263833,
+      "value": "grandGradeIcon"
+    },
+    {
+      "offset": 1263848,
+      "value": "grandSvtProfileObj"
+    },
+    {
+      "offset": 1263867,
+      "value": "grandSvtProfileBackSpr"
+    },
+    {
+      "offset": 1263890,
+      "value": "grandSvtNameRangeLabel"
+    },
+    {
+      "offset": 1263913,
+      "value": "grandSvtNpRangeLabel"
+    },
+    {
+      "offset": 1263934,
+      "value": "grandSvtNpCommandCard"
+    },
+    {
+      "offset": 1263956,
+      "value": "grandEquipHeaderSprite"
+    },
+    {
+      "offset": 1263979,
+      "value": "grandSvtEquipObj"
+    },
+    {
+      "offset": 1263996,
+      "value": "grandSvtEquip1"
+    },
+    {
+      "offset": 1264011,
+      "value": "grandSvtEquip2"
+    },
+    {
+      "offset": 1264026,
+      "value": "grandSvtEquip3"
+    },
+    {
+      "offset": 1264115,
+      "value": "classBoardMaxDictionary"
+    },
+    {
+      "offset": 1264139,
+      "value": "openClassBoardNum"
+    },
+    {
+      "offset": 1264157,
+      "value": "openGrandClassBoardNum"
+    },
+    {
+      "offset": 1264180,
+      "value": "isMaxOpenClassBoard"
+    },
+    {
+      "offset": 1264200,
+      "value": "isMaxOpenGrandClassBoard"
+    },
+    {
+      "offset": 1264254,
+      "value": "<EquipIdx>k__BackingField"
+    },
+    {
+      "offset": 1269660,
+      "value": "mStarted"
+    },
+    {
+      "offset": 1270538,
+      "value": "cardIds"
+    },
+    {
+      "offset": 1275613,
+      "value": "blankSize"
+    },
+    {
+      "offset": 1275659,
+      "value": "UIRangeLabel"
+    },
+    {
+      "offset": 1275813,
+      "value": "textBase"
+    },
+    {
+      "offset": 1286112,
+      "value": "BaseMonoBehaviour"
+    },
+    {
+      "offset": 1304003,
+      "value": "userName"
+    },
+    {
+      "offset": 1319552,
+      "value": "SceneRootComponent"
+    },
+    {
+      "offset": 1319765,
+      "value": "myFSM"
+    },
+    {
+      "offset": 1319771,
+      "value": "manualWidth"
+    },
+    {
+      "offset": 1319783,
+      "value": "manualHeight"
+    },
+    {
+      "offset": 1320438,
+      "value": "isLoop"
+    },
+    {
+      "offset": 1328293,
+      "value": "skillId1"
+    },
+    {
+      "offset": 1328302,
+      "value": "skillId2"
+    },
+    {
+      "offset": 1328311,
+      "value": "skillId3"
+    },
+    {
+      "offset": 1328320,
+      "value": "classPassive"
+    },
+    {
+      "offset": 1328642,
+      "value": "AppendPassiveSkillInfo"
+    },
+    {
+      "offset": 1330345,
+      "value": "followerClassStatistics"
+    },
+    {
+      "offset": 1331775,
+      "value": "followerClassId"
+    },
+    {
+      "offset": 1332898,
+      "value": "addSkills"
+    },
+    {
+      "offset": 1332908,
+      "value": "treasureDeviceLv"
+    },
+    {
+      "offset": 1332975,
+      "value": "starRate"
+    },
+    {
+      "offset": 1333344,
+      "value": "grandSvt"
+    },
+    {
+      "offset": 1335800,
+      "value": "dataVersion"
+    },
+    {
+      "offset": 1348035,
+      "value": "npcFollowerSvtId"
+    },
+    {
+      "offset": 1350254,
+      "value": "EquipTargetInfo"
+    },
+    {
+      "offset": 1350581,
+      "value": "LOT_RATE"
+    },
+    {
+      "offset": 1350590,
+      "value": "skillLv1"
+    },
+    {
+      "offset": 1350599,
+      "value": "skillLv2"
+    },
+    {
+      "offset": 1350608,
+      "value": "skillLv3"
+    },
+    {
+      "offset": 1350617,
+      "value": "updatedAt"
+    },
+    {
+      "offset": 1350627,
+      "value": "<ImagePartsGroupIdxs>k__BackingField"
+    },
+    {
+      "offset": 1350664,
+      "value": "<EquipSkillChange>k__BackingField"
+    },
+    {
+      "offset": 1352518,
+      "value": "npcFlag"
+    },
+    {
+      "offset": 1352720,
+      "value": "dropList"
+    },
+    {
+      "offset": 1354612,
+      "value": "FollowerInfo"
+    },
+    {
+      "offset": 1354797,
+      "value": "supportDeckId"
+    },
+    {
+      "offset": 1354811,
+      "value": "grandGraphId"
+    },
+    {
+      "offset": 1355368,
+      "value": "isServantEventUpVal"
+    },
+    {
+      "offset": 1355388,
+      "value": "isEquipEventUpVal"
+    },
+    {
+      "offset": 1355668,
+      "value": "userLv"
+    },
+    {
+      "offset": 1355675,
+      "value": "userSvtLeaderHash"
+    },
+    {
+      "offset": 1355693,
+      "value": "eventUserSvtLeaderHash"
+    },
+    {
+      "offset": 1355716,
+      "value": "userRecommendSupportHash"
+    },
+    {
+      "offset": 1355741,
+      "value": "tutorial1"
+    },
+    {
+      "offset": 1355751,
+      "value": "tutorial2"
+    },
+    {
+      "offset": 1355761,
+      "value": "npcInitIdx"
+    },
+    {
+      "offset": 1355772,
+      "value": "isMySvtOrNpc"
+    },
+    {
+      "offset": 1355785,
+      "value": "isFixedNpc"
+    },
+    {
+      "offset": 1355796,
+      "value": "mainSupportDeckIds"
+    },
+    {
+      "offset": 1355815,
+      "value": "eventSupportDeckIds"
+    },
+    {
+      "offset": 1355835,
+      "value": "userClassBoardInfo"
+    },
+    {
+      "offset": 1355854,
+      "value": "userSvtGrandHash"
+    },
+    {
+      "offset": 1355871,
+      "value": "<OverwriteTreasureDeviceName>k__BackingField"
+    },
+    {
+      "offset": 1361826,
+      "value": "isUseGrandBoard"
+    },
+    {
+      "offset": 1373611,
+      "value": "combineLimitId"
+    },
+    {
+      "offset": 1374004,
+      "value": "illustratorId"
+    },
+    {
+      "offset": 1374043,
+      "value": "collectionNo"
+    },
+    {
+      "offset": 1374056,
+      "value": "ruby"
+    },
+    {
+      "offset": 1374061,
+      "value": "sellQp"
+    },
+    {
+      "offset": 1374068,
+      "value": "sellMana"
+    },
+    {
+      "offset": 1374077,
+      "value": "sellRarePri"
+    },
+    {
+      "offset": 1402655,
+      "value": "battleName"
+    },
+    {
+      "offset": 1413513,
+      "value": "friendshipId"
+    },
+    {
+      "offset": 1452483,
+      "value": "attri"
+    },
+    {
+      "offset": 1456679,
+      "value": "nameSave"
+    },
+    {
+      "offset": 1456688,
+      "value": "rewardLv"
+    },
+    {
+      "offset": 1456697,
+      "value": "maxFriendshipRank"
+    },
+    {
+      "offset": 1456715,
+      "value": "combineSkillId"
+    },
+    {
+      "offset": 1456730,
+      "value": "expType"
+    },
+    {
+      "offset": 1456738,
+      "value": "combineMaterialId"
+    },
+    {
+      "offset": 1456756,
+      "value": "battleSize"
+    },
+    {
+      "offset": 1456767,
+      "value": "hpGaugeY"
+    },
+    {
+      "offset": 1456776,
+      "value": "attackAttri"
+    },
+    {
+      "offset": 1456788,
+      "value": "cvId"
+    },
+    {
+      "offset": 1456793,
+      "value": "materialStoryPriority"
+    },
+    {
+      "offset": 1456815,
+      "value": "relateQuestIds"
+    },
+    {
+      "offset": 1456830,
+      "value": "mergedScript"
+    },
+    {
+      "offset": 1472594,
+      "value": "states"
+    },
+    {
+      "offset": 1479197,
+      "value": "isMessageDisp"
+    },
+    {
+      "offset": 1499229,
+      "value": "baseServantEntity"
+    },
+    {
+      "offset": 1499247,
+      "value": "saveTransformServantEntity"
+    },
+    {
+      "offset": 1499669,
+      "value": "equipTarget1"
+    },
+    {
+      "offset": 1499682,
+      "value": "equipTarget2"
+    },
+    {
+      "offset": 1499695,
+      "value": "equipTarget3"
+    },
+    {
+      "offset": 1499708,
+      "value": "appendPassiveSkill"
+    },
+    {
+      "offset": 1532249,
+      "value": "ServantLeaderInfo"
+    },
+    {
+      "offset": 1532875,
+      "value": "eventSvtPoint"
+    },
+    {
+      "offset": 1532889,
+      "value": "imagePartsGroupInfo"
+    },
+    {
+      "offset": 1532909,
+      "value": "afterTransformSvtInfo"
+    },
+    {
+      "offset": 1532931,
+      "value": "overwriteStatusLimitCount"
+    },
+    {
+      "offset": 1532957,
+      "value": "<IsUserServant>k__BackingField"
+    },
+    {
+      "offset": 1551142,
+      "value": "EventData"
+    },
+    {
+      "offset": 1551548,
+      "value": "ListViewObject"
+    },
+    {
+      "offset": 1551563,
+      "value": "ListViewManager"
+    },
+    {
+      "offset": 1551886,
+      "value": "sortIndex"
+    },
+    {
+      "offset": 1551896,
+      "value": "loopIndex"
+    },
+    {
+      "offset": 1551906,
+      "value": "sortValue0"
+    },
+    {
+      "offset": 1551917,
+      "value": "sortValue0B"
+    },
+    {
+      "offset": 1551929,
+      "value": "sortValue1"
+    },
+    {
+      "offset": 1551940,
+      "value": "sortStr1"
+    },
+    {
+      "offset": 1551949,
+      "value": "sortValue1B"
+    },
+    {
+      "offset": 1551961,
+      "value": "sortValue2"
+    },
+    {
+      "offset": 1551972,
+      "value": "sortValue2B"
+    },
+    {
+      "offset": 1551984,
+      "value": "sortValueLast"
+    },
+    {
+      "offset": 1551998,
+      "value": "isTermination"
+    },
+    {
+      "offset": 1552012,
+      "value": "isTerminationSpace"
+    },
+    {
+      "offset": 1552511,
+      "value": "centerItem"
+    },
+    {
+      "offset": 1553208,
+      "value": "dropObjectList"
+    },
+    {
+      "offset": 1553223,
+      "value": "indicator"
+    },
+    {
+      "offset": 1553233,
+      "value": "emptyMessageBase"
+    },
+    {
+      "offset": 1553250,
+      "value": "emptyMessageLabel"
+    },
+    {
+      "offset": 1553268,
+      "value": "dropDragPrefab"
+    },
+    {
+      "offset": 1553283,
+      "value": "clipRange"
+    },
+    {
+      "offset": 1553293,
+      "value": "dragParentObject"
+    },
+    {
+      "offset": 1553310,
+      "value": "sortKindButton"
+    },
+    {
+      "offset": 1553325,
+      "value": "sortOrderButton"
+    },
+    {
+      "offset": 1553341,
+      "value": "listDragPrefab"
+    },
+    {
+      "offset": 1553356,
+      "value": "clipOffset"
+    },
+    {
+      "offset": 1553367,
+      "value": "topFocusOffset"
+    },
+    {
+      "offset": 1553382,
+      "value": "SortObject"
+    },
+    {
+      "offset": 1553393,
+      "value": "itemSortList"
+    },
+    {
+      "offset": 1553406,
+      "value": "execObjectExtraFlag"
+    },
+    {
+      "offset": 1553426,
+      "value": "objectStock"
+    },
+    {
+      "offset": 1553438,
+      "value": "topItem"
+    },
+    {
+      "offset": 1553446,
+      "value": "bottomItem"
+    },
+    {
+      "offset": 1553457,
+      "value": "leftItem"
+    },
+    {
+      "offset": 1553466,
+      "value": "rightItem"
+    },
+    {
+      "offset": 1553476,
+      "value": "horizontalItem"
+    },
+    {
+      "offset": 1553491,
+      "value": "verticalItem"
+    },
+    {
+      "offset": 1553504,
+      "value": "terminalIndex"
+    },
+    {
+      "offset": 1553518,
+      "value": "callbackAfterScroll"
+    },
+    {
+      "offset": 1553538,
+      "value": "isIndecatorRefresh"
+    },
+    {
+      "offset": 1553557,
+      "value": "scrollBarValue"
+    },
+    {
+      "offset": 1553572,
+      "value": "lastSelectIndex"
+    },
+    {
+      "offset": 1553588,
+      "value": "SVTEQ_SCROLL_SAVE_KEY"
+    },
+    {
+      "offset": 1553852,
+      "value": "BASE_MOVE_TIME"
+    },
+    {
+      "offset": 1553867,
+      "value": "dragObjectPrefab"
+    },
+    {
+      "offset": 1553884,
+      "value": "mDragDrop"
+    },
+    {
+      "offset": 1568299,
+      "value": "mRoot"
+    },
+    {
+      "offset": 1570847,
+      "value": "mColor"
+    },
+    {
+      "offset": 1595092,
+      "value": "owner"
+    },
+    {
+      "offset": 1768870,
+      "value": "tutorialState"
+    },
+    {
+      "offset": 1991048,
+      "value": "description"
+    },
+    {
+      "offset": 2008069,
+      "value": "classButtonControl"
+    },
+    {
+      "offset": 2015070,
+      "value": "battleSetupInfo"
+    },
+    {
+      "offset": 2071435,
+      "value": "CombineCommandCodeListViewManager"
+    },
+    {
+      "offset": 2105879,
+      "value": "campaignLabel"
+    },
+    {
+      "offset": 2115221,
+      "value": "defaultMaskName"
+    },
+    {
+      "offset": 2210739,
+      "value": "EventTradeListViewItemManager"
+    },
+    {
+      "offset": 2235978,
+      "value": "FollowerRootComponent"
+    },
+    {
+      "offset": 2236771,
+      "value": "LIST_UPDATE_MESSAGE_FONT_SIZE"
+    },
+    {
+      "offset": 2236801,
+      "value": "partyOrganizationAtlasCache"
+    },
+    {
+      "offset": 2236829,
+      "value": "partyOrganizationAtlas"
+    },
+    {
+      "offset": 2236852,
+      "value": "backSkinSprite"
+    },
+    {
+      "offset": 2236867,
+      "value": "followerQuestInfomationDraw"
+    },
+    {
+      "offset": 2236895,
+      "value": "operationItemListViewManager"
+    },
+    {
+      "offset": 2236924,
+      "value": "infomationLabel"
+    },
+    {
+      "offset": 2236940,
+      "value": "refreshButtonBase"
+    },
+    {
+      "offset": 2236958,
+      "value": "tutorialMaskBase"
+    },
+    {
+      "offset": 2236975,
+      "value": "tutorialMaskBase2"
+    },
+    {
+      "offset": 2236993,
+      "value": "friendPointUpVal"
+    },
+    {
+      "offset": 2237010,
+      "value": "friendPointUpMaxVal"
+    },
+    {
+      "offset": 2237030,
+      "value": "friendPointCampaignEntityList"
+    },
+    {
+      "offset": 2237060,
+      "value": "RETURN_TERMINAL_MESSAGE_FONT_SIZE"
+    },
+    {
+      "offset": 2237094,
+      "value": "RETURN_TERMINAL_MESSAGE_POSITION_Y"
+    },
+    {
+      "offset": 2237129,
+      "value": "RETURN_TERMINAL_MESSAGE_SPACING_Y"
+    },
+    {
+      "offset": 2237163,
+      "value": "tutorialMode"
+    },
+    {
+      "offset": 2237176,
+      "value": "selectFriendCode"
+    },
+    {
+      "offset": 2237193,
+      "value": "openScroll"
+    },
+    {
+      "offset": 2237204,
+      "value": "openOffset"
+    },
+    {
+      "offset": 2237215,
+      "value": "isForceFadeOut"
+    },
+    {
+      "offset": 2237230,
+      "value": "backupBgmName"
+    },
+    {
+      "offset": 2237244,
+      "value": "isInitRecommendRequest"
+    },
+    {
+      "offset": 2237446,
+      "value": "FollowerSelectItemListViewItem"
+    },
+    {
+      "offset": 2238117,
+      "value": "deckPriority"
+    },
+    {
+      "offset": 2238130,
+      "value": "isReleasedClassBoard"
+    },
+    {
+      "offset": 2238859,
+      "value": "SORT_VALUE_NPC"
+    },
+    {
+      "offset": 2238874,
+      "value": "SORT_VALUE_RECOMMENDED_USER"
+    },
+    {
+      "offset": 2238902,
+      "value": "followerIndex"
+    },
+    {
+      "offset": 2238916,
+      "value": "friendPointCampaignEntity"
+    },
+    {
+      "offset": 2238942,
+      "value": "isQuestRestriction"
+    },
+    {
+      "offset": 2238961,
+      "value": "isUniqueSvtRestriction"
+    },
+    {
+      "offset": 2238984,
+      "value": "isUniqueIndividualityRestriction"
+    },
+    {
+      "offset": 2239017,
+      "value": "isLockUser"
+    },
+    {
+      "offset": 2239028,
+      "value": "eventUpValInfo"
+    },
+    {
+      "offset": 2239043,
+      "value": "<IsDataLost>k__BackingField"
+    },
+    {
+      "offset": 2239071,
+      "value": "<TimesToRestart>k__BackingField"
+    },
+    {
+      "offset": 2239103,
+      "value": "<IsReleasedClassBoard>k__BackingField"
+    },
+    {
+      "offset": 2239141,
+      "value": "<IsSlotRestriction>k__BackingField"
+    },
+    {
+      "offset": 2239176,
+      "value": "<IsRecommendFollower>k__BackingField"
+    },
+    {
+      "offset": 2239213,
+      "value": "<IsGrandSupport>k__BackingField"
+    },
+    {
+      "offset": 2239245,
+      "value": "<IsGrandSvt>k__BackingField"
+    },
+    {
+      "offset": 2239273,
+      "value": "<GrandGraphId>k__BackingField"
+    },
+    {
+      "offset": 2239303,
+      "value": "<Option>k__BackingField"
+    },
+    {
+      "offset": 2239327,
+      "value": "<IsClassRestriction>k__BackingField"
+    },
+    {
+      "offset": 2239363,
+      "value": "classIndex"
+    },
+    {
+      "offset": 2239374,
+      "value": "grandFollowerClassId"
+    },
+    {
+      "offset": 2239395,
+      "value": "<IsGrandServantRestrictionSupport>k__BackingField"
+    },
+    {
+      "offset": 2239445,
+      "value": "<isRecommendedUser>k__BackingField"
+    },
+    {
+      "offset": 2239914,
+      "value": "FollowerSelectItemListViewItemDraw"
+    },
+    {
+      "offset": 2240086,
+      "value": "CAMPAIGN_TOP_COLOR"
+    },
+    {
+      "offset": 2240105,
+      "value": "CAMPAIGN_BOT_COLOR"
+    },
+    {
+      "offset": 2240124,
+      "value": "CLASS_BOARD_NORMAL_LABEL_POS_Y"
+    },
+    {
+      "offset": 2240155,
+      "value": "CLASS_BOARD_NOT_LABEL_POS_Y"
+    },
+    {
+      "offset": 2240183,
+      "value": "CLASS_BOARD_LABEL_POS"
+    },
+    {
+      "offset": 2240205,
+      "value": "FRIEND_POINT_ICON_LABEL_POS_Y"
+    },
+    {
+      "offset": 2240235,
+      "value": "FRIEND_POINT_DATA_LABEL_POS_Y"
+    },
+    {
+      "offset": 2240265,
+      "value": "FRIEND_POINT_LABEL_ADD_POS_Y"
+    },
+    {
+      "offset": 2240294,
+      "value": "GrandMaskWidth01"
+    },
+    {
+      "offset": 2240311,
+      "value": "GrandMaskHeight01"
+    },
+    {
+      "offset": 2240329,
+      "value": "GrandMaskPosition01"
+    },
+    {
+      "offset": 2240349,
+      "value": "svtNameRangeLabel"
+    },
+    {
+      "offset": 2240367,
+      "value": "svtNpRangeLabel"
+    },
+    {
+      "offset": 2240383,
+      "value": "loginTitleSprite"
+    },
+    {
+      "offset": 2240400,
+      "value": "friendPointIconLabel"
+    },
+    {
+      "offset": 2240421,
+      "value": "friendPointData2Label"
+    },
+    {
+      "offset": 2240443,
+      "value": "typeTextSprite"
+    },
+    {
+      "offset": 2240458,
+      "value": "appendSkillButtonList"
+    },
+    {
+      "offset": 2240480,
+      "value": "supportInfoButton"
+    },
+    {
+      "offset": 2240498,
+      "value": "maskMessageLabel"
+    },
+    {
+      "offset": 2240515,
+      "value": "warningBase"
+    },
+    {
+      "offset": 2240527,
+      "value": "warningIcon"
+    },
+    {
+      "offset": 2240539,
+      "value": "svtProfileBackSpr"
+    },
+    {
+      "offset": 2240557,
+      "value": "recommendedIcon"
+    },
+    {
+      "offset": 2240573,
+      "value": "recommendedIconText"
+    },
+    {
+      "offset": 2240593,
+      "value": "lockMarkSprite"
+    },
+    {
+      "offset": 2240608,
+      "value": "numberOfUsabletimes"
+    },
+    {
+      "offset": 2240628,
+      "value": "numberOfUsabletimesSprite"
+    },
+    {
+      "offset": 2240654,
+      "value": "numberOfUsabletimesLabel"
+    },
+    {
+      "offset": 2240679,
+      "value": "numberOfUsabletimesPrefixLabel"
+    },
+    {
+      "offset": 2240710,
+      "value": "numberOfUsabletimesSuffixLabel"
+    },
+    {
+      "offset": 2240741,
+      "value": "friendChocolateSprite"
+    },
+    {
+      "offset": 2240763,
+      "value": "recommendedUser"
+    },
+    {
+      "offset": 2240779,
+      "value": "dataLostMaskSprite"
+    },
+    {
+      "offset": 2240798,
+      "value": "dataLostMaskMessageLabel"
+    },
+    {
+      "offset": 2240823,
+      "value": "classBoardOpenButtonLabel"
+    },
+    {
+      "offset": 2240849,
+      "value": "grandMessageLabel"
+    },
+    {
+      "offset": 2240867,
+      "value": "displaySkill"
+    },
+    {
+      "offset": 2240880,
+      "value": "defaultMaskWidth"
+    },
+    {
+      "offset": 2240897,
+      "value": "defaultMaskHeight"
+    },
+    {
+      "offset": 2240915,
+      "value": "defaultMaskPosition"
+    },
+    {
+      "offset": 2240935,
+      "value": "appendSkillInfoList"
+    },
+    {
+      "offset": 2240955,
+      "value": "warningMessageWidth"
+    },
+    {
+      "offset": 2241141,
+      "value": "FollowerSelectItemListViewManager"
+    },
+    {
+      "offset": 2242063,
+      "value": "tutorialListViewObject"
+    },
+    {
+      "offset": 2242086,
+      "value": "sortCondensedScalLabel"
+    },
+    {
+      "offset": 2242109,
+      "value": "bonusFilterSprite"
+    },
+    {
+      "offset": 2242127,
+      "value": "refreshButtonSprite"
+    },
+    {
+      "offset": 2242147,
+      "value": "refreshTitleSprite"
+    },
+    {
+      "offset": 2242166,
+      "value": "refreshButtonObject"
+    },
+    {
+      "offset": 2242186,
+      "value": "refreshTitleObject"
+    },
+    {
+      "offset": 2242205,
+      "value": "refreshRemainLabel"
+    },
+    {
+      "offset": 2242224,
+      "value": "changeSkillButton"
+    },
+    {
+      "offset": 2242242,
+      "value": "changeSkillButtonSprite"
+    },
+    {
+      "offset": 2242266,
+      "value": "classInfoSprite"
+    },
+    {
+      "offset": 2242282,
+      "value": "classInfoButtonObject"
+    },
+    {
+      "offset": 2242304,
+      "value": "CLASS_ID_SAVE_KEY"
+    },
+    {
+      "offset": 2242322,
+      "value": "OLD_CLASS_ID_SAVE_KEY"
+    },
+    {
+      "offset": 2242344,
+      "value": "MAIN_QUEST"
+    },
+    {
+      "offset": 2242355,
+      "value": "LIST_VIEW_SORT"
+    },
+    {
+      "offset": 2242370,
+      "value": "oldFollowerClassId"
+    },
+    {
+      "offset": 2242389,
+      "value": "lastSelectedQuestId"
+    },
+    {
+      "offset": 2242409,
+      "value": "lastSelectedQuestPhase"
+    },
+    {
+      "offset": 2242432,
+      "value": "REFRESH_DARK_COLOR"
+    },
+    {
+      "offset": 2242451,
+      "value": "isBonusFilterEnable"
+    },
+    {
+      "offset": 2242471,
+      "value": "bonusFilterEventId"
+    },
+    {
+      "offset": 2242490,
+      "value": "mixItemList"
+    },
+    {
+      "offset": 2242502,
+      "value": "originalItemList"
+    },
+    {
+      "offset": 2242519,
+      "value": "recommendItemList"
+    },
+    {
+      "offset": 2242537,
+      "value": "grandItemList"
+    },
+    {
+      "offset": 2242551,
+      "value": "isRefreshClear"
+    },
+    {
+      "offset": 2242566,
+      "value": "refreshCheckTime"
+    },
+    {
+      "offset": 2242583,
+      "value": "isRefreshBtnHide"
+    },
+    {
+      "offset": 2242600,
+      "value": "isGetRecommendSupport"
+    },
+    {
+      "offset": 2242622,
+      "value": "followerSelectItemOption"
+    },
+    {
+      "offset": 2242647,
+      "value": "FollowerSelectItemOption"
+    },
+    {
+      "offset": 2242672,
+      "value": "isNoneSupportFriendPoint"
+    },
+    {
+      "offset": 2243063,
+      "value": "FollowerSelectItemListViewObject"
+    },
+    {
+      "offset": 2497412,
+      "value": "Component"
+    },
+    {
+      "offset": 2748624,
+      "value": "events"
+    },
+    {
+      "offset": 2861474,
+      "value": "String"
+    },
+    {
+      "offset": 2861481,
+      "value": "System"
+    },
+    {
+      "offset": 2863471,
+      "value": "StackallocIntBufferSizeLimit"
+    },
+    {
+      "offset": 2863500,
+      "value": "PROBABILISTICMAP_BLOCK_INDEX_MASK"
+    },
+    {
+      "offset": 2863534,
+      "value": "PROBABILISTICMAP_BLOCK_INDEX_SHIFT"
+    },
+    {
+      "offset": 2863569,
+      "value": "PROBABILISTICMAP_SIZE"
+    },
+    {
+      "offset": 2863591,
+      "value": "_stringLength"
+    },
+    {
+      "offset": 2863605,
+      "value": "_firstChar"
+    },
+    {
+      "offset": 2869356,
+      "value": "Delegate"
+    },
+    {
+      "offset": 2888159,
+      "value": "Object"
+    },
+    {
+      "offset": 2891948,
+      "value": "_version"
+    },
+    {
+      "offset": 2900100,
+      "value": "_items"
+    },
+    {
+      "offset": 2906906,
+      "value": "delegates"
+    },
+    {
+      "offset": 2906966,
+      "value": "method_ptr"
+    },
+    {
+      "offset": 2906977,
+      "value": "invoke_impl"
+    },
+    {
+      "offset": 2906989,
+      "value": "m_target"
+    },
+    {
+      "offset": 2906998,
+      "value": "delegate_trampoline"
+    },
+    {
+      "offset": 2907018,
+      "value": "extra_arg"
+    },
+    {
+      "offset": 2907028,
+      "value": "method_code"
+    },
+    {
+      "offset": 2907040,
+      "value": "interp_method"
+    },
+    {
+      "offset": 2907054,
+      "value": "interp_invoke_impl"
+    },
+    {
+      "offset": 2907073,
+      "value": "method_info"
+    },
+    {
+      "offset": 2907085,
+      "value": "original_method_info"
+    },
+    {
+      "offset": 2907106,
+      "value": "method_is_virtual"
+    },
+    {
+      "offset": 2908236,
+      "value": "MulticastDelegate"
+    },
+    {
+      "offset": 3026450,
+      "value": "_syncRoot"
+    },
+    {
+      "offset": 3027181,
+      "value": "_size"
+    },
+    {
+      "offset": 3032824,
+      "value": "System.Collections.Generic"
+    },
+    {
+      "offset": 3033739,
+      "value": "List`1"
+    },
+    {
+      "offset": 3033805,
+      "value": "s_emptyArray"
+    },
+    {
+      "offset": 3203763,
+      "value": "StateChanged"
+    },
+    {
+      "offset": 3308877,
+      "value": "host"
+    },
+    {
+      "offset": 3372799,
+      "value": "HutongGames.PlayMaker"
+    },
+    {
+      "offset": 3379777,
+      "value": "variables"
+    },
+    {
+      "offset": 3545219,
+      "value": "UnityEngine"
+    },
+    {
+      "offset": 3587305,
+      "value": "Behaviour"
+    },
+    {
+      "offset": 3589763,
+      "value": "kInstanceID_None"
+    },
+    {
+      "offset": 3589880,
+      "value": "MonoBehaviour"
+    },
+    {
+      "offset": 3590858,
+      "value": "m_CancellationTokenSource"
+    },
+    {
+      "offset": 3592971,
+      "value": "m_CachedPtr"
+    },
+    {
+      "offset": 3592983,
+      "value": "OffsetOfInstanceIDInCPlusPlusObject"
+    },
+    {
+      "offset": 3593019,
+      "value": "objectIsNullMessage"
+    },
+    {
+      "offset": 3593039,
+      "value": "cloneDestroyedMessage"
+    },
+    {
+      "offset": 3791006,
+      "value": "mWidth"
+    },
+    {
+      "offset": 3791013,
+      "value": "mHeight"
+    },
+    {
+      "offset": 3791030,
+      "value": "mCam"
+    },
+    {
+      "offset": 3793115,
+      "value": "mDepth"
+    },
+    {
+      "offset": 3793202,
+      "value": "mMatrixFrame"
+    },
+    {
+      "offset": 3793215,
+      "value": "mAlphaFrameID"
+    },
+    {
+      "offset": 3793309,
+      "value": "mCorners"
+    },
+    {
+      "offset": 3793318,
+      "value": "mUpdateFrame"
+    },
+    {
+      "offset": 3793341,
+      "value": "mOnRender"
+    },
+    {
+      "offset": 3793772,
+      "value": "mList"
+    },
+    {
+      "offset": 3794371,
+      "value": "mScale"
+    },
+    {
+      "offset": 3796570,
+      "value": "onChange"
+    },
+    {
+      "offset": 3798673,
+      "value": "mChildren"
+    },
+    {
+      "offset": 3801218,
+      "value": "specificGradientBottom"
+    },
+    {
+      "offset": 3801241,
+      "value": "specificGradientTop"
+    },
+    {
+      "offset": 3802444,
+      "value": "mSides"
+    },
+    {
+      "offset": 3803512,
+      "value": "mUseOriginalMaterial"
+    },
+    {
+      "offset": 3803533,
+      "value": "mMaterial"
+    },
+    {
+      "offset": 3804001,
+      "value": "UIRect"
+    },
+    {
+      "offset": 3804254,
+      "value": "leftAnchor"
+    },
+    {
+      "offset": 3804265,
+      "value": "rightAnchor"
+    },
+    {
+      "offset": 3804277,
+      "value": "bottomAnchor"
+    },
+    {
+      "offset": 3804290,
+      "value": "topAnchor"
+    },
+    {
+      "offset": 3804300,
+      "value": "updateAnchors"
+    },
+    {
+      "offset": 3804314,
+      "value": "mGo"
+    },
+    {
+      "offset": 3804318,
+      "value": "mChanged"
+    },
+    {
+      "offset": 3804327,
+      "value": "mParentFound"
+    },
+    {
+      "offset": 3804340,
+      "value": "mUpdateAnchors"
+    },
+    {
+      "offset": 3804355,
+      "value": "mAnchorsCached"
+    },
+    {
+      "offset": 3804370,
+      "value": "mRootSet"
+    },
+    {
+      "offset": 3804379,
+      "value": "finalAlpha"
+    },
+    {
+      "offset": 3804637,
+      "value": "UIWidget"
+    },
+    {
+      "offset": 3805113,
+      "value": "mPivot"
+    },
+    {
+      "offset": 3805120,
+      "value": "onPostFill"
+    },
+    {
+      "offset": 3805131,
+      "value": "autoResizeBoxCollider"
+    },
+    {
+      "offset": 3805153,
+      "value": "hideIfOffScreen"
+    },
+    {
+      "offset": 3805169,
+      "value": "keepAspectRatio"
+    },
+    {
+      "offset": 3805185,
+      "value": "aspectRatio"
+    },
+    {
+      "offset": 3805197,
+      "value": "hitCheck"
+    },
+    {
+      "offset": 3805206,
+      "value": "geometry"
+    },
+    {
+      "offset": 3805215,
+      "value": "fillGeometry"
+    },
+    {
+      "offset": 3805228,
+      "value": "mPlayMode"
+    },
+    {
+      "offset": 3805238,
+      "value": "mDrawRegion"
+    },
+    {
+      "offset": 3805250,
+      "value": "mLocalToPanel"
+    },
+    {
+      "offset": 3805264,
+      "value": "mIsVisibleByAlpha"
+    },
+    {
+      "offset": 3805282,
+      "value": "mIsVisibleByPanel"
+    },
+    {
+      "offset": 3805300,
+      "value": "mIsInFront"
+    },
+    {
+      "offset": 3805311,
+      "value": "mLastAlpha"
+    },
+    {
+      "offset": 3805322,
+      "value": "mMoved"
+    },
+    {
+      "offset": 3805329,
+      "value": "drawCall"
+    },
+    {
+      "offset": 3805338,
+      "value": "mOldV0"
+    },
+    {
+      "offset": 3805345,
+      "value": "mOldV1"
+    },
+    {
+      "offset": 3807480,
+      "value": "mFont"
+    },
+    {
+      "offset": 3807493,
+      "value": "mSymbols"
+    },
+    {
+      "offset": 3808461,
+      "value": "UILabel"
+    },
+    {
+      "offset": 3809766,
+      "value": "keepCrispWhenShrunk"
+    },
+    {
+      "offset": 3809786,
+      "value": "mTrueTypeFont"
+    },
+    {
+      "offset": 3809800,
+      "value": "mText"
+    },
+    {
+      "offset": 3809806,
+      "value": "mFontSize"
+    },
+    {
+      "offset": 3809816,
+      "value": "mFontStyle"
+    },
+    {
+      "offset": 3809827,
+      "value": "mAlignment"
+    },
+    {
+      "offset": 3809838,
+      "value": "mEncoding"
+    },
+    {
+      "offset": 3809848,
+      "value": "mMaxLineCount"
+    },
+    {
+      "offset": 3809862,
+      "value": "mEffectStyle"
+    },
+    {
+      "offset": 3809875,
+      "value": "mEffectColor"
+    },
+    {
+      "offset": 3809888,
+      "value": "mEffectDistance"
+    },
+    {
+      "offset": 3809904,
+      "value": "mOverflow"
+    },
+    {
+      "offset": 3809914,
+      "value": "mApplyGradient"
+    },
+    {
+      "offset": 3809929,
+      "value": "mGradientTop"
+    },
+    {
+      "offset": 3809942,
+      "value": "mGradientBottom"
+    },
+    {
+      "offset": 3809958,
+      "value": "mSpacingX"
+    },
+    {
+      "offset": 3809968,
+      "value": "mSpacingY"
+    },
+    {
+      "offset": 3809978,
+      "value": "mUseFloatSpacing"
+    },
+    {
+      "offset": 3809995,
+      "value": "mFloatSpacingX"
+    },
+    {
+      "offset": 3810010,
+      "value": "mFloatSpacingY"
+    },
+    {
+      "offset": 3810025,
+      "value": "mShrinkToFit"
+    },
+    {
+      "offset": 3810038,
+      "value": "mMaxLineWidth"
+    },
+    {
+      "offset": 3810052,
+      "value": "mMaxLineHeight"
+    },
+    {
+      "offset": 3810067,
+      "value": "mLineWidth"
+    },
+    {
+      "offset": 3810078,
+      "value": "mMultiline"
+    },
+    {
+      "offset": 3810089,
+      "value": "specificOutline"
+    },
+    {
+      "offset": 3810105,
+      "value": "localKey"
+    },
+    {
+      "offset": 3810114,
+      "value": "mActiveTTF"
+    },
+    {
+      "offset": 3810125,
+      "value": "mDensity"
+    },
+    {
+      "offset": 3810134,
+      "value": "mShouldBeProcessed"
+    },
+    {
+      "offset": 3810153,
+      "value": "mProcessedText"
+    },
+    {
+      "offset": 3810168,
+      "value": "mPremultiply"
+    },
+    {
+      "offset": 3810181,
+      "value": "mCalculatedSize"
+    },
+    {
+      "offset": 3810197,
+      "value": "mPrintedSize"
+    },
+    {
+      "offset": 3810210,
+      "value": "mLastWidth"
+    },
+    {
+      "offset": 3810221,
+      "value": "mLastHeight"
+    },
+    {
+      "offset": 3810233,
+      "value": "mFontUsage"
+    },
+    {
+      "offset": 3810244,
+      "value": "mTexRebuildAdded"
+    },
+    {
+      "offset": 3810261,
+      "value": "mTempVerts"
+    },
+    {
+      "offset": 3810272,
+      "value": "mTempIndices"
+    },
+    {
+      "offset": 3810285,
+      "value": "defaultFont"
+    },
+    {
+      "offset": 3873890,
+      "value": "PlayMakerFSM"
+    },
+    {
+      "offset": 3874367,
+      "value": "fsmList"
+    },
+    {
+      "offset": 3874375,
+      "value": "MaximizeFileCompatibility"
+    },
+    {
+      "offset": 3874401,
+      "value": "ApplicationIsQuitting"
+    },
+    {
+      "offset": 3874423,
+      "value": "NotMainThread"
+    },
+    {
+      "offset": 3874437,
+      "value": "fsmTemplate"
+    },
+    {
+      "offset": 3874449,
+      "value": "eventHandlerComponentsAdded"
+    },
+    {
+      "offset": 3874477,
+      "value": "<DrawGizmos>k__BackingField"
+    },
+    {
+      "offset": 3874505,
+      "value": "addEventHandlers"
+    },
+    {
+      "offset": 3874584,
+      "value": "Fsm"
+    },
+    {
+      "offset": 3888788,
+      "value": "CurrentDataVersion"
+    },
+    {
+      "offset": 3888807,
+      "value": "DefaultMaxLoops"
+    },
+    {
+      "offset": 3888823,
+      "value": "updateHelperSetDirty"
+    },
+    {
+      "offset": 3888844,
+      "value": "StartStateName"
+    },
+    {
+      "offset": 3888859,
+      "value": "debugLookAtColor"
+    },
+    {
+      "offset": 3888876,
+      "value": "debugRaycastColor"
+    },
+    {
+      "offset": 3888894,
+      "value": "usedInTemplate"
+    },
+    {
+      "offset": 3888909,
+      "value": "globalTransitions"
+    },
+    {
+      "offset": 3888927,
+      "value": "docUrl"
+    },
+    {
+      "offset": 3888934,
+      "value": "showStateLabel"
+    },
+    {
+      "offset": 3888949,
+      "value": "maxLoopCount"
+    },
+    {
+      "offset": 3888962,
+      "value": "watermark"
+    },
+    {
+      "offset": 3888972,
+      "value": "manualUpdate"
+    },
+    {
+      "offset": 3888985,
+      "value": "keepDelayedEventsOnStateExit"
+    },
+    {
+      "offset": 3889014,
+      "value": "preprocessed"
+    },
+    {
+      "offset": 3889027,
+      "value": "rootFsm"
+    },
+    {
+      "offset": 3889035,
+      "value": "subFsmList"
+    },
+    {
+      "offset": 3889046,
+      "value": "setDirty"
+    },
+    {
+      "offset": 3889055,
+      "value": "activeStateEntered"
+    },
+    {
+      "offset": 3889074,
+      "value": "ExposedEvents"
+    },
+    {
+      "offset": 3889088,
+      "value": "myLog"
+    },
+    {
+      "offset": 3889094,
+      "value": "RestartOnEnable"
+    },
+    {
+      "offset": 3889110,
+      "value": "<Started>k__BackingField"
+    },
+    {
+      "offset": 3889135,
+      "value": "EnableDebugFlow"
+    },
+    {
+      "offset": 3889151,
+      "value": "EnableBreakpoints"
+    },
+    {
+      "offset": 3889169,
+      "value": "StepFrame"
+    },
+    {
+      "offset": 3889179,
+      "value": "delayedEvents"
+    },
+    {
+      "offset": 3889193,
+      "value": "updateEvents"
+    },
+    {
+      "offset": 3889206,
+      "value": "removeEvents"
+    },
+    {
+      "offset": 3889219,
+      "value": "editorFlags"
+    },
+    {
+      "offset": 3889231,
+      "value": "<EventTarget>k__BackingField"
+    },
+    {
+      "offset": 3889260,
+      "value": "<Finished>k__BackingField"
+    },
+    {
+      "offset": 3889286,
+      "value": "activeStateName"
+    },
+    {
+      "offset": 3889302,
+      "value": "activeState"
+    },
+    {
+      "offset": 3889314,
+      "value": "switchToState"
+    },
+    {
+      "offset": 3889328,
+      "value": "previousActiveState"
+    },
+    {
+      "offset": 3889348,
+      "value": "<LastTransition>k__BackingField"
+    },
+    {
+      "offset": 3889380,
+      "value": "<IsModifiedPrefabInstance>k__BackingField"
+    },
+    {
+      "offset": 3889422,
+      "value": "StateColors"
+    },
+    {
+      "offset": 3889434,
+      "value": "editState"
+    },
+    {
+      "offset": 3889444,
+      "value": "<LastClickedObject>k__BackingField"
+    },
+    {
+      "offset": 3889479,
+      "value": "<BreakpointsEnabled>k__BackingField"
+    },
+    {
+      "offset": 3889515,
+      "value": "<HitBreakpoint>k__BackingField"
+    },
+    {
+      "offset": 3889546,
+      "value": "<BreakAtFsm>k__BackingField"
+    },
+    {
+      "offset": 3889574,
+      "value": "<BreakAtState>k__BackingField"
+    },
+    {
+      "offset": 3889604,
+      "value": "<IsBreak>k__BackingField"
+    },
+    {
+      "offset": 3889629,
+      "value": "<IsErrorBreak>k__BackingField"
+    },
+    {
+      "offset": 3889659,
+      "value": "<LastError>k__BackingField"
+    },
+    {
+      "offset": 3889686,
+      "value": "<StepToStateChange>k__BackingField"
+    },
+    {
+      "offset": 3889721,
+      "value": "<StepFsm>k__BackingField"
+    },
+    {
+      "offset": 3889746,
+      "value": "<SwitchedState>k__BackingField"
+    },
+    {
+      "offset": 3889777,
+      "value": "mouseEvents"
+    },
+    {
+      "offset": 3889789,
+      "value": "handleLevelLoaded"
+    },
+    {
+      "offset": 3889807,
+      "value": "handleTriggerEnter2D"
+    },
+    {
+      "offset": 3889828,
+      "value": "handleTriggerExit2D"
+    },
+    {
+      "offset": 3889848,
+      "value": "handleTriggerStay2D"
+    },
+    {
+      "offset": 3889868,
+      "value": "handleCollisionEnter2D"
+    },
+    {
+      "offset": 3889891,
+      "value": "handleCollisionExit2D"
+    },
+    {
+      "offset": 3889913,
+      "value": "handleCollisionStay2D"
+    },
+    {
+      "offset": 3889935,
+      "value": "handleTriggerEnter"
+    },
+    {
+      "offset": 3889954,
+      "value": "handleTriggerExit"
+    },
+    {
+      "offset": 3889972,
+      "value": "handleTriggerStay"
+    },
+    {
+      "offset": 3889990,
+      "value": "handleCollisionEnter"
+    },
+    {
+      "offset": 3890011,
+      "value": "handleCollisionExit"
+    },
+    {
+      "offset": 3890031,
+      "value": "handleCollisionStay"
+    },
+    {
+      "offset": 3890051,
+      "value": "handleParticleCollision"
+    },
+    {
+      "offset": 3890075,
+      "value": "handleControllerColliderHit"
+    },
+    {
+      "offset": 3890103,
+      "value": "handleJointBreak"
+    },
+    {
+      "offset": 3890120,
+      "value": "handleJointBreak2D"
+    },
+    {
+      "offset": 3890139,
+      "value": "handleOnGUI"
+    },
+    {
+      "offset": 3890151,
+      "value": "handleFixedUpdate"
+    },
+    {
+      "offset": 3890169,
+      "value": "handleLateUpdate"
+    },
+    {
+      "offset": 3890186,
+      "value": "handleApplicationEvents"
+    },
+    {
+      "offset": 3890210,
+      "value": "handleUiEvents"
+    },
+    {
+      "offset": 3890225,
+      "value": "handleLegacyNetworking"
+    },
+    {
+      "offset": 3890248,
+      "value": "<CollisionInfo>k__BackingField"
+    },
+    {
+      "offset": 3890279,
+      "value": "<TriggerCollider>k__BackingField"
+    },
+    {
+      "offset": 3890312,
+      "value": "<Collision2DInfo>k__BackingField"
+    },
+    {
+      "offset": 3890345,
+      "value": "<TriggerCollider2D>k__BackingField"
+    },
+    {
+      "offset": 3890380,
+      "value": "<JointBreakForce>k__BackingField"
+    },
+    {
+      "offset": 3890413,
+      "value": "<BrokenJoint2D>k__BackingField"
+    },
+    {
+      "offset": 3890444,
+      "value": "<ParticleCollisionGO>k__BackingField"
+    },
+    {
+      "offset": 3890481,
+      "value": "<TriggerName>k__BackingField"
+    },
+    {
+      "offset": 3890510,
+      "value": "<CollisionName>k__BackingField"
+    },
+    {
+      "offset": 3890541,
+      "value": "<Trigger2dName>k__BackingField"
+    },
+    {
+      "offset": 3890572,
+      "value": "<Collision2dName>k__BackingField"
+    },
+    {
+      "offset": 3890605,
+      "value": "<ControllerCollider>k__BackingField"
+    },
+    {
+      "offset": 3890641,
+      "value": "<RaycastHitInfo>k__BackingField"
+    },
+    {
+      "offset": 3890673,
+      "value": "lastRaycastHit2DInfoLUT"
+    },
+    {
+      "offset": 3890697,
+      "value": "handleAnimatorMove"
+    },
+    {
+      "offset": 3890716,
+      "value": "handleAnimatorIK"
+    },
+    {
+      "offset": 3890733,
+      "value": "targetSelf"
+    },
+    {
+      "offset": 2868891,
+      "value": "Array"
+    }
+  ],
+  "versionName": "2.141.0"
+}

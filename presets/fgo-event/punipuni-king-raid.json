@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "navigationType": "list",
+  "expectedEvent": {
+    "warId": 9208,
+    "eventId": 80639,
+    "name": "真冬の水着スペシャル ぐだぐだぷにぷにウォーズ！\n～史上最低の爆弾娘～"
+  },
+  "maxQuests": 50,
+  "maxTurns": 50,
+  "battleSeconds": 900,
+  "timeoutSeconds": 7200,
+  "textWaitMilliseconds": 800,
+  "choiceIndex": 1,
+  "cardPriority": [
+    "NP",
+    "Buster",
+    "Arts",
+    "Quick"
+  ],
+  "openingSkills": [],
+  "autoChargeAndBuffSkills": false,
+  "partyRouting": {
+    "normal": {
+      "partyNumber": 4,
+      "openingSkills": [],
+      "npOrder": "left-to-right"
+    },
+    "restricted": {
+      "partyNumber": 3,
+      "autoFormation": true,
+      "skillUsage": "many"
+    }
+  },
+  "clearUnclearedQuestsWhilePointLocked": false,
+  "farmBottomQuestWhilePointLocked": false,
+  "farmBestPointEfficiencyWhilePointLocked": false,
+  "supportServant": "坂田金時",
+  "supportEquipment": [],
+  "raidTarget": "kinmega-nebaneba",
+  "expectedQuest": {
+    "questId": 94164234,
+    "phase": 0
+  },
+  "raidBattleProcedureReady": true,
+  "finishLastWaveWithNormalCards": true,
+  "supportServantId": 700600,
+  "supportLevel": 120,
+  "expectedActors": {
+    "left": 202400,
+    "center": 2800100,
+    "right": 700600
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "skills": ["LS1", "CS1", "CS3-R", "RS1", "RS2", "MS2"],
+      "cards": ["RNP", "AnyNormal", "AnyNormal"]
+    }
+  ]
+}

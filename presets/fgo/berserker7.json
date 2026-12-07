@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "name": "バーサーカーⅦ：金時・モルガン（手札代用・追撃あり）",
+  "skills": ["LS1", "LS2", "CS1","CS2-L", "MS2-L"],
+  "attackSelection": ["LBusterOrCBusterOrAnyBusterOrCNP", "LBusterOrCBusterOrAnyBusterOrCNP", "LNP"],
+  "fallbackAttackSelection": ["LNormalOrAnyNormal", "LNormalOrAnyNormal", "LNormalOrAnyNormal"],
+  "expectedActors": {"left": 700600, "center": 704000, "right": "any"},
+  "expectedTurn": 1,
+  "cleanupServantPriority": [700600, 704000],
+  "maxSeconds": 240
+}

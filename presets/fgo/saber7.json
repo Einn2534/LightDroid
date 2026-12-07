@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "name": "セイバーⅦ・アルトリアの通常カード2枚で宝具BB",
+  "expectedActors": {"left": 106500, "center": 106500, "right": 100100},
+  "expectedTurn": 1,
+  "skipSkillAnimations": true,
+  "cleanupServantPriority": [100100, 106500],
+  "busterCleanupAfterMainHand": true,
+  "skills": ["RS1", "RS2", "RS3", "CS2", "CS3", "LS2", "LS3", "RS1", "RS2", "RS3", "MS1"],
+  "attackSelection": ["RNP", "RBuster", "RBuster"],
+  "handBranch": {
+    "position": "right",
+    "minimum": 2,
+    "skills": ["MS2"],
+    "busterOnUnavailableMasterSkill": true,
+    "attackSelection": ["AnyNormal", "AnyNormal", "AnyNormal"],
+    "masterSkillIds": [980004, 980005]
+  },
+  "maxSeconds": 240
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "navigationType": "map",
+  "expectedEvent": {"warId": 9206, "eventId": 80632, "name": "復刻版:盈月剣風帖"},
+  "maxQuests": 50,
+  "maxTurns": 50,
+  "battleSeconds": 900,
+  "timeoutSeconds": 7200,
+  "textWaitMilliseconds": 800,
+  "choiceIndex": 1,
+  "cardPriority": ["NP", "Buster", "Arts", "Quick"],
+  "openingSkills": [],
+  "autoChargeAndBuffSkills": true,
+  "clearUnclearedQuestsWhilePointLocked": false,
+  "farmBottomQuestWhilePointLocked": false,
+  "supportServant": "",
+  "supportEquipment": []
+}

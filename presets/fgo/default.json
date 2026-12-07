@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "name": "オベロン → U-オルガマリー",
+  "skills": ["CS1", "CS2-L", "CS3-L", "LS3", "LS2", "LS1"],
+  "attackSelection": ["LNP", "LBuster", "LBuster"],
+  "maxSeconds": 120
+}

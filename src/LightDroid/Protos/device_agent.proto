@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+option csharp_namespace = "LightDroid.Grpc";
+package lightdroid.agent.v1;
+
+service DeviceAgent {
+  rpc Health (AgentHealthRequest) returns (AgentHealthReply);
+  rpc Execute (AgentExecuteRequest) returns (AgentExecuteReply);
+}
+
+message AgentHealthRequest {
+  string device_id = 1;
+}
+
+message AgentHealthReply {
+  string device_id = 1;
+  string device_status = 2;
+  string serial = 3;
+  int64 timestamp_unix_ms = 4;
+}
+
+message AgentExecuteRequest {
+  string device_id = 1;
+  string kind = 2;
+  optional int32 x = 3;
+  optional int32 y = 4;
+  optional int32 x2 = 5;
+  optional int32 y2 = 6;
+  optional int32 duration_ms = 7;
+  string value = 8;
+  repeated string arguments = 9;
+  int32 timeout_seconds = 10;
+}
+
+message AgentExecuteReply {
+  string device_id = 1;
+  string serial = 2;
+  string outcome = 3;
+  int32 exit_code = 4;
+  int64 duration_ms = 5;
+  string standard_output = 6;
+  string standard_error = 7;
+}

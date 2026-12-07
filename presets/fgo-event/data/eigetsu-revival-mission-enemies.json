@@ -1,0 +1,1502 @@
+{
+  "schemaVersion": 1,
+  "eventId": 80632,
+  "warId": 9206,
+  "region": "JP",
+  "capturedAt": "2026-11-01T03:04:56.592563+00:00",
+  "quests": [
+    {
+      "questId": 94162500,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920607,
+      "cost": 5,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "close",
+      "enemyHash": "1_0602_eef7893",
+      "availableEnemyHashes": [
+        "1_0602_eef7893"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 2,
+          "servantId": 9931600,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 3,
+          "servantId": 9930300,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 4,
+          "servantId": 9930200,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 5,
+          "servantId": 9930300,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 6,
+          "servantId": 9930300,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9930200,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 6
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162500/1"
+    },
+    {
+      "questId": 94162501,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920608,
+      "cost": 5,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "close",
+      "enemyHash": "1_0607_7d80bae",
+      "availableEnemyHashes": [
+        "1_0607_7d80bae"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 2,
+          "servantId": 9930300,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 3,
+          "servantId": 9931600,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 4,
+          "servantId": 9931600,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 5,
+          "servantId": 9930300,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 6,
+          "servantId": 9931600,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9930300,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 6
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162501/1"
+    },
+    {
+      "questId": 94162502,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920609,
+      "cost": 5,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "close",
+      "enemyHash": "1_0612_a83f2cc",
+      "availableEnemyHashes": [
+        "1_0612_a83f2cc"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 2,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 3,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 4,
+          "servantId": 9933800,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 5,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 6,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9933800,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 6
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162502/1"
+    },
+    {
+      "questId": 94162503,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920603,
+      "cost": 5,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "close",
+      "enemyHash": "1_0617_07ad959",
+      "availableEnemyHashes": [
+        "1_0617_07ad959"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 2,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 3,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 4,
+          "servantId": 9933800,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 5,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 6,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9933800,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 6
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162503/1"
+    },
+    {
+      "questId": 94162504,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920611,
+      "cost": 5,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "close",
+      "enemyHash": "1_0622_d5ee60e",
+      "availableEnemyHashes": [
+        "1_0622_d5ee60e"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 2,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 3,
+          "servantId": 9933800,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 4,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 5,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 6,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9933800,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 6
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162504/1"
+    },
+    {
+      "questId": 94162505,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920612,
+      "cost": 5,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "close",
+      "enemyHash": "1_0927_3aebe45",
+      "availableEnemyHashes": [
+        "1_0927_3aebe45"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 2,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 3,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 4,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 5,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 6,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 8,
+          "servantId": 9933800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 9,
+          "servantId": 9933800,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 10,
+          "servantId": 9933800,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 9
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162505/1"
+    },
+    {
+      "questId": 94162506,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920600,
+      "cost": 5,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "close",
+      "enemyHash": "1_0931_729e01f",
+      "availableEnemyHashes": [
+        "1_0931_729e01f"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 2,
+          "servantId": 9930100,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 3,
+          "servantId": 9930300,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 4,
+          "servantId": 9930100,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 5,
+          "servantId": 9930200,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 6,
+          "servantId": 9930100,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9930200,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 8,
+          "servantId": 9930200,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 9,
+          "servantId": 9930300,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 10,
+          "servantId": 9930300,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 9
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162506/1"
+    },
+    {
+      "questId": 94162507,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920600,
+      "cost": 5,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "close",
+      "enemyHash": "1_0937_c06a69e",
+      "availableEnemyHashes": [
+        "1_0937_c06a69e"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 2,
+          "servantId": 9930200,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 3,
+          "servantId": 9931600,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 4,
+          "servantId": 9931600,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 5,
+          "servantId": 9930200,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 6,
+          "servantId": 9930100,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9931600,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 8,
+          "servantId": 9930200,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 9,
+          "servantId": 9930100,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 10,
+          "servantId": 9930100,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 9
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162507/1"
+    },
+    {
+      "questId": 94162800,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920600,
+      "cost": 30,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "repeatLast",
+      "enemyHash": "1_0901_c2970c2",
+      "availableEnemyHashes": [
+        "1_0901_c2970c2"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9941410,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 8,
+          "servantId": 9942800,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 9,
+          "servantId": 9941410,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 10,
+          "servantId": 9942800,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 11,
+          "servantId": 9942800,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 12,
+          "servantId": 9941410,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 13,
+          "servantId": 9943670,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 3,
+          "uniqueId": 14,
+          "servantId": 9942800,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 15,
+          "servantId": 9941410,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 9
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162800/1"
+    },
+    {
+      "questId": 94162801,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920600,
+      "cost": 35,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "repeatLast",
+      "enemyHash": "1_0904_c14aa2e",
+      "availableEnemyHashes": [
+        "1_0904_c14aa2e"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9941690,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 8,
+          "servantId": 9941690,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 9,
+          "servantId": 9941710,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 10,
+          "servantId": 9941710,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 11,
+          "servantId": 9941690,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 12,
+          "servantId": 9941710,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 13,
+          "servantId": 9943690,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 3,
+          "uniqueId": 14,
+          "servantId": 9941710,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 15,
+          "servantId": 9941690,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 9
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162801/1"
+    },
+    {
+      "questId": 94162802,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920600,
+      "cost": 40,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "repeatLast",
+      "enemyHash": "1_0907_ebbf49f",
+      "availableEnemyHashes": [
+        "1_0907_ebbf49f"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 5,
+          "servantId": 9940650,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 6,
+          "servantId": 9940650,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9940650,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 8,
+          "servantId": 9940650,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 9,
+          "servantId": 9940650,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 10,
+          "servantId": 9940650,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 11,
+          "servantId": 9940640,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 3,
+          "uniqueId": 12,
+          "servantId": 9940650,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 13,
+          "servantId": 9940650,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 9
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162802/1"
+    },
+    {
+      "questId": 94162803,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920601,
+      "cost": 40,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "repeatLast",
+      "enemyHash": "1_0910_898364d",
+      "availableEnemyHashes": [
+        "1_0910_898364d"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 6,
+          "servantId": 9941790,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9941790,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 8,
+          "servantId": 9941790,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 9,
+          "servantId": 9941790,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 10,
+          "servantId": 9941790,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 11,
+          "servantId": 9941790,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 12,
+          "servantId": 9941800,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 3,
+          "uniqueId": 13,
+          "servantId": 9941790,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 14,
+          "servantId": 9941790,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 9
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162803/1"
+    },
+    {
+      "questId": 94162804,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920603,
+      "cost": 40,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "repeatLast",
+      "enemyHash": "1_0926_7b6248f",
+      "availableEnemyHashes": [
+        "1_0926_7b6248f"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9941770,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 8,
+          "servantId": 9941770,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 9,
+          "servantId": 9941770,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 10,
+          "servantId": 9941780,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 2,
+          "uniqueId": 11,
+          "servantId": 9941770,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 12,
+          "servantId": 9941770,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 13,
+          "servantId": 502100,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 3,
+          "uniqueId": 14,
+          "servantId": 9941770,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 15,
+          "servantId": 9941770,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 9
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162804/1"
+    },
+    {
+      "questId": 94162805,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920604,
+      "cost": 40,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "repeatLast",
+      "enemyHash": "1_0913_261bb10",
+      "availableEnemyHashes": [
+        "1_0913_261bb10"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 6,
+          "servantId": 9930400,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9930500,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 8,
+          "servantId": 9930400,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 9,
+          "servantId": 9932500,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 2,
+          "uniqueId": 10,
+          "servantId": 9930500,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 11,
+          "servantId": 9930500,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 12,
+          "servantId": 403100,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 3,
+          "uniqueId": 13,
+          "servantId": 9930400,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 14,
+          "servantId": 9930400,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 9
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162805/1"
+    },
+    {
+      "questId": 94162806,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920613,
+      "cost": 40,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "repeatLast",
+      "enemyHash": "1_0917_f978b49",
+      "availableEnemyHashes": [
+        "1_0917_f978b49"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9942710,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 8,
+          "servantId": 9942710,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 9,
+          "servantId": 9942710,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 2,
+          "uniqueId": 10,
+          "servantId": 9933000,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 2,
+          "uniqueId": 11,
+          "servantId": 9942710,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 2,
+          "uniqueId": 12,
+          "servantId": 9942710,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 3,
+          "uniqueId": 13,
+          "servantId": 9942710,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 3,
+          "uniqueId": 14,
+          "servantId": 9942710,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 3,
+          "uniqueId": 15,
+          "servantId": 103700,
+          "script": {
+            "appear": true
+          }
+        }
+      ],
+      "deckCounts": {
+        "enemy": 9
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162806/1"
+    },
+    {
+      "questId": 94162807,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920608,
+      "cost": 40,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "repeatLast",
+      "enemyHash": "1_1233_0178bca",
+      "availableEnemyHashes": [
+        "1_1233_0178bca"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9939650,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 8,
+          "servantId": 9939650,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 9,
+          "servantId": 9931600,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 10,
+          "servantId": 9931600,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 11,
+          "servantId": 9931600,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 12,
+          "servantId": 9931600,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 13,
+          "servantId": 9936790,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 2,
+          "uniqueId": 14,
+          "servantId": 9939650,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 15,
+          "servantId": 9931600,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 16,
+          "servantId": 600300,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 3,
+          "uniqueId": 17,
+          "servantId": 9931600,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 18,
+          "servantId": 9939650,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 12
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162807/1"
+    },
+    {
+      "questId": 94162808,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920609,
+      "cost": 40,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "repeatLast",
+      "enemyHash": "1_1241_7187c81",
+      "availableEnemyHashes": [
+        "1_1241_7187c81"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9942590,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 8,
+          "servantId": 9940330,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 9,
+          "servantId": 9942590,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 10,
+          "servantId": 9940330,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 11,
+          "servantId": 9940330,
+          "script": {}
+        },
+        {
+          "wave": 1,
+          "uniqueId": 12,
+          "servantId": 9940330,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 13,
+          "servantId": 9937170,
+          "script": {
+            "appear": true,
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 2,
+          "uniqueId": 14,
+          "servantId": 9940330,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 2,
+          "uniqueId": 15,
+          "servantId": 9942590,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 16,
+          "servantId": 9940330,
+          "script": {}
+        },
+        {
+          "wave": 3,
+          "uniqueId": 17,
+          "servantId": 201800,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 3,
+          "uniqueId": 18,
+          "servantId": 9942590,
+          "script": {}
+        }
+      ],
+      "deckCounts": {
+        "enemy": 12
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162808/1"
+    },
+    {
+      "questId": 94162810,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920610,
+      "cost": 40,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "repeatLast",
+      "enemyHash": "1_0945_462a026",
+      "availableEnemyHashes": [
+        "1_0945_462a026"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9940300,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 8,
+          "servantId": 9940310,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 9,
+          "servantId": 9940300,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 10,
+          "servantId": 9940300,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 11,
+          "servantId": 9940300,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 12,
+          "servantId": 9940310,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 2,
+          "uniqueId": 13,
+          "servantId": 9939640,
+          "script": {
+            "appear": true
+          }
+        },
+        {
+          "wave": 3,
+          "uniqueId": 14,
+          "servantId": 900100,
+          "script": {
+            "appear": true,
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 3,
+          "uniqueId": 15,
+          "servantId": 9940310,
+          "script": {
+            "billBoardGroup": 1
+          }
+        }
+      ],
+      "deckCounts": {
+        "enemy": 9
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162810/1"
+    },
+    {
+      "questId": 94162811,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920618,
+      "cost": 40,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "repeatLast",
+      "enemyHash": "1_0851_05fb655",
+      "availableEnemyHashes": [
+        "1_0851_05fb655"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 9935900,
+          "script": {}
+        },
+        {
+          "wave": 2,
+          "uniqueId": 8,
+          "servantId": 9941760,
+          "script": {
+            "appear": true,
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 2,
+          "uniqueId": 9,
+          "servantId": 9935900,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 2,
+          "uniqueId": 10,
+          "servantId": 9939610,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 2,
+          "uniqueId": 11,
+          "servantId": 9935900,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 2,
+          "uniqueId": 12,
+          "servantId": 9939610,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 2,
+          "uniqueId": 13,
+          "servantId": 9939610,
+          "script": {
+            "billBoardGroup": 1
+          }
+        },
+        {
+          "wave": 3,
+          "uniqueId": 14,
+          "servantId": 304600,
+          "script": {
+            "appear": true
+          }
+        }
+      ],
+      "deckCounts": {
+        "enemy": 8
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162811/1"
+    },
+    {
+      "questId": 94162900,
+      "phase": 1,
+      "warId": 9206,
+      "spotId": 920600,
+      "cost": 5,
+      "consumeType": "ap",
+      "type": "event",
+      "afterClear": "repeatLast",
+      "enemyHash": "1_0602_8ffd478",
+      "availableEnemyHashes": [
+        "1_0602_8ffd478"
+      ],
+      "enemies": [
+        {
+          "wave": 1,
+          "uniqueId": 7,
+          "servantId": 106000,
+          "script": {
+            "appear": true,
+            "call": [
+              94093906,
+              94093907,
+              94093908,
+              94093909
+            ],
+            "shift": [
+              94093901,
+              94093902
+            ]
+          }
+        },
+        {
+          "wave": 1,
+          "uniqueId": 8,
+          "servantId": 105900,
+          "script": {
+            "appear": true,
+            "shift": [
+              94093904,
+              94093905
+            ]
+          }
+        }
+      ],
+      "deckCounts": {
+        "enemy": 2,
+        "call": 4,
+        "shift": 4
+      },
+      "sourceUri": "https://api.atlasacademy.io/nice/JP/quest/94162900/1"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "name": "EX1 地Ⅶ：終わりのエリザベート・シエル・アーキタイプ（討ち漏らし追撃）",
+  "skills": ["LS2", "LS3-C", "CS2", "CS3", "RS1", "RS2", "MS1-C", "MS2"],
+  "attackSelection": ["RNP", "CBuster", "CBuster"],
+  "expectedActors": {"left": 1102200, "center": 2300900, "right": 2300500},
+  "expectedTurn": 1,
+  "cleanupServantPriority": [2300900, 2300500, 800100, 800102],
+  "maxSeconds": 240
+}

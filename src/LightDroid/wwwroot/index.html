@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LightDroid</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090d0c'/%3E%3Cpath d='M8 7h6v12h10v6H8z' fill='%23a8ff3e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">ANDROID FLEET CONTROL</p>
+      <h1>LightDroid <span>v1.0</span></h1>
+    </div>
+    <div id="health-pill" class="health-pill" aria-live="polite">確認中</div>
+  </header>
+
+  <main>
+    <section id="toolchain-banner" class="banner" hidden></section>
+
+    <section class="overview" aria-label="稼働状況">
+      <article><span>登録端末</span><strong id="metric-total">0</strong></article>
+      <article><span>稼働中</span><strong id="metric-running">0</strong></article>
+      <article><span>待機列</span><strong id="metric-queued">0</strong></article>
+      <article><span>空きメモリ</span><strong id="metric-memory">—</strong></article>
+    </section>
+
+    <section class="workspace">
+      <div class="fleet-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PERSISTENT & DISPOSABLE</p>
+            <h2>端末</h2>
+          </div>
+          <button id="refresh-button" type="button" class="secondary">更新</button>
+        </div>
+        <div class="fleet-actions" aria-label="全台の起動と停止">
+          <button id="start-all-gui" type="button">全台を表示して起動</button>
+          <button id="start-all-headless" type="button" class="secondary">全台をヘッドレス起動</button>
+          <button id="tile-windows" type="button" class="secondary">ウィンドウ整列</button>
+          <button id="stop-all" type="button" class="danger">全台停止</button>
+        </div>
+        <div id="device-grid" class="device-grid"></div>
+        <p id="empty-state" class="empty-state">端末はまだありません。右側から最初の独立AVDを作成してください。</p>
+      </div>
+
+      <aside>
+        <section class="panel">
+          <p class="eyebrow">NEW DEVICE</p>
+          <h2>端末を追加</h2>
+          <form id="create-form">
+            <label>表示名<input name="displayName" maxlength="80" required placeholder="運用端末 01"></label>
+            <label>種別
+              <select name="kind">
+                <option value="Persistent">永続端末</option>
+                <option value="Disposable">使い捨てワーカー</option>
+              </select>
+            </label>
+            <label>メモリ (MB)<input name="memoryMb" type="number" min="1536" max="8192" value="2048" required></label>
+            <label>グループ（カンマ区切り）<input name="groups" placeholder="検証, 西日本"></label>
+            <button id="create-button" type="submit">独立AVDを作成</button>
+          </form>
+          <p class="fine-print">Googleログイン情報を入力・保存する欄はありません。各AVDは新規作成され、ログイン済みAVDの複製は行いません。</p>
+          <div id="token-result" class="token-result" hidden></div>
+        </section>
+
+        <section class="panel">
+          <p class="eyebrow">AUTOMATION</p>
+          <h2>一括操作</h2>
+          <form id="automation-form">
+            <label>対象
+              <select name="targetType">
+                <option value="all">全台</option>
+                <option value="group">グループ</option>
+                <option value="devices">端末ID</option>
+              </select>
+            </label>
+            <label>対象値<input name="targetValue" placeholder="グループ名 / IDをカンマ区切り"></label>
+            <label>操作
+              <select name="actionKind">
+                <option value="keyevent">キーイベント</option>
+                <option value="tap">タップ</option>
+                <option value="swipe">スワイプ</option>
+                <option value="text">テキスト入力</option>
+              </select>
+            </label>
+            <label>値<input name="actionValue" value="KEYCODE_HOME" placeholder="KEYCODE_HOME / x,y / x,y,x2,y2 / text"></label>
+            <label>タイムアウト (秒)<input name="timeoutSeconds" type="number" min="1" max="300" value="30"></label>
+            <button id="automation-button" type="submit">実行</button>
+          </form>
+          <pre id="automation-result" class="result" aria-live="polite">実行結果は端末ごとに表示されます。</pre>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <template id="device-card-template">
+    <article class="device-card">
+      <div class="device-topline">
+        <span class="kind-badge"></span>
+        <span class="status-badge"></span>
+      </div>
+      <h3></h3>
+      <p class="device-id"></p>
+      <dl>
+        <div><dt>Serial</dt><dd class="serial">—</dd></div>
+        <div><dt>Memory</dt><dd class="memory"></dd></div>
+        <div><dt>Groups</dt><dd class="groups">—</dd></div>
+      </dl>
+      <p class="device-error" hidden></p>
+      <div class="device-actions">
+        <button type="button" data-action="start-gui">表示して起動</button>
+        <button type="button" data-action="start-headless" class="secondary">ヘッドレス</button>
+        <button type="button" data-action="stop" class="danger">停止</button>
+        <button type="button" data-action="recover" class="secondary">対象だけ復旧</button>
+        <button type="button" data-action="screenshot" class="secondary">実画面</button>
+        <button type="button" data-action="ocr" class="secondary">実画面をOCR</button>
+      </div>
+      <img class="screenshot" alt="Android端末の実スクリーンショット" hidden>
+      <pre class="ocr-result result" hidden></pre>
+    </article>
+  </template>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

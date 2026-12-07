@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "冠位研鑽戦〔エクストラⅠ〕 地Ⅶ・討ち漏らし追撃付き周回",
+  "questName": "冠位研鑽戦〔エクストラⅠ〕 地Ⅶ",
+  "supportServant": "C.I.E.L",
+  "supportEquipment": [],
+  "supportEquipmentAnyOf": ["カルデア・ランチタイム", "カルデア・ティータイム", "レポートチェック", "幸せな花嫁へ", "至誠の一針"],
+  "supportEquipmentMinMatches": 2,
+  "sendFriendRequests": true,
+  "battlePreset": "ex1-earth7",
+  "skipPodCheck": true
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "name": "アサシンⅦ：山の翁・自前光コヤン・サポート光コヤン（最大2ターン）",
+  "skills": ["LS1", "LS2", "LS3", "CS2-L", "CS3-L", "RS2-L", "RS3-L", "MS2-L"],
+  "attackSelection": ["LNP", "PriorityNormal", "PriorityNormal"],
+  "attackPriorityRules": ["Brave", "OwnerBusterChain", "BusterChain", "OwnerBuster", "Mighty"],
+  "expectedActors": {"left": 602500, "center": 604200, "right": 604200},
+  "expectedTurn": 1,
+  "turnPlans": [
+    {"turn": 2, "skills": ["CS1-L", "RS1-L", "LS2"]}
+  ],
+  "maxSeconds": 240
+}

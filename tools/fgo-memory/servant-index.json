@@ -1,0 +1,2892 @@
+{
+  "retrievedAt": "2026-09-11T03:24:34.9729603+09:00",
+  "servants": [
+    {
+      "collectionNo": 1,
+      "id": 800100,
+      "name": "マシュ・キリエライト",
+      "type": "heroine"
+    },
+    {
+      "collectionNo": 2,
+      "id": 100100,
+      "name": "アルトリア・ペンドラゴン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 3,
+      "id": 100200,
+      "name": "アルトリア・ペンドラゴン〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 4,
+      "id": 100300,
+      "name": "アルトリア・ペンドラゴン〔リリィ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 5,
+      "id": 100500,
+      "name": "ネロ・クラウディウス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 6,
+      "id": 100800,
+      "name": "ジークフリート",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 7,
+      "id": 101300,
+      "name": "ガイウス・ユリウス・カエサル",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 8,
+      "id": 101800,
+      "name": "アルテラ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 9,
+      "id": 102200,
+      "name": "ジル・ド・レェ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 10,
+      "id": 102600,
+      "name": "シュヴァリエ・デオン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 11,
+      "id": 200100,
+      "name": "エミヤ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 12,
+      "id": 200200,
+      "name": "ギルガメッシュ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 13,
+      "id": 200300,
+      "name": "ロビンフッド",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 14,
+      "id": 200500,
+      "name": "アタランテ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 15,
+      "id": 201200,
+      "name": "エウリュアレ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 16,
+      "id": 201300,
+      "name": "アーラシュ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 17,
+      "id": 300100,
+      "name": "クー・フーリン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 18,
+      "id": 300500,
+      "name": "エリザベート・バートリー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 19,
+      "id": 300600,
+      "name": "武蔵坊弁慶",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 20,
+      "id": 300700,
+      "name": "クー・フーリン〔プロトタイプ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 21,
+      "id": 300900,
+      "name": "レオニダス一世",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 22,
+      "id": 301000,
+      "name": "ロムルス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 23,
+      "id": 400100,
+      "name": "メドゥーサ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 24,
+      "id": 400600,
+      "name": "ゲオルギウス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 25,
+      "id": 400800,
+      "name": "エドワード・ティーチ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 26,
+      "id": 401100,
+      "name": "ブーディカ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 27,
+      "id": 401400,
+      "name": "牛若丸",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 28,
+      "id": 401500,
+      "name": "アレキサンダー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 29,
+      "id": 401700,
+      "name": "マリー・アントワネット",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 30,
+      "id": 401900,
+      "name": "マルタ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 31,
+      "id": 500100,
+      "name": "メディア",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 32,
+      "id": 500200,
+      "name": "ジル・ド・レェ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 33,
+      "id": 500500,
+      "name": "ハンス・クリスチャン・アンデルセン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 34,
+      "id": 500700,
+      "name": "ウィリアム・シェイクスピア",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 35,
+      "id": 501400,
+      "name": "メフィストフェレス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 36,
+      "id": 501500,
+      "name": "ヴォルフガング・アマデウス・モーツァルト",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 37,
+      "id": 501900,
+      "name": "諸葛孔明〔エルメロイⅡ世〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 38,
+      "id": 502100,
+      "name": "クー・フーリン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 39,
+      "id": 600100,
+      "name": "佐々木小次郎",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 40,
+      "id": 600200,
+      "name": "呪腕のハサン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 41,
+      "id": 601000,
+      "name": "ステンノ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 42,
+      "id": 601100,
+      "name": "荊軻",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 43,
+      "id": 601200,
+      "name": "シャルル＝アンリ・サンソン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 44,
+      "id": 601300,
+      "name": "ファントム・オブ・ジ・オペラ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 45,
+      "id": 601400,
+      "name": "マタ・ハリ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 46,
+      "id": 601700,
+      "name": "カーミラ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 47,
+      "id": 700100,
+      "name": "ヘラクレス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 48,
+      "id": 700200,
+      "name": "ランスロット",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 49,
+      "id": 700300,
+      "name": "呂布奉先",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 50,
+      "id": 700500,
+      "name": "スパルタクス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 51,
+      "id": 700600,
+      "name": "坂田金時",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 52,
+      "id": 700700,
+      "name": "ヴラド三世",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 53,
+      "id": 700900,
+      "name": "アステリオス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 54,
+      "id": 701000,
+      "name": "カリギュラ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 55,
+      "id": 701100,
+      "name": "ダレイオス三世",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 56,
+      "id": 701300,
+      "name": "清姫",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 57,
+      "id": 701500,
+      "name": "エイリーク・ブラッドアクス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 58,
+      "id": 701600,
+      "name": "タマモキャット",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 59,
+      "id": 900100,
+      "name": "ジャンヌ・ダルク",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 60,
+      "id": 200900,
+      "name": "オリオン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 61,
+      "id": 502600,
+      "name": "エリザベート・バートリー〔ハロウィン〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 62,
+      "id": 500300,
+      "name": "玉藻の前",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 63,
+      "id": 200600,
+      "name": "ダビデ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 64,
+      "id": 301600,
+      "name": "ヘクトール",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 65,
+      "id": 400300,
+      "name": "フランシス・ドレイク",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 66,
+      "id": 400900,
+      "name": "アン・ボニー＆メアリー・リード",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 67,
+      "id": 501700,
+      "name": "メディア〔リリィ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 68,
+      "id": 102700,
+      "name": "沖田総司",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 69,
+      "id": 202400,
+      "name": "織田信長",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 70,
+      "id": 301300,
+      "name": "スカサハ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 71,
+      "id": 300200,
+      "name": "ディルムッド・オディナ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 72,
+      "id": 101400,
+      "name": "フェルグス・マック・ロイ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 73,
+      "id": 402200,
+      "name": "アルトリア・ペンドラゴン〔サンタオルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 74,
+      "id": 500400,
+      "name": "ナーサリー・ライム",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 75,
+      "id": 600500,
+      "name": "ジャック・ザ・リッパー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 76,
+      "id": 100900,
+      "name": "モードレッド",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 77,
+      "id": 201100,
+      "name": "ニコラ・テスラ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 78,
+      "id": 301900,
+      "name": "アルトリア・ペンドラゴン〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 79,
+      "id": 501000,
+      "name": "ヴァン・ホーエンハイム・パラケルスス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 80,
+      "id": 501100,
+      "name": "チャールズ・バベッジ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 81,
+      "id": 600700,
+      "name": "ヘンリー・ジキル＆ハイド",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 82,
+      "id": 700400,
+      "name": "フランケンシュタイン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 83,
+      "id": 1700100,
+      "name": "ソロモン",
+      "type": "enemyCollectionDetail"
+    },
+    {
+      "collectionNo": 84,
+      "id": 201500,
+      "name": "アルジュナ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 85,
+      "id": 300400,
+      "name": "カルナ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 86,
+      "id": 601800,
+      "name": "謎のヒロインX",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 87,
+      "id": 301100,
+      "name": "フィン・マックール",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 88,
+      "id": 301200,
+      "name": "ブリュンヒルデ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 89,
+      "id": 700800,
+      "name": "ベオウルフ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 90,
+      "id": 100600,
+      "name": "ネロ・クラウディウス〔ブライド〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 91,
+      "id": 102800,
+      "name": "両儀式",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 92,
+      "id": 602300,
+      "name": "両儀式",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 93,
+      "id": 900200,
+      "name": "天草四郎",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 94,
+      "id": 400400,
+      "name": "アストルフォ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 95,
+      "id": 201800,
+      "name": "子ギル",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 96,
+      "id": 1100200,
+      "name": "巌窟王",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 97,
+      "id": 701400,
+      "name": "ナイチンゲール",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 98,
+      "id": 702000,
+      "name": "クー・フーリン〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 99,
+      "id": 401300,
+      "name": "女王メイヴ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 100,
+      "id": 502300,
+      "name": "エレナ・ブラヴァツキー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 101,
+      "id": 101900,
+      "name": "ラーマ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 102,
+      "id": 301700,
+      "name": "李書文",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 103,
+      "id": 502500,
+      "name": "トーマス・エジソン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 104,
+      "id": 501600,
+      "name": "ジェロニモ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 105,
+      "id": 201000,
+      "name": "ビリー・ザ・キッド",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 106,
+      "id": 1100300,
+      "name": "ジャンヌ・ダルク〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 107,
+      "id": 1100100,
+      "name": "アンリマユ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 108,
+      "id": 400200,
+      "name": "イスカンダル",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 109,
+      "id": 601500,
+      "name": "エミヤ〔アサシン〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 110,
+      "id": 600300,
+      "name": "百貌のハサン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 111,
+      "id": 502000,
+      "name": "アイリスフィール〔天の衣〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 112,
+      "id": 602100,
+      "name": "酒呑童子",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 113,
+      "id": 502200,
+      "name": "玄奘三蔵",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 114,
+      "id": 702300,
+      "name": "源頼光",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 115,
+      "id": 402300,
+      "name": "坂田金時",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 116,
+      "id": 702200,
+      "name": "茨木童子",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 117,
+      "id": 601900,
+      "name": "風魔小太郎",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 118,
+      "id": 401200,
+      "name": "オジマンディアス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 119,
+      "id": 302000,
+      "name": "アルトリア・ペンドラゴン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 120,
+      "id": 501200,
+      "name": "ニトクリス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 121,
+      "id": 102000,
+      "name": "ランスロット",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 122,
+      "id": 200800,
+      "name": "トリスタン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 123,
+      "id": 100700,
+      "name": "ガウェイン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 124,
+      "id": 600900,
+      "name": "静謐のハサン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 125,
+      "id": 201400,
+      "name": "俵藤太",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 126,
+      "id": 101200,
+      "name": "ベディヴィエール",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 127,
+      "id": 500900,
+      "name": "レオナルド・ダ・ヴィンチ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 128,
+      "id": 302400,
+      "name": "玉藻の前",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 129,
+      "id": 202600,
+      "name": "アルトリア・ペンドラゴン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 130,
+      "id": 502700,
+      "name": "マリー・アントワネット",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 131,
+      "id": 202500,
+      "name": "アン・ボニー＆メアリー・リード",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 132,
+      "id": 402400,
+      "name": "モードレッド",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 133,
+      "id": 602400,
+      "name": "スカサハ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 134,
+      "id": 302500,
+      "name": "清姫",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 135,
+      "id": 900400,
+      "name": "マルタ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 136,
+      "id": 502800,
+      "name": "イリヤスフィール・フォン・アインツベルン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 137,
+      "id": 202700,
+      "name": "クロエ・フォン・アインツベルン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 138,
+      "id": 101000,
+      "name": "エリザベート・バートリー〔ブレイブ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 139,
+      "id": 600800,
+      "name": "クレオパトラ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 140,
+      "id": 300300,
+      "name": "ヴラド三世〔EXTRA〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 141,
+      "id": 302600,
+      "name": "ジャンヌ・ダルク・オルタ・サンタ・リリィ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 142,
+      "id": 202000,
+      "name": "イシュタル",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 143,
+      "id": 300800,
+      "name": "エルキドゥ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 144,
+      "id": 401800,
+      "name": "ケツァル・コアトル",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 145,
+      "id": 501800,
+      "name": "ギルガメッシュ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 146,
+      "id": 302700,
+      "name": "メドゥーサ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 147,
+      "id": 1100400,
+      "name": "ゴルゴーン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 148,
+      "id": 302800,
+      "name": "ジャガーマン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 149,
+      "id": 9935400,
+      "name": "ティアマト",
+      "type": "enemyCollectionDetail"
+    },
+    {
+      "collectionNo": 150,
+      "id": 500800,
+      "name": "マーリン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 151,
+      "id": 9935500,
+      "name": "ゲーティア",
+      "type": "enemyCollectionDetail"
+    },
+    {
+      "collectionNo": 152,
+      "id": 9935530,
+      "name": "ソロモン",
+      "type": "enemyCollectionDetail"
+    },
+    {
+      "collectionNo": 153,
+      "id": 101700,
+      "name": "宮本武蔵",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 154,
+      "id": 602500,
+      "name": "“山の翁”",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 155,
+      "id": 702400,
+      "name": "謎のヒロインX〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 156,
+      "id": 202300,
+      "name": "ジェームズ・モリアーティ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 157,
+      "id": 201600,
+      "name": "エミヤ〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 158,
+      "id": 1100500,
+      "name": "ヘシアン・ロボ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 159,
+      "id": 602600,
+      "name": "燕青",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 160,
+      "id": 102900,
+      "name": "アーサー・ペンドラゴン〔プロトタイプ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 161,
+      "id": 702500,
+      "name": "土方歳三",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 162,
+      "id": 702600,
+      "name": "茶々",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 163,
+      "id": 1000200,
+      "name": "メルトリリス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 164,
+      "id": 1000100,
+      "name": "パッションリップ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 165,
+      "id": 103000,
+      "name": "鈴鹿御前",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 166,
+      "id": 2300100,
+      "name": "ＢＢ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 167,
+      "id": 1000300,
+      "name": "殺生院キアラ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 168,
+      "id": 9939130,
+      "name": "ビーストⅢ／Ｒ",
+      "type": "enemyCollectionDetail"
+    },
+    {
+      "collectionNo": 169,
+      "id": 503000,
+      "name": "シェヘラザード",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 170,
+      "id": 602700,
+      "name": "武則天",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 171,
+      "id": 702700,
+      "name": "ペンテシレイア",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 172,
+      "id": 402500,
+      "name": "クリストファー・コロンブス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 173,
+      "id": 900500,
+      "name": "シャーロック・ホームズ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 174,
+      "id": 702800,
+      "name": "ポール・バニヤン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 175,
+      "id": 503200,
+      "name": "ネロ・クラウディウス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 176,
+      "id": 103100,
+      "name": "フランケンシュタイン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 177,
+      "id": 602800,
+      "name": "ニトクリス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 178,
+      "id": 702900,
+      "name": "織田信長",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 179,
+      "id": 402700,
+      "name": "アルトリア・ペンドラゴン〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 180,
+      "id": 202800,
+      "name": "エレナ・ブラヴァツキー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 181,
+      "id": 302900,
+      "name": "源頼光",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 182,
+      "id": 402600,
+      "name": "イシュタル",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 183,
+      "id": 303000,
+      "name": "パールヴァティー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 184,
+      "id": 202100,
+      "name": "巴御前",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 185,
+      "id": 602900,
+      "name": "望月千代女",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 186,
+      "id": 301400,
+      "name": "宝蔵院胤舜",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 187,
+      "id": 103200,
+      "name": "柳生但馬守宗矩",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 188,
+      "id": 603000,
+      "name": "加藤段蔵",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 189,
+      "id": 603100,
+      "name": "刑部姫",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 190,
+      "id": 1000400,
+      "name": "メカエリチャン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 191,
+      "id": 1000500,
+      "name": "メカエリチャンⅡ号機",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 192,
+      "id": 503300,
+      "name": "キルケー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 193,
+      "id": 303100,
+      "name": "哪吒",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 194,
+      "id": 503400,
+      "name": "シバの女王",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 195,
+      "id": 2500100,
+      "name": "アビゲイル・ウィリアムズ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 196,
+      "id": 303200,
+      "name": "エレシュキガル",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 197,
+      "id": 202200,
+      "name": "アルテラ・ザ・サン〔タ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 198,
+      "id": 2500200,
+      "name": "葛飾北斎",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 199,
+      "id": 603200,
+      "name": "セミラミス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 200,
+      "id": 202900,
+      "name": "浅上藤乃",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 201,
+      "id": 503500,
+      "name": "アナスタシア",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 202,
+      "id": 703000,
+      "name": "アタランテ〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 203,
+      "id": 503600,
+      "name": "アヴィケブロン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 204,
+      "id": 1100600,
+      "name": "アントニオ・サリエリ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 205,
+      "id": 402800,
+      "name": "イヴァン雷帝",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 206,
+      "id": 402900,
+      "name": "アキレウス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 207,
+      "id": 203000,
+      "name": "ケイローン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 208,
+      "id": 503800,
+      "name": "ジーク",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 209,
+      "id": 1000700,
+      "name": "沖田総司〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 210,
+      "id": 603300,
+      "name": "岡田以蔵",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 211,
+      "id": 403000,
+      "name": "坂本龍馬",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 212,
+      "id": 203100,
+      "name": "ナポレオン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 213,
+      "id": 103300,
+      "name": "シグルド",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 214,
+      "id": 303300,
+      "name": "ワルキューレ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 215,
+      "id": 503900,
+      "name": "スカサハ＝スカディ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 216,
+      "id": 203200,
+      "name": "ジャンヌ・ダルク",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 217,
+      "id": 303400,
+      "name": "茨木童子",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 218,
+      "id": 603400,
+      "name": "牛若丸",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 219,
+      "id": 703100,
+      "name": "ジャンヌ・ダルク〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 220,
+      "id": 2300200,
+      "name": "ＢＢ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 221,
+      "id": 103400,
+      "name": "女王メイヴ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 222,
+      "id": 2500300,
+      "name": "謎のヒロインXX",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 223,
+      "id": 103500,
+      "name": "ディルムッド・オディナ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 224,
+      "id": 1000800,
+      "name": "シトナイ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 225,
+      "id": 504000,
+      "name": "酒呑童子",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 226,
+      "id": 703200,
+      "name": "項羽",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 227,
+      "id": 103600,
+      "name": "蘭陵王",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 228,
+      "id": 303500,
+      "name": "秦良玉",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 229,
+      "id": 900600,
+      "name": "始皇帝",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 230,
+      "id": 603500,
+      "name": "虞美人",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 231,
+      "id": 403100,
+      "name": "赤兎馬",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 232,
+      "id": 303600,
+      "name": "ブラダマンテ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 233,
+      "id": 900700,
+      "name": "ケツァル・コアトル〔サンバ／サンタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 234,
+      "id": 103700,
+      "name": "紅閻魔",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 235,
+      "id": 603600,
+      "name": "李書文",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 236,
+      "id": 504100,
+      "name": "美遊・エーデルフェルト",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 237,
+      "id": 504200,
+      "name": "紫式部",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 238,
+      "id": 1000900,
+      "name": "キングプロテア",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 239,
+      "id": 603700,
+      "name": "カーマ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 240,
+      "id": 9941730,
+      "name": "ビーストⅢ／L",
+      "type": "enemyCollectionDetail"
+    },
+    {
+      "collectionNo": 241,
+      "id": 403200,
+      "name": "司馬懿〔ライネス〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 242,
+      "id": 900800,
+      "name": "アストライア",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 243,
+      "id": 603900,
+      "name": "グレイ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 244,
+      "id": 2300300,
+      "name": "大いなる石像神",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 245,
+      "id": 103900,
+      "name": "ラクシュミー・バーイー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 246,
+      "id": 203400,
+      "name": "ウィリアム・テル",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 247,
+      "id": 703300,
+      "name": "アルジュナ〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 248,
+      "id": 203300,
+      "name": "アシュヴァッターマン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 249,
+      "id": 504300,
+      "name": "アスクレピオス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 250,
+      "id": 1100700,
+      "name": "織田信長",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 251,
+      "id": 703500,
+      "name": "森長可",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 252,
+      "id": 303800,
+      "name": "長尾景虎",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 253,
+      "id": 403500,
+      "name": "レオナルド・ダ・ヴィンチ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 254,
+      "id": 103800,
+      "name": "イアソン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 255,
+      "id": 203500,
+      "name": "パリス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 256,
+      "id": 303900,
+      "name": "ガレス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 257,
+      "id": 403400,
+      "name": "バーソロミュー・ロバーツ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 258,
+      "id": 504400,
+      "name": "陳宮",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 259,
+      "id": 603800,
+      "name": "シャルロット・コルデー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 260,
+      "id": 703400,
+      "name": "サロメ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 261,
+      "id": 703600,
+      "name": "宮本武蔵",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 262,
+      "id": 203600,
+      "name": "刑部姫",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 263,
+      "id": 403600,
+      "name": "カーミラ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 264,
+      "id": 104000,
+      "name": "葛飾北斎",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 265,
+      "id": 900900,
+      "name": "アルトリア・ペンドラゴン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 266,
+      "id": 304000,
+      "name": "謎のアルターエゴ・Λ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 267,
+      "id": 604000,
+      "name": "オキタ・Ｊ・ソウジ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 268,
+      "id": 1100900,
+      "name": "スペース・イシュタル",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 269,
+      "id": 203700,
+      "name": "カラミティ・ジェーン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 270,
+      "id": 104100,
+      "name": "アストルフォ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 271,
+      "id": 203900,
+      "name": "ナイチンゲール〔サンタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 272,
+      "id": 203800,
+      "name": "超人オリオン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 273,
+      "id": 403900,
+      "name": "マンドリカルド",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 274,
+      "id": 404000,
+      "name": "エウロペ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 275,
+      "id": 2500400,
+      "name": "楊貴妃",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 276,
+      "id": 204000,
+      "name": "清少納言",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 277,
+      "id": 403800,
+      "name": "オデュッセウス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 278,
+      "id": 104200,
+      "name": "ディオスクロイ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 279,
+      "id": 304100,
+      "name": "カイニス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 280,
+      "id": 304200,
+      "name": "ロムルス＝クィリヌス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 281,
+      "id": 2500500,
+      "name": "ボイジャー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 282,
+      "id": 703700,
+      "name": "鬼女紅葉",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 283,
+      "id": 304300,
+      "name": "宇津見エリセ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 284,
+      "id": 504500,
+      "name": "アルトリア・キャスター",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 285,
+      "id": 2300400,
+      "name": "殺生院キアラ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 286,
+      "id": 204200,
+      "name": "イリヤスフィール・フォン・アインツベルン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 287,
+      "id": 703800,
+      "name": "ブリュンヒルデ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 288,
+      "id": 304400,
+      "name": "虞美人",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 289,
+      "id": 2500700,
+      "name": "アビゲイル・ウィリアムズ〔夏〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 290,
+      "id": 104500,
+      "name": "巴御前",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 291,
+      "id": 404100,
+      "name": "紫式部",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 292,
+      "id": 901000,
+      "name": "卑弥呼",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 293,
+      "id": 104400,
+      "name": "斎藤一",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 294,
+      "id": 204100,
+      "name": "織田信勝",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 295,
+      "id": 2500600,
+      "name": "ヴァン・ゴッホ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 296,
+      "id": 403700,
+      "name": "ネモ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 297,
+      "id": 1001000,
+      "name": "蘆屋道満",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 298,
+      "id": 104700,
+      "name": "渡辺綱",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 299,
+      "id": 104600,
+      "name": "伊吹童子",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 300,
+      "id": 304600,
+      "name": "ヴリトラ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 301,
+      "id": 104800,
+      "name": "カルナ〔サンタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 302,
+      "id": 104900,
+      "name": "千子村正",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 303,
+      "id": 1101000,
+      "name": "平景清",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 304,
+      "id": 604100,
+      "name": "鬼一法眼",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 305,
+      "id": 901100,
+      "name": "アムール〔カレン〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 306,
+      "id": 703900,
+      "name": "ガラテア",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 307,
+      "id": 504600,
+      "name": "ミス・クレーン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 308,
+      "id": 2500800,
+      "name": "謎のアイドルX〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 309,
+      "id": 704000,
+      "name": "モルガン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 310,
+      "id": 105000,
+      "name": "妖精騎士ガウェイン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 311,
+      "id": 204300,
+      "name": "妖精騎士トリスタン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 312,
+      "id": 304800,
+      "name": "妖精騎士ランスロット",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 313,
+      "id": 304700,
+      "name": "パーシヴァル",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 314,
+      "id": 604200,
+      "name": "光のコヤンスカヤ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 315,
+      "id": 404200,
+      "name": "ハベトロット",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 316,
+      "id": 2800100,
+      "name": "オベロン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 317,
+      "id": 105100,
+      "name": "沖田総司〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 318,
+      "id": 204400,
+      "name": "アナスタシア＆ヴィイ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 319,
+      "id": 504800,
+      "name": "シャルロット・コルデー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 320,
+      "id": 901200,
+      "name": "レオナルド・ダ・ヴィンチ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 321,
+      "id": 1101100,
+      "name": "カーマ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 322,
+      "id": 404500,
+      "name": "カイニス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 323,
+      "id": 704100,
+      "name": "清少納言",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 324,
+      "id": 2501000,
+      "name": "ジャック・ド・モレー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 325,
+      "id": 204500,
+      "name": "ゼノビア",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 326,
+      "id": 404600,
+      "name": "エリザベート・バートリー〔シンデレラ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 327,
+      "id": 504900,
+      "name": "出雲阿国",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 328,
+      "id": 1101200,
+      "name": "謎の蘭丸X",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 329,
+      "id": 305000,
+      "name": "坂本龍馬",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 330,
+      "id": 505000,
+      "name": "マルタ〔サンタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 331,
+      "id": 404300,
+      "name": "太公望",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 332,
+      "id": 404400,
+      "name": "ドブルイニャ・ニキチッチ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 333,
+      "id": 9943610,
+      "name": "ビーストⅣ",
+      "type": "enemyCollectionDetail"
+    },
+    {
+      "collectionNo": 334,
+      "id": 2500900,
+      "name": "闇のコヤンスカヤ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 335,
+      "id": 2800200,
+      "name": "ヘファイスティオン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 336,
+      "id": 1001100,
+      "name": "マナナン・マク・リール〔バゼット〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 337,
+      "id": 105300,
+      "name": "徴姉妹",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 338,
+      "id": 1001200,
+      "name": "太歳星君",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 339,
+      "id": 1001300,
+      "name": "スーパーバニヤン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 340,
+      "id": 504700,
+      "name": "大黒天",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 341,
+      "id": 304900,
+      "name": "メアリー・アニング",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 342,
+      "id": 404700,
+      "name": "コンスタンティノス11世",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 343,
+      "id": 105200,
+      "name": "シャルルマーニュ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 344,
+      "id": 104300,
+      "name": "ローラン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 345,
+      "id": 704200,
+      "name": "クリームヒルト",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 346,
+      "id": 901300,
+      "name": "ジェームズ・モリアーティ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 347,
+      "id": 305100,
+      "name": "ドン・キホーテ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 348,
+      "id": 505100,
+      "name": "張角",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 349,
+      "id": 404800,
+      "name": "曲亭馬琴",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 350,
+      "id": 204600,
+      "name": "源為朝",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 351,
+      "id": 2300500,
+      "name": "アーキタイプ：アース",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 352,
+      "id": 1001400,
+      "name": "徐福",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 353,
+      "id": 2800300,
+      "name": "レディ・アヴァロン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 354,
+      "id": 105400,
+      "name": "ガレス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 355,
+      "id": 704300,
+      "name": "伊吹童子",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 356,
+      "id": 1101400,
+      "name": "宇津見エリセ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 357,
+      "id": 901400,
+      "name": "スカサハ＝スカディ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 358,
+      "id": 505200,
+      "name": "武則天",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 359,
+      "id": 604500,
+      "name": "スルーズ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 360,
+      "id": 604400,
+      "name": "ヒルド",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 361,
+      "id": 604300,
+      "name": "オルトリンデ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 362,
+      "id": 704400,
+      "name": "千利休",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 363,
+      "id": 105500,
+      "name": "山南敬助",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 364,
+      "id": 901500,
+      "name": "壱与",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 365,
+      "id": 604600,
+      "name": "呼延灼",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 366,
+      "id": 404900,
+      "name": "黄飛虎",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 367,
+      "id": 2800400,
+      "name": "九紋竜エリザ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 368,
+      "id": 305300,
+      "name": "ブリトマート",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 369,
+      "id": 1001500,
+      "name": "グレゴリー・ラスプーチン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 370,
+      "id": 1101500,
+      "name": "ニトクリス〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 371,
+      "id": 604700,
+      "name": "テスカトリポカ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 372,
+      "id": 2800500,
+      "name": "トラロック",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 373,
+      "id": 2501100,
+      "name": "ククルカン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 374,
+      "id": 901600,
+      "name": "女教皇ヨハンナ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 375,
+      "id": 204700,
+      "name": "高杉晋作",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 376,
+      "id": 1001600,
+      "name": "ラーヴァ／ティアマト",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 377,
+      "id": 3300100,
+      "name": "ソドムズビースト／ドラコー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 378,
+      "id": 604800,
+      "name": "ロクスタ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 379,
+      "id": 105700,
+      "name": "セタンタ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 380,
+      "id": 604900,
+      "name": "果心居士",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 381,
+      "id": 305400,
+      "name": "ビーマ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 382,
+      "id": 704600,
+      "name": "ドゥリーヨダナ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 383,
+      "id": 204800,
+      "name": "ドゥルガー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 384,
+      "id": 105600,
+      "name": "メドゥーサ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 385,
+      "id": 505300,
+      "name": "雨の魔女トネリコ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 386,
+      "id": 704700,
+      "name": "アルトリア・キャスター",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 387,
+      "id": 405000,
+      "name": "鈴鹿御前〔サマバケ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 388,
+      "id": 1101600,
+      "name": "クロエ・フォン・アインツベルン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 389,
+      "id": 2501200,
+      "name": "ノクナレア・ヤラアーンドゥ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 390,
+      "id": 901700,
+      "name": "メリュジーヌ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 391,
+      "id": 204900,
+      "name": "ＵＤＫ－バーゲスト",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 392,
+      "id": 2800600,
+      "name": "ケット・クー・ミコケル",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 393,
+      "id": 2501300,
+      "name": "ワンジナ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 394,
+      "id": 205000,
+      "name": "プトレマイオス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 395,
+      "id": 205100,
+      "name": "杉谷善住坊",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 396,
+      "id": 105800,
+      "name": "テセウス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 397,
+      "id": 405200,
+      "name": "武田晴信",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 398,
+      "id": 704800,
+      "name": "永倉新八",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 399,
+      "id": 205200,
+      "name": "雑賀孫一",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 400,
+      "id": 901800,
+      "name": "上杉謙信",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 401,
+      "id": 405300,
+      "name": "ネモ〔サンタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 402,
+      "id": 105900,
+      "name": "ヤマトタケル",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 403,
+      "id": 1101800,
+      "name": "源頼光／丑御前",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 404,
+      "id": 505400,
+      "name": "由井正雪",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 405,
+      "id": 106000,
+      "name": "宮本伊織",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 406,
+      "id": 405500,
+      "name": "アンドロメダ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 407,
+      "id": 1101300,
+      "name": "マリー・アントワネット〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 408,
+      "id": 605000,
+      "name": "耀星のハサン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 409,
+      "id": 1101700,
+      "name": "巌窟王　モンテ・クリスト",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 410,
+      "id": 2800700,
+      "name": "アレッサンドロ・ディ・カリオストロ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 411,
+      "id": 9945590,
+      "name": "Ｅ－フレアマリー",
+      "type": "enemyCollectionDetail"
+    },
+    {
+      "collectionNo": 412,
+      "id": 9945600,
+      "name": "Ｅ－アクアマリー",
+      "type": "enemyCollectionDetail"
+    },
+    {
+      "collectionNo": 413,
+      "id": 2501400,
+      "name": "蒼崎青子",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 414,
+      "id": 704900,
+      "name": "静希草十郎",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 415,
+      "id": 505500,
+      "name": "久遠寺有珠",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 416,
+      "id": 1001700,
+      "name": "ひびき＆千鍵",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 417,
+      "id": 3300200,
+      "name": "エレシュキガル",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 418,
+      "id": 2300900,
+      "name": "謎の代行者C.I.E.L",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 419,
+      "id": 305500,
+      "name": "ドブルイニャ・ニキチッチ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 420,
+      "id": 1101900,
+      "name": "徐福",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 421,
+      "id": 2300600,
+      "name": "ＢＢドバイ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 422,
+      "id": 2301000,
+      "name": "テノチティトラン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 423,
+      "id": 2501600,
+      "name": "謎のヒロインXX〔オルタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 424,
+      "id": 2300700,
+      "name": "岸波白野",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 425,
+      "id": 2300800,
+      "name": "岸波白野",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 426,
+      "id": 1001800,
+      "name": "カズラドロップ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 427,
+      "id": 205300,
+      "name": "ツタンカーメン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 428,
+      "id": 305600,
+      "name": "ヴァン・ゴッホ〔マイナー〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 429,
+      "id": 705000,
+      "name": "ロウヒ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 430,
+      "id": 2800800,
+      "name": "アビゲイル・ウィリアムズ〔サンタ〕",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 431,
+      "id": 2800900,
+      "name": "ファンタズムーン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 432,
+      "id": 106100,
+      "name": "リチャードⅠ世",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 433,
+      "id": 305700,
+      "name": "ビショーネ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 434,
+      "id": 106200,
+      "name": "黒姫",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 435,
+      "id": 505800,
+      "name": "小野小町",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 436,
+      "id": 9946280,
+      "name": "Ｅ－グランマリー",
+      "type": "enemyCollectionDetail"
+    },
+    {
+      "collectionNo": 437,
+      "id": 2801000,
+      "name": "ダンテ・アリギエーリ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 438,
+      "id": 901900,
+      "name": "メタトロン・ジャンヌ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 439,
+      "id": 305800,
+      "name": "アショカ王",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 440,
+      "id": 705100,
+      "name": "リリス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 441,
+      "id": 2801100,
+      "name": "テュフォン・エフェメロス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 442,
+      "id": 305900,
+      "name": "インドラ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 443,
+      "id": 9946760,
+      "name": "Ｅ－ステラマリー",
+      "type": "enemyCollectionDetail"
+    },
+    {
+      "collectionNo": 444,
+      "id": 4000100,
+      "name": "Ｕ－オルガマリー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 445,
+      "id": 106300,
+      "name": "パッションリップ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 446,
+      "id": 405800,
+      "name": "クリームヒルト",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 447,
+      "id": 705200,
+      "name": "呼延灼",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 448,
+      "id": 2301100,
+      "name": "玉兎",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 449,
+      "id": 306000,
+      "name": "美遊・エーデルフェルト",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 450,
+      "id": 205400,
+      "name": "ラーヴァ／ティアマト",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 451,
+      "id": 1001900,
+      "name": "ジュネス・クレーン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 452,
+      "id": 405700,
+      "name": "ネモ／ノア",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 453,
+      "id": 605100,
+      "name": "河上彦斎",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 454,
+      "id": 1102100,
+      "name": "藤堂平助",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 455,
+      "id": 306100,
+      "name": "原田左之助",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 456,
+      "id": 106400,
+      "name": "近藤勇",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 457,
+      "id": 306200,
+      "name": "エリザベート・バートリー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 458,
+      "id": 1102200,
+      "name": "終わりのエリザベート",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 459,
+      "id": 2801200,
+      "name": "ソロモン",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 460,
+      "id": 9947530,
+      "name": "マリス・カルデアス",
+      "type": "enemyCollectionDetail"
+    },
+    {
+      "collectionNo": 461,
+      "id": 106500,
+      "name": "ロード・ログレス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 462,
+      "id": 505900,
+      "name": "花咲翁",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 463,
+      "id": 605200,
+      "name": "蛇女房",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 464,
+      "id": 1002000,
+      "name": "フローラ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 465,
+      "id": 306400,
+      "name": "デメテル",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 466,
+      "id": 106600,
+      "name": "ジャック・ド・モレー",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 467,
+      "id": 505600,
+      "name": "フランソワ・プレラーティ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 468,
+      "id": 405600,
+      "name": "ヒッポリュテ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 469,
+      "id": 1102000,
+      "name": "ジョン・ラックランド",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 470,
+      "id": 205500,
+      "name": "ウルズ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 471,
+      "id": 1002200,
+      "name": "アスカラポス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 472,
+      "id": 106700,
+      "name": "グレイ・リリィ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 473,
+      "id": 306300,
+      "name": "グレイ・リリィ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 474,
+      "id": 605300,
+      "name": "ハサン・サッバーハ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 475,
+      "id": 705300,
+      "name": "紅閻魔",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 476,
+      "id": 2301200,
+      "name": "キングプロテア",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 477,
+      "id": 506000,
+      "name": "ビショーネ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 478,
+      "id": 405900,
+      "name": "リリス",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 479,
+      "id": 1102300,
+      "name": "キングプロテア・オルタ",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 480,
+      "id": 205600,
+      "name": "小野小町",
+      "type": "normal"
+    },
+    {
+      "collectionNo": 481,
+      "id": 2801300,
+      "name": "ハベトロット",
+      "type": "normal"
+    }
+  ],
+  "source": "https://api.atlasacademy.io/export/JP/basic_servant.json"
+}

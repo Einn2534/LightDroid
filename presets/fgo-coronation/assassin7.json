@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "name": "冠位研鑽戦〔アサシン〕 Ⅶ・山の翁／ダブル光コヤン",
+  "questName": "冠位研鑽戦〔アサシン〕 Ⅶ",
+  "supportServant": "光のコヤンスカヤ",
+  "supportEquipment": [],
+  "supportEquipmentAnyOf": ["異星の神", "ガン・ディーラー", "カルデア・ティータイム"],
+  "supportEquipmentMinMatches": 2,
+  "battlePreset": "assassin7",
+  "skipPodCheck": true
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "冠位研鑽戦〔セイバー〕 Ⅶ・アルトリア／ダブルログレス",
+  "questName": "冠位研鑽戦〔セイバー〕 Ⅶ",
+  "supportServant": "ロード・ログレス",
+  "supportEquipment": [],
+  "supportEquipmentAnyOf": ["流転の剣聖", "カルデア・ティータイム", "カルデア・ランチタイム", "幸せな花嫁へ", "レポートチェック"],
+  "supportEquipmentMinMatches": 2,
+  "battlePreset": "saber7",
+  "battleReadyTimeoutSeconds": 300,
+  "skipPodCheck": true
+}

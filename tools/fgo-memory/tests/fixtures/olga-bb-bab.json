@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "navigationType": "list",
+  "pointMapNavigation": true,
+  "expectedEvent": {
+    "warId": 9208,
+    "eventId": 80639,
+    "name": "真冬の水着スペシャル ぐだぐだぷにぷにウォーズ！\n～史上最低の爆弾娘～"
+  },
+  "maxQuests": 50,
+  "maxTurns": 50,
+  "battleSeconds": 900,
+  "timeoutSeconds": 7200,
+  "textWaitMilliseconds": 800,
+  "choiceIndex": 1,
+  "cardPriority": ["NP", "Buster", "Arts", "Quick"],
+  "openingSkills": ["LS2", "LS3", "LS1", "CS3"],
+  "autoChargeAndBuffSkills": false,
+  "expectedActors": {"left": 4000100, "center": 2300200},
+  "repeatCards": ["LBuster", "LArts", "LBuster"],
+  "clearUnclearedQuestsWhilePointLocked": true,
+  "farmBottomQuestWhilePointLocked": false,
+  "farmBestPointEfficiencyWhilePointLocked": true,
+  "pointEfficiency": {
+    "basis": "base-points-common-bonus",
+    "checkedAt": "2026-11-14",
+    "quests": [
+      {"questId":94164100,"name":"【GUNMA巡り】だるまを買いにいこう","ap":40,"basePoints":10780,"source":"https://kamigame.jp/fgo/page/448559776788393157.html"},
+      {"questId":94164101,"name":"【GUNMA巡り】こんにゃくとネギ","ap":40,"basePoints":9860,"source":"https://kamigame.jp/fgo/page/448559776788393157.html"},
+      {"questId":94164102,"name":"【GUNMA巡り】槍をスキーに連れていけ","ap":40,"basePoints":10560,"source":"https://kamigame.jp/fgo/page/448559776788393157.html"},
+      {"questId":94164104,"name":"【GUNMA巡り】青城の白いドラゴン","ap":40,"basePoints":12320,"source":"https://kamigame.jp/fgo/page/448681378083528083.html"},
+      {"questId":94164103,"name":"【GUNMA巡り】癒やしの温泉女神様","ap":40,"basePoints":11650,"source":"https://kamigame.jp/fgo/page/448681378452626835.html"},
+      {"questId":94164105,"name":"【GUNMA巡り】運動会の組分け会議","ap":40,"basePoints":12940,"source":"https://kamigame.jp/fgo/page/448829496003455965.html"}
+    ]
+  },
+  "supportServant": "",
+  "supportEquipment": []
+}

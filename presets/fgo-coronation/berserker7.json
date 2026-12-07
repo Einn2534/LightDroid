@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "name": "冠位研鑽戦〔バーサーカー〕 Ⅶ・1ターン周回",
+  "questName": "冠位研鑽戦〔バーサーカー〕 Ⅶ",
+  "supportServant": "モルガン",
+  "supportEquipment": [],
+  "supportEquipmentAnyOf": ["カルデア・ティータイム",  "カルデア・ランチタイム", "容赦なく完全に"],
+  "supportEquipmentMinMatches": 2,
+  "battlePreset": "berserker7",
+  "skipPodCheck": true
+}

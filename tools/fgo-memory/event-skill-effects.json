@@ -1,0 +1,450 @@
+{
+  "skills": [
+    {
+      "functions": [
+        {
+          "target": "ptOne",
+          "buffs": [],
+          "funcType": "shortenSkill"
+        },
+        {
+          "target": "ptOne",
+          "buffs": [],
+          "funcType": "gainNp"
+        },
+        {
+          "target": "ptOne",
+          "buffs": [],
+          "funcType": "hastenNpturn"
+        },
+        {
+          "target": "ptOne",
+          "buffs": [
+            {
+              "type": "upCommandall",
+              "name": "Artsアップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "ptOne",
+          "buffs": [
+            {
+              "type": "upCommandall",
+              "name": "Busterアップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        }
+      ],
+      "id": 2702550,
+      "name": "高速設計 A"
+    },
+    {
+      "functions": [
+        {
+          "target": "ptAll",
+          "buffs": [
+            {
+              "type": "upChagetd",
+              "name": "オーバーチャージ段階UP"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "ptAll",
+          "buffs": [
+            {
+              "type": "upNpdamage",
+              "name": "宝具威力アップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "invincible",
+              "name": "無敵"
+            }
+          ],
+          "funcType": "addState"
+        },
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "attackAfterFunctionMainOnly",
+              "name": "Quick攻撃時追加効果"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "attackAfterFunctionMainOnly",
+              "name": "Arts攻撃時追加効果"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "attackAfterFunctionMainOnly",
+              "name": "Buster攻撃時追加効果"
+            }
+          ],
+          "funcType": "addStateShort"
+        }
+      ],
+      "id": 2703450,
+      "name": "文化英雄 B"
+    },
+    {
+      "functions": [
+        {
+          "target": "self",
+          "buffs": [],
+          "funcType": "gainNp"
+        },
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "regainNp",
+              "name": "毎ターンNP獲得"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "self",
+          "buffs": [],
+          "funcType": "hastenNpturn"
+        },
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "regainStar",
+              "name": "毎ターンスター獲得"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "upCriticalrate",
+              "name": "クリティカル発生アップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        }
+      ],
+      "id": 2704350,
+      "name": "鍛冶神のるつぼ C"
+    },
+    {
+      "functions": [
+        {
+          "target": "ptAll",
+          "buffs": [
+            {
+              "type": "upAtk",
+              "name": "攻撃力アップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "ptAll",
+          "buffs": [
+            {
+              "type": "upNpdamage",
+              "name": "宝具威力アップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "self",
+          "buffs": [],
+          "funcType": "gainStar"
+        },
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "upCriticalrate",
+              "name": "クリティカル発生アップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        }
+      ],
+      "id": 2167650,
+      "name": "すべてを見たもの EX"
+    },
+    {
+      "functions": [
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "upDropnp",
+              "name": "NP獲得アップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "self",
+          "buffs": [],
+          "funcType": "hastenNpturn"
+        }
+      ],
+      "id": 97550,
+      "name": "黄金律 A"
+    },
+    {
+      "functions": [
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "upStarweight",
+              "name": "スター集中アップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "upCriticalrate",
+              "name": "クリティカル発生アップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "self",
+          "buffs": [],
+          "funcType": "gainNp"
+        },
+        {
+          "target": "self",
+          "buffs": [],
+          "funcType": "hastenNpturn"
+        }
+      ],
+      "id": 302650,
+      "name": "バビロンの蔵 EX"
+    },
+    {
+      "functions": [
+        {
+          "target": "self",
+          "buffs": [],
+          "funcType": "shortenSkill"
+        },
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "upNpdamage",
+              "name": "宝具威力アップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "ptOther",
+          "buffs": [
+            {
+              "type": "donotSelectCommandcard",
+              "name": ""
+            }
+          ],
+          "funcType": "addState"
+        },
+        {
+          "target": "self",
+          "buffs": [],
+          "funcType": "cardReset"
+        },
+        {
+          "target": "self",
+          "buffs": [],
+          "funcType": "gainStar"
+        },
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "upCriticalrate",
+              "name": "クリティカル発生アップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "enemyAll",
+          "buffs": [
+            {
+              "type": "donotNoble",
+              "name": "宝具封印"
+            }
+          ],
+          "funcType": "addState"
+        },
+        {
+          "target": "enemyAll",
+          "buffs": [
+            {
+              "type": "downGainHp",
+              "name": "HP回復量ダウン"
+            }
+          ],
+          "funcType": "addState"
+        }
+      ],
+      "id": 2516650,
+      "name": "空前絶後 EX"
+    },
+    {
+      "functions": [
+        {
+          "target": "self",
+          "buffs": [],
+          "funcType": "gainNp"
+        },
+        {
+          "target": "self",
+          "buffs": [],
+          "funcType": "hastenNpturn"
+        },
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "upChagetd",
+              "name": "オーバーチャージ段階UP"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "ptAll",
+          "buffs": [],
+          "funcType": "lossHpSafe"
+        }
+      ],
+      "id": 2517450,
+      "name": "驚天動地 B"
+    },
+    {
+      "functions": [
+        {
+          "target": "self",
+          "buffs": [],
+          "funcType": "lossNp"
+        },
+        {
+          "target": "self",
+          "buffs": [],
+          "funcType": "delayNpturn"
+        },
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "upDamage",
+              "name": "威力アップ〔七騎士クラス〕"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "self",
+          "buffs": [
+            {
+              "type": "upCommandall",
+              "name": "Busterアップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "ptAll",
+          "buffs": [
+            {
+              "type": "upCommandall",
+              "name": "Busterアップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "ptAll",
+          "buffs": [
+            {
+              "type": "upCommandall",
+              "name": "Extra Attackアップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "ptAll",
+          "buffs": [
+            {
+              "type": "upCriticaldamage",
+              "name": "クリティカル威力アップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "ptAll",
+          "buffs": [
+            {
+              "type": "upDropnp",
+              "name": "NP獲得アップ"
+            }
+          ],
+          "funcType": "addStateShort"
+        },
+        {
+          "target": "ptAll",
+          "buffs": [],
+          "funcType": "hastenNpturn"
+        },
+        {
+          "target": "ptAll",
+          "buffs": [
+            {
+              "type": "pierceInvincible",
+              "name": "無敵貫通"
+            }
+          ],
+          "funcType": "addStateShort"
+        }
+      ],
+      "id": 2518650,
+      "name": "天衣無縫 EX"
+    }
+  ],
+  "source": "Atlas Academy JP nice skill API",
+  "schemaVersion": 1
+}

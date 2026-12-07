@@ -1,0 +1,6183 @@
+{
+  "source": "Read-only runtime metadata captured 2026-09-11; skill/UI descriptors added after live class and field validation on 2026-09-12",
+  "versionCode": 498,
+  "versionName": "2.138.3",
+  "classes": [
+    {
+      "Namespace": "",
+      "Fields": [
+        {
+          "Offset": 0,
+          "Name": "NO_UNIQUE_ID"
+        },
+        {
+          "Offset": 0,
+          "Name": "NO_REPOP_ORDER"
+        },
+        {
+          "Offset": 16,
+          "Name": "index"
+        },
+        {
+          "Offset": 20,
+          "Name": "deckIndex"
+        },
+        {
+          "Offset": 24,
+          "Name": "uniqueId"
+        },
+        {
+          "Offset": 32,
+          "Name": "userSvtId"
+        },
+        {
+          "Offset": 64,
+          "Name": "svtId"
+        },
+        {
+          "Offset": 80,
+          "Name": "exceedCount"
+        },
+        {
+          "Offset": 96,
+          "Name": "limitcount"
+        },
+        {
+          "Offset": 112,
+          "Name": "friendship"
+        },
+        {
+          "Offset": 128,
+          "Name": "<dispLimitCount>k__BackingField"
+        },
+        {
+          "Offset": 144,
+          "Name": "<commandCardLimitCount>k__BackingField"
+        },
+        {
+          "Offset": 160,
+          "Name": "<iconLimitCount>k__BackingField"
+        },
+        {
+          "Offset": 176,
+          "Name": "<frameType>k__BackingField"
+        },
+        {
+          "Offset": 180,
+          "Name": "npcSvtClassId"
+        },
+        {
+          "Offset": 184,
+          "Name": "<ExistIndividualityServant>k__BackingField"
+        },
+        {
+          "Offset": 192,
+          "Name": "transformUserSvtId"
+        },
+        {
+          "Offset": 200,
+          "Name": "transformSvtId"
+        },
+        {
+          "Offset": 204,
+          "Name": "transformIndex"
+        },
+        {
+          "Offset": 208,
+          "Name": "transformLimitCount"
+        },
+        {
+          "Offset": 212,
+          "Name": "shiftNpcId"
+        },
+        {
+          "Offset": 216,
+          "Name": "beforeUserSvtId"
+        },
+        {
+          "Offset": 224,
+          "Name": "dressDispId"
+        },
+        {
+          "Offset": 232,
+          "Name": "totalDamage"
+        },
+        {
+          "Offset": 240,
+          "Name": "appearanceId"
+        },
+        {
+          "Offset": 248,
+          "Name": "<ChangeModelData>k__BackingField"
+        },
+        {
+          "Offset": 256,
+          "Name": "actionHistory"
+        },
+        {
+          "Offset": 264,
+          "Name": "<LastAttackDamageActionHistory>k__BackingField"
+        },
+        {
+          "Offset": 272,
+          "Name": "<SnapShotDamagedOnLogicDead>k__BackingField"
+        },
+        {
+          "Offset": 280,
+          "Name": "svtdata"
+        },
+        {
+          "Offset": 288,
+          "Name": "svtlimitDispent"
+        },
+        {
+          "Offset": 296,
+          "Name": "svtlimitent"
+        },
+        {
+          "Offset": 304,
+          "Name": "svtlimitaddent"
+        },
+        {
+          "Offset": 312,
+          "Name": "deckSvt"
+        },
+        {
+          "Offset": 320,
+          "Name": "<OriginalDeckSvt>k__BackingField"
+        },
+        {
+          "Offset": 328,
+          "Name": "aiState"
+        },
+        {
+          "Offset": 336,
+          "Name": "_aiStateManager"
+        },
+        {
+          "Offset": 344,
+          "Name": "level"
+        },
+        {
+          "Offset": 348,
+          "Name": "maxleve"
+        },
+        {
+          "Offset": 352,
+          "Name": "atk"
+        },
+        {
+          "Offset": 356,
+          "Name": "followerType"
+        },
+        {
+          "Offset": 360,
+          "Name": "flgEventJoin"
+        },
+        {
+          "Offset": 364,
+          "Name": "<hp>k__BackingField"
+        },
+        {
+          "Offset": 368,
+          "Name": "maxhp"
+        },
+        {
+          "Offset": 372,
+          "Name": "baseHpRaiseValue"
+        },
+        {
+          "Offset": 376,
+          "Name": "hpHealValueWhenBaseHpActived"
+        },
+        {
+          "Offset": 380,
+          "Name": "maxActNum"
+        },
+        {
+          "Offset": 384,
+          "Name": "<minActNum>k__BackingField"
+        },
+        {
+          "Offset": 388,
+          "Name": "aiId"
+        },
+        {
+          "Offset": 392,
+          "Name": "actPriority"
+        },
+        {
+          "Offset": 396,
+          "Name": "np"
+        },
+        {
+          "Offset": 400,
+          "Name": "nplineCount"
+        },
+        {
+          "Offset": 404,
+          "Name": "lineMaxNp"
+        },
+        {
+          "Offset": 408,
+          "Name": "tmpNp"
+        },
+        {
+          "Offset": 412,
+          "Name": "equipatk"
+        },
+        {
+          "Offset": 416,
+          "Name": "equiphp"
+        },
+        {
+          "Offset": 420,
+          "Name": "maxtpturn"
+        },
+        {
+          "Offset": 424,
+          "Name": "nexttpturn"
+        },
+        {
+          "Offset": 428,
+          "Name": "downstarrate"
+        },
+        {
+          "Offset": 432,
+          "Name": "downtdrate"
+        },
+        {
+          "Offset": 436,
+          "Name": "deathRate"
+        },
+        {
+          "Offset": 440,
+          "Name": "svtName"
+        },
+        {
+          "Offset": 448,
+          "Name": "svtOverwriteName"
+        },
+        {
+          "Offset": 456,
+          "Name": "svtOverwriteBattleName"
+        },
+        {
+          "Offset": 464,
+          "Name": "atktdrate"
+        },
+        {
+          "Offset": 468,
+          "Name": "svtType"
+        },
+        {
+          "Offset": 472,
+          "Name": "displayType"
+        },
+        {
+          "Offset": 476,
+          "Name": "npcSvtType"
+        },
+        {
+          "Offset": 480,
+          "Name": "criticalRate"
+        },
+        {
+          "Offset": 484,
+          "Name": "<reducedhp>k__BackingField"
+        },
+        {
+          "Offset": 488,
+          "Name": "actionCount"
+        },
+        {
+          "Offset": 492,
+          "Name": "nowActInAddCount"
+        },
+        {
+          "Offset": 496,
+          "Name": "overkillTargetId"
+        },
+        {
+          "Offset": 500,
+          "Name": "accumulationDamage"
+        },
+        {
+          "Offset": 504,
+          "Name": "<resultHp>k__BackingField"
+        },
+        {
+          "Offset": 508,
+          "Name": "status"
+        },
+        {
+          "Offset": 512,
+          "Name": "isEntry"
+        },
+        {
+          "Offset": 513,
+          "Name": "isLoad"
+        },
+        {
+          "Offset": 514,
+          "Name": "isDeadAnime"
+        },
+        {
+          "Offset": 515,
+          "Name": "isEnemy"
+        },
+        {
+          "Offset": 516,
+          "Name": "isAppear"
+        },
+        {
+          "Offset": 517,
+          "Name": "isRaid"
+        },
+        {
+          "Offset": 518,
+          "Name": "isAddition"
+        },
+        {
+          "Offset": 520,
+          "Name": "raidId"
+        },
+        {
+          "Offset": 524,
+          "Name": "isLeader"
+        },
+        {
+          "Offset": 525,
+          "Name": "isSuperBoss"
+        },
+        {
+          "Offset": 526,
+          "Name": "isSendDamageForSuperBossId"
+        },
+        {
+          "Offset": 528,
+          "Name": "superBossId"
+        },
+        {
+          "Offset": 532,
+          "Name": "sendDamageForSuperBossId"
+        },
+        {
+          "Offset": 536,
+          "Name": "superbossnokorihp"
+        },
+        {
+          "Offset": 544,
+          "Name": "roleType"
+        },
+        {
+          "Offset": 548,
+          "Name": "repopOrder"
+        },
+        {
+          "Offset": 552,
+          "Name": "hpBarType"
+        },
+        {
+          "Offset": 556,
+          "Name": "overwriteSvtVoiceId"
+        },
+        {
+          "Offset": 560,
+          "Name": "battleVoice"
+        },
+        {
+          "Offset": 564,
+          "Name": "actorScale"
+        },
+        {
+          "Offset": 568,
+          "Name": "summonNpcId"
+        },
+        {
+          "Offset": 572,
+          "Name": "isBuffProgressFlg"
+        },
+        {
+          "Offset": 573,
+          "Name": "flgEntryFunction"
+        },
+        {
+          "Offset": 576,
+          "Name": "shiftDeckIndex"
+        },
+        {
+          "Offset": 580,
+          "Name": "lowLimitShift"
+        },
+        {
+          "Offset": 584,
+          "Name": "shiftSubCount"
+        },
+        {
+          "Offset": 592,
+          "Name": "shiftDeckList"
+        },
+        {
+          "Offset": 600,
+          "Name": "shiftDeckPhaseIndex"
+        },
+        {
+          "Offset": 608,
+          "Name": "shiftDeckPhaseList"
+        },
+        {
+          "Offset": 616,
+          "Name": "<IsBattleShift>k__BackingField"
+        },
+        {
+          "Offset": 620,
+          "Name": "changeSvtIndex"
+        },
+        {
+          "Offset": 624,
+          "Name": "changeSvtList"
+        },
+        {
+          "Offset": 632,
+          "Name": "<IsChangeDropItemByShift>k__BackingField"
+        },
+        {
+          "Offset": 640,
+          "Name": "<OverwriteShiftIconArray>k__BackingField"
+        },
+        {
+          "Offset": 648,
+          "Name": "userCommandCodeIds"
+        },
+        {
+          "Offset": 656,
+          "Name": "commandAssistIds"
+        },
+        {
+          "Offset": 664,
+          "Name": "commandCardParam"
+        },
+        {
+          "Offset": 672,
+          "Name": "isHideShadow"
+        },
+        {
+          "Offset": 680,
+          "Name": "partAnimationSaveDict"
+        },
+        {
+          "Offset": 688,
+          "Name": "<IsClassIconChangedNormal>k__BackingField"
+        },
+        {
+          "Offset": 692,
+          "Name": "deadtype"
+        },
+        {
+          "Offset": 696,
+          "Name": "reservationspecial"
+        },
+        {
+          "Offset": 700,
+          "Name": "_shuffuleSeed"
+        },
+        {
+          "Offset": 704,
+          "Name": "droplist"
+        },
+        {
+          "Offset": 712,
+          "Name": "svtIndividuality"
+        },
+        {
+          "Offset": 720,
+          "Name": "commonAddIndividuality"
+        },
+        {
+          "Offset": 728,
+          "Name": "skillInfoList"
+        },
+        {
+          "Offset": 736,
+          "Name": "tdErrorTouchCount"
+        },
+        {
+          "Offset": 744,
+          "Name": "tdErrorStatusVoiceSeList"
+        },
+        {
+          "Offset": 752,
+          "Name": "overwrittenNpIndividualitiesDuringPerformance"
+        },
+        {
+          "Offset": 760,
+          "Name": "npAddIndividualityList"
+        },
+        {
+          "Offset": 768,
+          "Name": "treasuredvcId"
+        },
+        {
+          "Offset": 772,
+          "Name": "treasuredvcLevel"
+        },
+        {
+          "Offset": 776,
+          "Name": "TDvc"
+        },
+        {
+          "Offset": 784,
+          "Name": "_TDvcLv"
+        },
+        {
+          "Offset": 792,
+          "Name": "_SvtTDvc"
+        },
+        {
+          "Offset": 800,
+          "Name": "tdDataMasterBase"
+        },
+        {
+          "Offset": 808,
+          "Name": "tdLvDataMasterBase"
+        },
+        {
+          "Offset": 816,
+          "Name": "equipList"
+        },
+        {
+          "Offset": 824,
+          "Name": "<commandCodeList>k__BackingField"
+        },
+        {
+          "Offset": 832,
+          "Name": "commandent"
+        },
+        {
+          "Offset": 840,
+          "Name": "commandtable"
+        },
+        {
+          "Offset": 848,
+          "Name": "buffData"
+        },
+        {
+          "Offset": 856,
+          "Name": "deadTurn"
+        },
+        {
+          "Offset": 864,
+          "Name": "waveTurnEventOwner"
+        },
+        {
+          "Offset": 872,
+          "Name": "paramobjelist"
+        },
+        {
+          "Offset": 880,
+          "Name": "statestring"
+        },
+        {
+          "Offset": 888,
+          "Name": "isSilnetDead"
+        },
+        {
+          "Offset": 889,
+          "Name": "isWithdraw"
+        },
+        {
+          "Offset": 890,
+          "Name": "isAnimPlayedWithdraw"
+        },
+        {
+          "Offset": 891,
+          "Name": "isSystemDead"
+        },
+        {
+          "Offset": 892,
+          "Name": "isSystemAlive"
+        },
+        {
+          "Offset": 896,
+          "Name": "svtCommonFlag"
+        },
+        {
+          "Offset": 904,
+          "Name": "tdplayed"
+        },
+        {
+          "Offset": 912,
+          "Name": "isSleepWaitMode"
+        },
+        {
+          "Offset": 913,
+          "Name": "isSleepWaitModeReady"
+        },
+        {
+          "Offset": 914,
+          "Name": "IsStun2WaitMode"
+        },
+        {
+          "Offset": 915,
+          "Name": "IsAlreadyDrop"
+        },
+        {
+          "Offset": 916,
+          "Name": "playedNPCount"
+        },
+        {
+          "Offset": 920,
+          "Name": "isTDLimitCount"
+        },
+        {
+          "Offset": 921,
+          "Name": "isGutsSleepRelease"
+        },
+        {
+          "Offset": 924,
+          "Name": "nextPossibleTimePopEffect"
+        },
+        {
+          "Offset": 928,
+          "Name": "selectedTDCardId"
+        },
+        {
+          "Offset": 932,
+          "Name": "selectedTDId"
+        },
+        {
+          "Offset": 936,
+          "Name": "maxDefeatPoint"
+        },
+        {
+          "Offset": 940,
+          "Name": "defeatPoint"
+        },
+        {
+          "Offset": 944,
+          "Name": "<IsSubstituteBuffActive>k__BackingField"
+        },
+        {
+          "Offset": 948,
+          "Name": "aftSquareIndex"
+        },
+        {
+          "Offset": 952,
+          "Name": "befSquareIndex"
+        },
+        {
+          "Offset": 956,
+          "Name": "isAppliedHaveStars"
+        },
+        {
+          "Offset": 960,
+          "Name": "squareEffectSkillId"
+        },
+        {
+          "Offset": 964,
+          "Name": "squareEffectSkillLv"
+        },
+        {
+          "Offset": 968,
+          "Name": "IsVanishSkill"
+        },
+        {
+          "Offset": 972,
+          "Name": "<imageSvtId>k__BackingField"
+        },
+        {
+          "Offset": 0,
+          "Name": "PigModelId"
+        },
+        {
+          "Offset": 976,
+          "Name": "wasAttackTargetId"
+        },
+        {
+          "Offset": 984,
+          "Name": "classBoardAddCommandSpells"
+        },
+        {
+          "Offset": 992,
+          "Name": "classBoardAddPassiveSkills"
+        },
+        {
+          "Offset": 1000,
+          "Name": "<IsGrand>k__BackingField"
+        },
+        {
+          "Offset": 1001,
+          "Name": "<IsUseGrandBoard>k__BackingField"
+        },
+        {
+          "Offset": 1002,
+          "Name": "<IsShowGrandEffect>k__BackingField"
+        },
+        {
+          "Offset": 1008,
+          "Name": "<classBoardSquareIds>k__BackingField"
+        },
+        {
+          "Offset": 1016,
+          "Name": "<grandClassBoardSquareIds>k__BackingField"
+        },
+        {
+          "Offset": 1024,
+          "Name": "<receiveFunctionIdList>k__BackingField"
+        },
+        {
+          "Offset": 1032,
+          "Name": "functionedTargetId"
+        },
+        {
+          "Offset": 1036,
+          "Name": "isTakeOverEnemy"
+        },
+        {
+          "Offset": 1037,
+          "Name": "isInterruptionResumeEnemy"
+        },
+        {
+          "Offset": 1038,
+          "Name": "isInterruptionResumePlayerSvt"
+        },
+        {
+          "Offset": 1040,
+          "Name": "<LoadedAssetArgs>k__BackingField"
+        },
+        {
+          "Offset": 1048,
+          "Name": "<FieldEnvData>k__BackingField"
+        },
+        {
+          "Offset": 1056,
+          "Name": "<StopAnimName>k__BackingField"
+        },
+        {
+          "Offset": 1064,
+          "Name": "adjustmentList"
+        },
+        {
+          "Offset": 1072,
+          "Name": "fixNpSpeed"
+        },
+        {
+          "Offset": 0,
+          "Name": "svtCommonFlagSaveKey"
+        },
+        {
+          "Offset": 1076,
+          "Name": "<servantCollectionId>k__BackingField"
+        },
+        {
+          "Offset": 1080,
+          "Name": "fixCommandCardIds"
+        },
+        {
+          "Offset": 1088,
+          "Name": "battlePointList"
+        },
+        {
+          "Offset": 1096,
+          "Name": "requestedPriorityBattlePointId"
+        },
+        {
+          "Offset": 1104,
+          "Name": "<PreEntryStatusInfo>k__BackingField"
+        },
+        {
+          "Offset": 1112,
+          "Name": "motionSelectTypeArray"
+        },
+        {
+          "Offset": 1120,
+          "Name": "tempTreasuredvcId"
+        },
+        {
+          "Offset": 1124,
+          "Name": "tempTreasuredvcLv"
+        },
+        {
+          "Offset": 1128,
+          "Name": "tmp_npper"
+        },
+        {
+          "Offset": 1136,
+          "Name": "<DealtDamageSpritList>k__BackingField"
+        },
+        {
+          "Offset": 0,
+          "Name": "_CriticalIndividuality"
+        },
+        {
+          "Offset": 1144,
+          "Name": "wkzero"
+        },
+        {
+          "Offset": 1152,
+          "Name": "wkHpRatio"
+        },
+        {
+          "Offset": 0,
+          "Name": "FRACTION_VALUE"
+        },
+        {
+          "Offset": 1160,
+          "Name": "tmpAppearanceId"
+        },
+        {
+          "Offset": 1164,
+          "Name": "isForceAppearance"
+        },
+        {
+          "Offset": 1168,
+          "Name": "executedOnceConfirmCommandFunctionBuffList"
+        },
+        {
+          "Offset": 1176,
+          "Name": "treasureDeviceSequenceUnitConds"
+        }
+      ],
+      "Name": "BattleServantData",
+      "InstanceSize": 1184
+    },
+    {
+      "Namespace": "",
+      "Fields": [
+        {
+          "Offset": 0,
+          "Name": "instance"
+        },
+        {
+          "Offset": 32,
+          "Name": "rootfsm"
+        },
+        {
+          "Offset": 40,
+          "Name": "fsm"
+        },
+        {
+          "Offset": 48,
+          "Name": "data"
+        },
+        {
+          "Offset": 56,
+          "Name": "logic"
+        },
+        {
+          "Offset": 64,
+          "Name": "perf"
+        },
+        {
+          "Offset": 72,
+          "Name": "battle_ent"
+        },
+        {
+          "Offset": 80,
+          "Name": "battle_info"
+        },
+        {
+          "Offset": 88,
+          "Name": "quest_ent"
+        },
+        {
+          "Offset": 96,
+          "Name": "questphase_ent"
+        },
+        {
+          "Offset": 104,
+          "Name": "questIndividuality"
+        },
+        {
+          "Offset": 112,
+          "Name": "masterSkillIconId"
+        },
+        {
+          "Offset": 120,
+          "Name": "masterSkillInfo"
+        },
+        {
+          "Offset": 128,
+          "Name": "boostSkillInfo"
+        },
+        {
+          "Offset": 136,
+          "Name": "exBattleUiSkillInfo"
+        },
+        {
+          "Offset": 144,
+          "Name": "player_datalist"
+        },
+        {
+          "Offset": 152,
+          "Name": "aiNpcDataList"
+        },
+        {
+          "Offset": 160,
+          "Name": "field_datalist"
+        },
+        {
+          "Offset": 168,
+          "Name": "p_cmlist"
+        },
+        {
+          "Offset": 176,
+          "Name": "<FieldEnvData>k__BackingField"
+        },
+        {
+          "Offset": 184,
+          "Name": "enemy_datalist"
+        },
+        {
+          "Offset": 192,
+          "Name": "enemyMasterInfo"
+        },
+        {
+          "Offset": 200,
+          "Name": "initturn"
+        },
+        {
+          "Offset": 204,
+          "Name": "wavecount"
+        },
+        {
+          "Offset": 208,
+          "Name": "turnCount"
+        },
+        {
+          "Offset": 212,
+          "Name": "totalTurnCount"
+        },
+        {
+          "Offset": 216,
+          "Name": "limitTurnCount"
+        },
+        {
+          "Offset": 220,
+          "Name": "isDispLimitTurn"
+        },
+        {
+          "Offset": 224,
+          "Name": "limitAct"
+        },
+        {
+          "Offset": 232,
+          "Name": "turnEffect"
+        },
+        {
+          "Offset": 240,
+          "Name": "turnEffectType"
+        },
+        {
+          "Offset": 248,
+          "Name": "overwriteBgIndividuality"
+        },
+        {
+          "Offset": 256,
+          "Name": "turnElapsedEndBattleFlag"
+        },
+        {
+          "Offset": 257,
+          "Name": "isTurnElapsedEndBattle"
+        },
+        {
+          "Offset": 260,
+          "Name": "<TurnLimitMode>k__BackingField"
+        },
+        {
+          "Offset": 264,
+          "Name": "waveClearNeedTurn"
+        },
+        {
+          "Offset": 272,
+          "Name": "firstNpPlayList"
+        },
+        {
+          "Offset": 280,
+          "Name": "playerServantNoblePhantasmUsageData"
+        },
+        {
+          "Offset": 288,
+          "Name": "stateshowturn"
+        },
+        {
+          "Offset": 292,
+          "Name": "enemyActCount"
+        },
+        {
+          "Offset": 296,
+          "Name": "leaderDown"
+        },
+        {
+          "Offset": 297,
+          "Name": "endbattleFlg"
+        },
+        {
+          "Offset": 298,
+          "Name": "loseBattleFlg"
+        },
+        {
+          "Offset": 300,
+          "Name": "maxEnemyUniqueID"
+        },
+        {
+          "Offset": 304,
+          "Name": "maxEnemyIndex"
+        },
+        {
+          "Offset": 312,
+          "Name": "p_entryid"
+        },
+        {
+          "Offset": 320,
+          "Name": "e_entryid"
+        },
+        {
+          "Offset": 328,
+          "Name": "p_changedecklist"
+        },
+        {
+          "Offset": 336,
+          "Name": "countEnemyAttack"
+        },
+        {
+          "Offset": 340,
+          "Name": "p_maxcommand"
+        },
+        {
+          "Offset": 344,
+          "Name": "globaltargetId"
+        },
+        {
+          "Offset": 348,
+          "Name": "MainTargetId"
+        },
+        {
+          "Offset": 352,
+          "Name": "lockTargetIdList"
+        },
+        {
+          "Offset": 360,
+          "Name": "enemyAppearValid"
+        },
+        {
+          "Offset": 368,
+          "Name": "enemyMasterCommandSpellUseCnt"
+        },
+        {
+          "Offset": 376,
+          "Name": "maxTurnDamageRecord"
+        },
+        {
+          "Offset": 384,
+          "Name": "maxTurnDamageInBattle"
+        },
+        {
+          "Offset": 392,
+          "Name": "totalDamageInTurn"
+        },
+        {
+          "Offset": 400,
+          "Name": "currenctKnockdown"
+        },
+        {
+          "Offset": 408,
+          "Name": "waveKnockdownNums"
+        },
+        {
+          "Offset": 416,
+          "Name": "battleGenderType"
+        },
+        {
+          "Offset": 424,
+          "Name": "playerFieldStatus"
+        },
+        {
+          "Offset": 432,
+          "Name": "enemyFieldStatus"
+        },
+        {
+          "Offset": 440,
+          "Name": "shuffleindex"
+        },
+        {
+          "Offset": 448,
+          "Name": "p_shcmlist"
+        },
+        {
+          "Offset": 456,
+          "Name": "draw_commandlist"
+        },
+        {
+          "Offset": 464,
+          "Name": "selectcommandlist"
+        },
+        {
+          "Offset": 472,
+          "Name": "combodata"
+        },
+        {
+          "Offset": 480,
+          "Name": "commandCodeInfos"
+        },
+        {
+          "Offset": 488,
+          "Name": "fixedCommands"
+        },
+        {
+          "Offset": 496,
+          "Name": "wkCommands"
+        },
+        {
+          "Offset": 504,
+          "Name": "canSelectCommandIndex"
+        },
+        {
+          "Offset": 512,
+          "Name": "doNotSelectCommandSvtIdList"
+        },
+        {
+          "Offset": 520,
+          "Name": "canSelectCommands"
+        },
+        {
+          "Offset": 528,
+          "Name": "comhistory"
+        },
+        {
+          "Offset": 536,
+          "Name": "actionLogManager"
+        },
+        {
+          "Offset": 544,
+          "Name": "droplist"
+        },
+        {
+          "Offset": 552,
+          "Name": "criticalstars"
+        },
+        {
+          "Offset": 556,
+          "Name": "totalCriticalStars"
+        },
+        {
+          "Offset": 560,
+          "Name": "subCriticalCount"
+        },
+        {
+          "Offset": 564,
+          "Name": "prevCriticalstars"
+        },
+        {
+          "Offset": 568,
+          "Name": "isCalcCritical"
+        },
+        {
+          "Offset": 576,
+          "Name": "performedValsList"
+        },
+        {
+          "Offset": 584,
+          "Name": "freshBuffDataList"
+        },
+        {
+          "Offset": 592,
+          "Name": "commandCriticalArray"
+        },
+        {
+          "Offset": 600,
+          "Name": "continueCount"
+        },
+        {
+          "Offset": 608,
+          "Name": "restockServantLogicList"
+        },
+        {
+          "Offset": 616,
+          "Name": "<IsReleaseUnusedAssetsWhenEntryMember>k__BackingField"
+        },
+        {
+          "Offset": 620,
+          "Name": "<EnemyEntryCountOnThisTurn>k__BackingField"
+        },
+        {
+          "Offset": 624,
+          "Name": "tmpEnemyEntryMaxCountEachTurn"
+        },
+        {
+          "Offset": 632,
+          "Name": "<EnemyEntryMaxCountEachTurn>k__BackingField"
+        },
+        {
+          "Offset": 636,
+          "Name": "<PlayerEntryTotalCount>k__BackingField"
+        },
+        {
+          "Offset": 640,
+          "Name": "<EnemyEntryTotalCount>k__BackingField"
+        },
+        {
+          "Offset": 648,
+          "Name": "addedEntryCondUniqueIds"
+        },
+        {
+          "Offset": 656,
+          "Name": "itemDroppedSkillShiftInfo"
+        },
+        {
+          "Offset": 664,
+          "Name": "win_lose"
+        },
+        {
+          "Offset": 668,
+          "Name": "winResult"
+        },
+        {
+          "Offset": 672,
+          "Name": "<LoseType>k__BackingField"
+        },
+        {
+          "Offset": 676,
+          "Name": "systemflg_selectcancel"
+        },
+        {
+          "Offset": 677,
+          "Name": "systemflg_autosave"
+        },
+        {
+          "Offset": 678,
+          "Name": "systemflg_skipskillconf"
+        },
+        {
+          "Offset": 679,
+          "Name": "systemflg_TdConstantvelocity"
+        },
+        {
+          "Offset": 680,
+          "Name": "systemflg_acceleration"
+        },
+        {
+          "Offset": 684,
+          "Name": "systemflg_skipDead"
+        },
+        {
+          "Offset": 685,
+          "Name": "systemflg_skipDeadtemp"
+        },
+        {
+          "Offset": 686,
+          "Name": "flg_resumebattle"
+        },
+        {
+          "Offset": 687,
+          "Name": "isResumeWaveStart"
+        },
+        {
+          "Offset": 688,
+          "Name": "progresslistflg"
+        },
+        {
+          "Offset": 0,
+          "Name": "VALID_TOTAL_STAR_MAX"
+        },
+        {
+          "Offset": 0,
+          "Name": "VALID_VIEW_STAR_MAX"
+        },
+        {
+          "Offset": 0,
+          "Name": "INVALID_ENEMY_COUNT_START_VALUE"
+        },
+        {
+          "Offset": 692,
+          "Name": "tutorialRaidBattleId"
+        },
+        {
+          "Offset": 696,
+          "Name": "typeTurn"
+        },
+        {
+          "Offset": 704,
+          "Name": "<overwriteBgmData>k__BackingField"
+        },
+        {
+          "Offset": 712,
+          "Name": "playedSpeedOneSkillIdList"
+        },
+        {
+          "Offset": 720,
+          "Name": "playedSpeedOneFieldIdList"
+        },
+        {
+          "Offset": 728,
+          "Name": "usedEventMasterSkillDict"
+        },
+        {
+          "Offset": 736,
+          "Name": "eventPointActivityDict"
+        },
+        {
+          "Offset": 744,
+          "Name": "pairCurTurnApplyMasterSkillTurnBuffList"
+        },
+        {
+          "Offset": 760,
+          "Name": "isRetryable"
+        },
+        {
+          "Offset": 761,
+          "Name": "winBattleNotRelatedSurvivalStatus"
+        },
+        {
+          "Offset": 762,
+          "Name": "isMultiTargetBattle"
+        },
+        {
+          "Offset": 768,
+          "Name": "changePhaseNotify"
+        },
+        {
+          "Offset": 0,
+          "Name": "FOCUSUP"
+        },
+        {
+          "Offset": 0,
+          "Name": "FOCUSCENTER"
+        },
+        {
+          "Offset": 0,
+          "Name": "FOCUSUNDER"
+        },
+        {
+          "Offset": 0,
+          "Name": "FOCUSUP_EX"
+        },
+        {
+          "Offset": 0,
+          "Name": "FOCUSCENTER_EX"
+        },
+        {
+          "Offset": 0,
+          "Name": "FOCUSUNDER_EX"
+        },
+        {
+          "Offset": 776,
+          "Name": "justDeadTargetId"
+        },
+        {
+          "Offset": 780,
+          "Name": "isItemResultSkip"
+        },
+        {
+          "Offset": 784,
+          "Name": "beforeAction"
+        },
+        {
+          "Offset": 792,
+          "Name": "isLoseRetireClear"
+        },
+        {
+          "Offset": 0,
+          "Name": "svtCommonFlagSaveKey"
+        },
+        {
+          "Offset": 800,
+          "Name": "maleIndiv"
+        },
+        {
+          "Offset": 808,
+          "Name": "femaleIndiv"
+        },
+        {
+          "Offset": 816,
+          "Name": "battleAtkManager"
+        },
+        {
+          "Offset": 824,
+          "Name": "battleEvent"
+        },
+        {
+          "Offset": 832,
+          "Name": "isWaitDrawCard"
+        },
+        {
+          "Offset": 833,
+          "Name": "isCommandSelected"
+        },
+        {
+          "Offset": 840,
+          "Name": "playerAttackPreselectTargetDataList"
+        },
+        {
+          "Offset": 848,
+          "Name": "<EnemyFieldPosCount>k__BackingField"
+        },
+        {
+          "Offset": 852,
+          "Name": "tempEnemyFieldPosCount"
+        },
+        {
+          "Offset": 856,
+          "Name": "<EnemyAddOrderPosArray>k__BackingField"
+        },
+        {
+          "Offset": 864,
+          "Name": "<EnemyAutoTargetOrder>k__BackingField"
+        },
+        {
+          "Offset": 872,
+          "Name": "boostInfoList"
+        },
+        {
+          "Offset": 880,
+          "Name": "temporarySpell"
+        },
+        {
+          "Offset": 888,
+          "Name": "defenceTargetData"
+        },
+        {
+          "Offset": 896,
+          "Name": "<notDispEquipSkillIconSplit>k__BackingField"
+        },
+        {
+          "Offset": 904,
+          "Name": "voicePlayedInfo"
+        },
+        {
+          "Offset": 912,
+          "Name": "voicePlayedOver64Info"
+        },
+        {
+          "Offset": 920,
+          "Name": "commonEffectPathList"
+        },
+        {
+          "Offset": 928,
+          "Name": "masterSkillUseWaveTurn"
+        },
+        {
+          "Offset": 936,
+          "Name": "chainCountDict"
+        },
+        {
+          "Offset": 944,
+          "Name": "chainTypeList"
+        },
+        {
+          "Offset": 952,
+          "Name": "useSkillEachTurn"
+        },
+        {
+          "Offset": 960,
+          "Name": "overwriteEndScriptQuestId"
+        },
+        {
+          "Offset": 968,
+          "Name": "listQuestRouteId"
+        },
+        {
+          "Offset": 976,
+          "Name": "currentTurn"
+        },
+        {
+          "Offset": 984,
+          "Name": "<DrawLotsDispMsg>k__BackingField"
+        },
+        {
+          "Offset": 992,
+          "Name": "<EnemyCountStartValue>k__BackingField"
+        },
+        {
+          "Offset": 1000,
+          "Name": "calledEnemyUniqueIdHash"
+        },
+        {
+          "Offset": 1008,
+          "Name": "originalCallEnemyUniqueIdDict"
+        },
+        {
+          "Offset": 1016,
+          "Name": "voiceOffSvtIdHash"
+        },
+        {
+          "Offset": 1024,
+          "Name": "playerNpCount"
+        },
+        {
+          "Offset": 1028,
+          "Name": "playerSkillCount"
+        },
+        {
+          "Offset": 1032,
+          "Name": "playerMasterSkillCount"
+        },
+        {
+          "Offset": 1036,
+          "Name": "playerMasterSkillCountThisWave"
+        },
+        {
+          "Offset": 1040,
+          "Name": "playerMasterSkillUsedIndexList"
+        },
+        {
+          "Offset": 1048,
+          "Name": "playerMasterSkillUsedIndex"
+        },
+        {
+          "Offset": 1056,
+          "Name": "tempWaveRestartData"
+        },
+        {
+          "Offset": 1064,
+          "Name": "isWaveRestartInitialize"
+        },
+        {
+          "Offset": 1072,
+          "Name": "<lastUsedPlayerSkillInfo>k__BackingField"
+        },
+        {
+          "Offset": 1080,
+          "Name": "enemyMasterChangedFaceId"
+        },
+        {
+          "Offset": 1084,
+          "Name": "enemyMasterDispStatus"
+        },
+        {
+          "Offset": 1088,
+          "Name": "masterChangedFaceId"
+        },
+        {
+          "Offset": 1092,
+          "Name": "masterDispStatus"
+        },
+        {
+          "Offset": 1096,
+          "Name": "masterSkillDispStatus"
+        },
+        {
+          "Offset": 1100,
+          "Name": "masterCommandSpellDispStatus"
+        },
+        {
+          "Offset": 0,
+          "Name": "PLAYER_ENTRY_NUM"
+        },
+        {
+          "Offset": 1104,
+          "Name": "isSetWaveRestartCriticalArray"
+        },
+        {
+          "Offset": 0,
+          "Name": "DEFAULT_DEFENCE_TARGET_CONTINUE_RECOVER_RATE"
+        },
+        {
+          "Offset": 1112,
+          "Name": "<FuncEventExceptedHash>k__BackingField"
+        },
+        {
+          "Offset": 1120,
+          "Name": "screenEffect"
+        },
+        {
+          "Offset": 1124,
+          "Name": "soundMode"
+        },
+        {
+          "Offset": 1128,
+          "Name": "battleValueDict"
+        },
+        {
+          "Offset": 0,
+          "Name": "BattleValueCountBorder"
+        },
+        {
+          "Offset": 1136,
+          "Name": "splitBattleValueDictForExBattleUi"
+        },
+        {
+          "Offset": 1144,
+          "Name": "<playerMasterIndividualityList>k__BackingField"
+        },
+        {
+          "Offset": 1152,
+          "Name": "<BattleMissionValueDict>k__BackingField"
+        },
+        {
+          "Offset": 1160,
+          "Name": "<SaveTimingType>k__BackingField"
+        },
+        {
+          "Offset": 1168,
+          "Name": "waveInfoList"
+        },
+        {
+          "Offset": 1176,
+          "Name": "selectedInterruptionWave"
+        },
+        {
+          "Offset": 1180,
+          "Name": "<IsProhibitBgmChangeInTreasureDeviceAnim>k__BackingField"
+        },
+        {
+          "Offset": 1181,
+          "Name": "IsPassedStepInAfterFunctionState"
+        },
+        {
+          "Offset": 1182,
+          "Name": "IsEndBattleInstantly"
+        },
+        {
+          "Offset": 1183,
+          "Name": "isMoveNextBattleProcess"
+        },
+        {
+          "Offset": 1184,
+          "Name": "compressedInterruptionEnemyDataStringArray"
+        },
+        {
+          "Offset": 1192,
+          "Name": "isAllBattleEnd"
+        },
+        {
+          "Offset": 1200,
+          "Name": "compressedFieldEnvDataString"
+        },
+        {
+          "Offset": 1208,
+          "Name": "IsCheckEndBattleBeforeWave"
+        },
+        {
+          "Offset": 1209,
+          "Name": "<isBeforeWaveStart>k__BackingField"
+        },
+        {
+          "Offset": 1212,
+          "Name": "stopLimitTurnCount"
+        },
+        {
+          "Offset": 1216,
+          "Name": "totalStopLimitTurnCount"
+        },
+        {
+          "Offset": 1220,
+          "Name": "isStopLimitTurnCount"
+        },
+        {
+          "Offset": 1224,
+          "Name": "limitTurnCountStopIndividualityArray"
+        },
+        {
+          "Offset": 1232,
+          "Name": "isStopPlayLimitTurnEffect"
+        },
+        {
+          "Offset": 1233,
+          "Name": "<IsCommandAttacked>k__BackingField"
+        },
+        {
+          "Offset": 1240,
+          "Name": "mySvtDataStringDict"
+        },
+        {
+          "Offset": 1248,
+          "Name": "<SelectedPartyIndex>k__BackingField"
+        },
+        {
+          "Offset": 1256,
+          "Name": "<FirstSortieWaves>k__BackingField"
+        },
+        {
+          "Offset": 1264,
+          "Name": "<SwitchPartyChargeTurn>k__BackingField"
+        },
+        {
+          "Offset": 1272,
+          "Name": "partyAllDeadCacheList"
+        },
+        {
+          "Offset": 1280,
+          "Name": "<LastSortieWaves>k__BackingField"
+        },
+        {
+          "Offset": 1288,
+          "Name": "isPlayableResumeBgm"
+        },
+        {
+          "Offset": 1296,
+          "Name": "<ResumeBgmSettings>k__BackingField"
+        },
+        {
+          "Offset": 8,
+          "Name": "PLAYED_FIRST_TIME_NORMAL_SPEED_AI_KEY"
+        },
+        {
+          "Offset": 1304,
+          "Name": "playedFirstTimeNormalSpeedAiList"
+        },
+        {
+          "Offset": 1312,
+          "Name": "<IsLoadingSaveData>k__BackingField"
+        },
+        {
+          "Offset": 1313,
+          "Name": "isWaveStartMovieCached"
+        },
+        {
+          "Offset": 1320,
+          "Name": "waveStartMovieFiles"
+        },
+        {
+          "Offset": 1328,
+          "Name": "waveStartMovieWaves"
+        },
+        {
+          "Offset": 1336,
+          "Name": "waveStartMovieParams"
+        },
+        {
+          "Offset": 1344,
+          "Name": "isBattleFinishMovieCached"
+        },
+        {
+          "Offset": 1352,
+          "Name": "battleFinishMovieFile"
+        },
+        {
+          "Offset": 1360,
+          "Name": "battleFinishMovieParam"
+        },
+        {
+          "Offset": 1368,
+          "Name": "enemyStatusUiDispIndexSetting"
+        },
+        {
+          "Offset": 1376,
+          "Name": "isShowMasterSkillCutIn"
+        },
+        {
+          "Offset": 1384,
+          "Name": "noSkipDeadFirstIdList"
+        },
+        {
+          "Offset": 1392,
+          "Name": "noSkipDeadFirstIdUseThisTurn"
+        },
+        {
+          "Offset": 16,
+          "Name": "NO_SKIP_DEAD_FIRST_ID_LIST_KEY"
+        },
+        {
+          "Offset": 1400,
+          "Name": "lastactorId"
+        },
+        {
+          "Offset": 1408,
+          "Name": "prevactId"
+        },
+        {
+          "Offset": 1416,
+          "Name": "prevtargetId"
+        },
+        {
+          "Offset": 0,
+          "Name": "VALID_STAR_MAX"
+        },
+        {
+          "Offset": 24,
+          "Name": "skipKey"
+        },
+        {
+          "Offset": 32,
+          "Name": "speedKey"
+        },
+        {
+          "Offset": 40,
+          "Name": "TdCvKey"
+        },
+        {
+          "Offset": 48,
+          "Name": "SkipDeadKey"
+        },
+        {
+          "Offset": 0,
+          "Name": "savekey"
+        },
+        {
+          "Offset": 0,
+          "Name": "reserveSavekey"
+        },
+        {
+          "Offset": 0,
+          "Name": "questSaveKey"
+        },
+        {
+          "Offset": 0,
+          "Name": "questPhaseSaveKey"
+        },
+        {
+          "Offset": 0,
+          "Name": "questUsedTurnSaveKey"
+        },
+        {
+          "Offset": 0,
+          "Name": "version"
+        },
+        {
+          "Offset": 0,
+          "Name": "isDuelMessagePack"
+        },
+        {
+          "Offset": 0,
+          "Name": "continueBattleSaveKey"
+        },
+        {
+          "Offset": 0,
+          "Name": "commandSpellBattleSaveKey"
+        },
+        {
+          "Offset": 0,
+          "Name": "continueItemSaveKey"
+        },
+        {
+          "Offset": 0,
+          "Name": "battleUseItemSaveKey"
+        },
+        {
+          "Offset": 0,
+          "Name": "continueWaveRestartSaveKey"
+        },
+        {
+          "Offset": 0,
+          "Name": "BattleResumeDataSaveKey"
+        },
+        {
+          "Offset": 0,
+          "Name": "continueCountSaveKey"
+        },
+        {
+          "Offset": 1424,
+          "Name": "tutorialId"
+        },
+        {
+          "Offset": 1428,
+          "Name": "tutorialState"
+        },
+        {
+          "Offset": 1432,
+          "Name": "tmpEnemyData_MP"
+        },
+        {
+          "Offset": 1440,
+          "Name": "tmpEnemyData"
+        },
+        {
+          "Offset": 1448,
+          "Name": "tmpFieldDataSave"
+        },
+        {
+          "Offset": 1456,
+          "Name": "tmpEnemySpellCntSave"
+        },
+        {
+          "Offset": 1464,
+          "Name": "tmpMaxTurnDamage"
+        },
+        {
+          "Offset": 1472,
+          "Name": "tmpFirstNpPlayList"
+        },
+        {
+          "Offset": 1480,
+          "Name": "tempBattleServantNoblePhantasmUsageDataSaveData"
+        },
+        {
+          "Offset": 1488,
+          "Name": "tmpEnemyAppearValids"
+        },
+        {
+          "Offset": 1496,
+          "Name": "tmpEnemyCountStartValue"
+        },
+        {
+          "Offset": 0,
+          "Name": "UP_PARTS_NODE_NAME"
+        },
+        {
+          "Offset": 0,
+          "Name": "UNDER_PARTS_NODE_NAME"
+        },
+        {
+          "Offset": 1504,
+          "Name": "wkZeroParam"
+        },
+        {
+          "Offset": 1512,
+          "Name": "oldAliveCount"
+        },
+        {
+          "Offset": 1516,
+          "Name": "continueUseItemId"
+        },
+        {
+          "Offset": 1520,
+          "Name": "continueItemImageId"
+        },
+        {
+          "Offset": 1528,
+          "Name": "continueItemNum"
+        },
+        {
+          "Offset": 1536,
+          "Name": "continueItemDeadLine"
+        },
+        {
+          "Offset": 1544,
+          "Name": "isExistPlayerMasterDefault"
+        },
+        {
+          "Offset": 1552,
+          "Name": "<UsedTdInfo>k__BackingField"
+        }
+      ],
+      "Name": "BattleData",
+      "InstanceSize": 1560
+    },
+    {
+      "Namespace": "",
+      "Fields": [
+        {
+          "Offset": 0,
+          "Name": "instance"
+        },
+        {
+          "Offset": 8,
+          "Name": "COMMAND_SPELL_EFFECT_ASSETNAME"
+        },
+        {
+          "Offset": 16,
+          "Name": "COMMAND_SPELL_EFFECT_PREFABNAME"
+        },
+        {
+          "Offset": 24,
+          "Name": "COMMAND_SPELL_EFFECT_ANIMNAME"
+        },
+        {
+          "Offset": 32,
+          "Name": "EVENT_NAME_BREAK_ON_BATTLE"
+        },
+        {
+          "Offset": 40,
+          "Name": "EVENT_NAME_END_PROC"
+        },
+        {
+          "Offset": 48,
+          "Name": "EVENT_NAME_BATTLE_END_LOSE"
+        },
+        {
+          "Offset": 56,
+          "Name": "EVENT_NAME_LIMIT_TURN_OVER_LOSE"
+        },
+        {
+          "Offset": 32,
+          "Name": "fsm"
+        },
+        {
+          "Offset": 40,
+          "Name": "data"
+        },
+        {
+          "Offset": 48,
+          "Name": "proc"
+        },
+        {
+          "Offset": 56,
+          "Name": "perf"
+        },
+        {
+          "Offset": 64,
+          "Name": "setdays"
+        },
+        {
+          "Offset": 72,
+          "Name": "brandom"
+        },
+        {
+          "Offset": 80,
+          "Name": "eventTutorial"
+        },
+        {
+          "Offset": 88,
+          "Name": "logiclist"
+        },
+        {
+          "Offset": 96,
+          "Name": "funclist"
+        },
+        {
+          "Offset": 104,
+          "Name": "reactionlist"
+        },
+        {
+          "Offset": 112,
+          "Name": "logicindex"
+        },
+        {
+          "Offset": 116,
+          "Name": "<PrevLogicIndex>k__BackingField"
+        },
+        {
+          "Offset": 120,
+          "Name": "actionBattleList"
+        },
+        {
+          "Offset": 128,
+          "Name": "list_logic"
+        },
+        {
+          "Offset": 136,
+          "Name": "logictarget"
+        },
+        {
+          "Offset": 144,
+          "Name": "logicnomal"
+        },
+        {
+          "Offset": 152,
+          "Name": "logicSkill"
+        },
+        {
+          "Offset": 160,
+          "Name": "logicspecial"
+        },
+        {
+          "Offset": 168,
+          "Name": "logicFunction"
+        },
+        {
+          "Offset": 176,
+          "Name": "logicEnemyAi"
+        },
+        {
+          "Offset": 184,
+          "Name": "logicFieldAi"
+        },
+        {
+          "Offset": 192,
+          "Name": "logicReaction"
+        },
+        {
+          "Offset": 200,
+          "Name": "logicNpcAi"
+        },
+        {
+          "Offset": 208,
+          "Name": "logicPlayerAi"
+        },
+        {
+          "Offset": 216,
+          "Name": "spawner"
+        },
+        {
+          "Offset": 224,
+          "Name": "logicClassRelation"
+        },
+        {
+          "Offset": 232,
+          "Name": "logicBattleScript"
+        },
+        {
+          "Offset": 240,
+          "Name": "isWaitPrevEndAllActionSendEvent"
+        },
+        {
+          "Offset": 241,
+          "Name": "isCheckInterruptMotionTask"
+        },
+        {
+          "Offset": 248,
+          "Name": "_CurrentBgmName"
+        },
+        {
+          "Offset": 256,
+          "Name": "connCammdSpellRetryFlg"
+        },
+        {
+          "Offset": 64,
+          "Name": "addStarWeight"
+        },
+        {
+          "Offset": 257,
+          "Name": "isEnableSkipAssistSkill"
+        },
+        {
+          "Offset": 258,
+          "Name": "isPlayImmediateEntry"
+        },
+        {
+          "Offset": 264,
+          "Name": "_parseBattleMsg"
+        },
+        {
+          "Offset": 272,
+          "Name": "deadAttackCommandDictionary"
+        },
+        {
+          "Offset": 280,
+          "Name": "preLoadBgmFlag"
+        },
+        {
+          "Offset": 288,
+          "Name": "lastAddBattlePointSkillTaskDict"
+        },
+        {
+          "Offset": 296,
+          "Name": "timingLastWaitSecond"
+        },
+        {
+          "Offset": 304,
+          "Name": "prevEnemyUiPath"
+        },
+        {
+          "Offset": 312,
+          "Name": "updateConditionBuffLoopMaxCount"
+        },
+        {
+          "Offset": 72,
+          "Name": "unusedGameObjectNames"
+        },
+        {
+          "Offset": 320,
+          "Name": "unusedGameobjects"
+        },
+        {
+          "Offset": 328,
+          "Name": "resultstring"
+        },
+        {
+          "Offset": 336,
+          "Name": "prevScaleTime"
+        },
+        {
+          "Offset": 340,
+          "Name": "prevSkipScaleTime"
+        },
+        {
+          "Offset": 344,
+          "Name": "skipflg"
+        },
+        {
+          "Offset": 0,
+          "Name": "FORCE_RESET_TIME_METHOD_NAME"
+        },
+        {
+          "Offset": 348,
+          "Name": "prevFixScaleTime"
+        },
+        {
+          "Offset": 352,
+          "Name": "prevFirstScaleTime"
+        },
+        {
+          "Offset": 356,
+          "Name": "prevPartActiontScaleTime"
+        },
+        {
+          "Offset": 360,
+          "Name": "cutinFirstIdList"
+        },
+        {
+          "Offset": 368,
+          "Name": "cutinFirstIdListThisTurn"
+        },
+        {
+          "Offset": 80,
+          "Name": "CUTIN_FIRST_ID_LIST_KEY"
+        },
+        {
+          "Offset": 376,
+          "Name": "prevCommandTask"
+        },
+        {
+          "Offset": 384,
+          "Name": "acttype"
+        },
+        {
+          "Offset": 392,
+          "Name": "tmp_useSkill"
+        },
+        {
+          "Offset": 400,
+          "Name": "act_useSkill"
+        },
+        {
+          "Offset": 408,
+          "Name": "tmp_usecommandspell"
+        },
+        {
+          "Offset": 416,
+          "Name": "actData"
+        },
+        {
+          "Offset": 424,
+          "Name": "TuArrow"
+        },
+        {
+          "Offset": 432,
+          "Name": "TuSquare"
+        },
+        {
+          "Offset": 440,
+          "Name": "TSD"
+        },
+        {
+          "Offset": 448,
+          "Name": "prevEffectTimeScale"
+        },
+        {
+          "Offset": 456,
+          "Name": "effectFirstIdList"
+        },
+        {
+          "Offset": 464,
+          "Name": "effectFirstIdListThisTurn"
+        },
+        {
+          "Offset": 88,
+          "Name": "EFFECT_FIRST_ID_LIST_KEY"
+        },
+        {
+          "Offset": 472,
+          "Name": "loadingIconcallback"
+        }
+      ],
+      "Name": "BattleLogic",
+      "InstanceSize": 480
+    },
+    {
+      "Namespace": "",
+      "Fields": [
+        {
+          "Offset": 16,
+          "Name": "_buffData"
+        },
+        {
+          "Offset": 24,
+          "Name": "<Data>k__BackingField"
+        },
+        {
+          "Offset": 32,
+          "Name": "<Perf>k__BackingField"
+        },
+        {
+          "Offset": 40,
+          "Name": "<Logic>k__BackingField"
+        },
+        {
+          "Offset": 48,
+          "Name": "cachedApplyBuffEachSvtDictionary"
+        },
+        {
+          "Offset": 56,
+          "Name": "<FieldParamComp>k__BackingField"
+        },
+        {
+          "Offset": 64,
+          "Name": "<IsUpdateBuffWaiting>k__BackingField"
+        },
+        {
+          "Offset": 72,
+          "Name": "<CurBGM>k__BackingField"
+        },
+        {
+          "Offset": 80,
+          "Name": "<CurBackGround>k__BackingField"
+        },
+        {
+          "Offset": 88,
+          "Name": "backgroundList"
+        },
+        {
+          "Offset": 96,
+          "Name": "bgmList"
+        },
+        {
+          "Offset": 104,
+          "Name": "baseBackground"
+        },
+        {
+          "Offset": 112,
+          "Name": "baseBgm"
+        },
+        {
+          "Offset": 120,
+          "Name": "questPhaseIndividuality"
+        },
+        {
+          "Offset": 128,
+          "Name": "questCommonIndividualityCache"
+        },
+        {
+          "Offset": 136,
+          "Name": null
+        },
+        {
+          "Offset": 144,
+          "Name": "addTaskList"
+        },
+        {
+          "Offset": 152,
+          "Name": "hashDelType"
+        }
+      ],
+      "Name": "BattleFieldEnvironmentData",
+      "InstanceSize": 160
+    },
+    {
+      "Name": "BattleSkillInfoData",
+      "Namespace": "",
+      "InstanceSize": 208,
+      "Fields": [
+        {
+          "Name": "type",
+          "Offset": 16
+        },
+        {
+          "Name": "index",
+          "Offset": 20
+        },
+        {
+          "Name": "svtUniqueId",
+          "Offset": 24
+        },
+        {
+          "Name": "isPassive",
+          "Offset": 28
+        },
+        {
+          "Name": "isCharge",
+          "Offset": 29
+        },
+        {
+          "Name": "_skillId",
+          "Offset": 32
+        },
+        {
+          "Name": "skilllv",
+          "Offset": 36
+        },
+        {
+          "Name": "<chargeTurn>k__BackingField",
+          "Offset": 40
+        },
+        {
+          "Name": "priority",
+          "Offset": 44
+        },
+        {
+          "Name": "sealedTurn",
+          "Offset": 48
+        },
+        {
+          "Name": "isUseSkill",
+          "Offset": 52
+        },
+        {
+          "Name": "strengthStatus",
+          "Offset": 56
+        },
+        {
+          "Name": "skillRecord",
+          "Offset": 60
+        },
+        {
+          "Name": "itemImageId",
+          "Offset": 64
+        },
+        {
+          "Name": "userCommandCodeId",
+          "Offset": 72
+        },
+        {
+          "Name": "commandAssistId",
+          "Offset": 80
+        },
+        {
+          "Name": "isAdd",
+          "Offset": 84
+        },
+        {
+          "Name": "cutInId",
+          "Offset": 88
+        },
+        {
+          "Name": "changeTDCommandType",
+          "Offset": 92
+        },
+        {
+          "Name": "ChangeTDCommandTypeKey",
+          "Offset": 0
+        },
+        {
+          "Name": "commonReleaseCondId",
+          "Offset": 96
+        },
+        {
+          "Name": "lossCommandSpellValue",
+          "Offset": 100
+        },
+        {
+          "Name": "<SelectAddIndex>k__BackingField",
+          "Offset": 104
+        },
+        {
+          "Name": "individualityArray",
+          "Offset": 112
+        },
+        {
+          "Name": "voiceAssetName",
+          "Offset": 120
+        },
+        {
+          "Name": "voiceNumber",
+          "Offset": 128
+        },
+        {
+          "Name": "battleItemDispType",
+          "Offset": 136
+        },
+        {
+          "Name": "dropInfos",
+          "Offset": 144
+        },
+        {
+          "Name": "INDEX_OFFSET",
+          "Offset": 0
+        },
+        {
+          "Name": "canExecSkill",
+          "Offset": 152
+        },
+        {
+          "Name": "<BranchSkillInfos>k__BackingField",
+          "Offset": 160
+        },
+        {
+          "Name": "<UsedNpValue>k__BackingField",
+          "Offset": 168
+        },
+        {
+          "Name": "<UsedChargeTurn>k__BackingField",
+          "Offset": 172
+        },
+        {
+          "Name": "<IsReActForSummonedServant>k__BackingField",
+          "Offset": 176
+        },
+        {
+          "Name": "skillConfMode",
+          "Offset": 180
+        },
+        {
+          "Name": "hasCond",
+          "Offset": 184
+        },
+        {
+          "Name": "commonReleaseEntity",
+          "Offset": 192
+        },
+        {
+          "Name": "hasAddBattlePointFunc",
+          "Offset": 200
+        }
+      ]
+    },
+    {
+      "Name": "Fsm",
+      "Namespace": "HutongGames.PlayMaker",
+      "InstanceSize": 488,
+      "Fields": [
+        {
+          "Name": "CurrentDataVersion",
+          "Offset": 0
+        },
+        {
+          "Name": "DefaultMaxLoops",
+          "Offset": 0
+        },
+        {
+          "Name": "updateHelperSetDirty",
+          "Offset": 16
+        },
+        {
+          "Name": "StartStateName",
+          "Offset": 0
+        },
+        {
+          "Name": "EventData",
+          "Offset": 0
+        },
+        {
+          "Name": "debugLookAtColor",
+          "Offset": 8
+        },
+        {
+          "Name": "debugRaycastColor",
+          "Offset": 24
+        },
+        {
+          "Name": "dataVersion",
+          "Offset": 24
+        },
+        {
+          "Name": "owner",
+          "Offset": 32
+        },
+        {
+          "Name": "usedInTemplate",
+          "Offset": 40
+        },
+        {
+          "Name": "name",
+          "Offset": 48
+        },
+        {
+          "Name": "startState",
+          "Offset": 56
+        },
+        {
+          "Name": "states",
+          "Offset": 64
+        },
+        {
+          "Name": "events",
+          "Offset": 72
+        },
+        {
+          "Name": "globalTransitions",
+          "Offset": 80
+        },
+        {
+          "Name": "variables",
+          "Offset": 88
+        },
+        {
+          "Name": "description",
+          "Offset": 96
+        },
+        {
+          "Name": "docUrl",
+          "Offset": 104
+        },
+        {
+          "Name": "showStateLabel",
+          "Offset": 112
+        },
+        {
+          "Name": "maxLoopCount",
+          "Offset": 116
+        },
+        {
+          "Name": "watermark",
+          "Offset": 120
+        },
+        {
+          "Name": "password",
+          "Offset": 128
+        },
+        {
+          "Name": "locked",
+          "Offset": 136
+        },
+        {
+          "Name": "manualUpdate",
+          "Offset": 137
+        },
+        {
+          "Name": "keepDelayedEventsOnStateExit",
+          "Offset": 138
+        },
+        {
+          "Name": "preprocessed",
+          "Offset": 139
+        },
+        {
+          "Name": "host",
+          "Offset": 144
+        },
+        {
+          "Name": "rootFsm",
+          "Offset": 152
+        },
+        {
+          "Name": "subFsmList",
+          "Offset": 160
+        },
+        {
+          "Name": "setDirty",
+          "Offset": 168
+        },
+        {
+          "Name": "activeStateEntered",
+          "Offset": 169
+        },
+        {
+          "Name": "ExposedEvents",
+          "Offset": 176
+        },
+        {
+          "Name": "myLog",
+          "Offset": 184
+        },
+        {
+          "Name": "RestartOnEnable",
+          "Offset": 192
+        },
+        {
+          "Name": "<Started>k__BackingField",
+          "Offset": 193
+        },
+        {
+          "Name": "EnableDebugFlow",
+          "Offset": 194
+        },
+        {
+          "Name": "EnableBreakpoints",
+          "Offset": 195
+        },
+        {
+          "Name": "StepFrame",
+          "Offset": 196
+        },
+        {
+          "Name": "delayedEvents",
+          "Offset": 200
+        },
+        {
+          "Name": "updateEvents",
+          "Offset": 208
+        },
+        {
+          "Name": "removeEvents",
+          "Offset": 216
+        },
+        {
+          "Name": "editorFlags",
+          "Offset": 224
+        },
+        {
+          "Name": "<EventTarget>k__BackingField",
+          "Offset": 232
+        },
+        {
+          "Name": "initialized",
+          "Offset": 240
+        },
+        {
+          "Name": "<Finished>k__BackingField",
+          "Offset": 241
+        },
+        {
+          "Name": "activeStateName",
+          "Offset": 248
+        },
+        {
+          "Name": "activeState",
+          "Offset": 256
+        },
+        {
+          "Name": "switchToState",
+          "Offset": 264
+        },
+        {
+          "Name": "previousActiveState",
+          "Offset": 272
+        },
+        {
+          "Name": "<LastTransition>k__BackingField",
+          "Offset": 280
+        },
+        {
+          "Name": "StateChanged",
+          "Offset": 288
+        },
+        {
+          "Name": "<IsModifiedPrefabInstance>k__BackingField",
+          "Offset": 296
+        },
+        {
+          "Name": "StateColors",
+          "Offset": 40
+        },
+        {
+          "Name": "editState",
+          "Offset": 304
+        },
+        {
+          "Name": "<LastClickedObject>k__BackingField",
+          "Offset": 48
+        },
+        {
+          "Name": "<BreakpointsEnabled>k__BackingField",
+          "Offset": 56
+        },
+        {
+          "Name": "<HitBreakpoint>k__BackingField",
+          "Offset": 57
+        },
+        {
+          "Name": "<BreakAtFsm>k__BackingField",
+          "Offset": 64
+        },
+        {
+          "Name": "<BreakAtState>k__BackingField",
+          "Offset": 72
+        },
+        {
+          "Name": "<IsBreak>k__BackingField",
+          "Offset": 80
+        },
+        {
+          "Name": "<IsErrorBreak>k__BackingField",
+          "Offset": 81
+        },
+        {
+          "Name": "<LastError>k__BackingField",
+          "Offset": 88
+        },
+        {
+          "Name": "<StepToStateChange>k__BackingField",
+          "Offset": 96
+        },
+        {
+          "Name": "<StepFsm>k__BackingField",
+          "Offset": 104
+        },
+        {
+          "Name": "<SwitchedState>k__BackingField",
+          "Offset": 312
+        },
+        {
+          "Name": "mouseEvents",
+          "Offset": 313
+        },
+        {
+          "Name": "handleLevelLoaded",
+          "Offset": 314
+        },
+        {
+          "Name": "handleTriggerEnter2D",
+          "Offset": 315
+        },
+        {
+          "Name": "handleTriggerExit2D",
+          "Offset": 316
+        },
+        {
+          "Name": "handleTriggerStay2D",
+          "Offset": 317
+        },
+        {
+          "Name": "handleCollisionEnter2D",
+          "Offset": 318
+        },
+        {
+          "Name": "handleCollisionExit2D",
+          "Offset": 319
+        },
+        {
+          "Name": "handleCollisionStay2D",
+          "Offset": 320
+        },
+        {
+          "Name": "handleTriggerEnter",
+          "Offset": 321
+        },
+        {
+          "Name": "handleTriggerExit",
+          "Offset": 322
+        },
+        {
+          "Name": "handleTriggerStay",
+          "Offset": 323
+        },
+        {
+          "Name": "handleCollisionEnter",
+          "Offset": 324
+        },
+        {
+          "Name": "handleCollisionExit",
+          "Offset": 325
+        },
+        {
+          "Name": "handleCollisionStay",
+          "Offset": 326
+        },
+        {
+          "Name": "handleParticleCollision",
+          "Offset": 327
+        },
+        {
+          "Name": "handleControllerColliderHit",
+          "Offset": 328
+        },
+        {
+          "Name": "handleJointBreak",
+          "Offset": 329
+        },
+        {
+          "Name": "handleJointBreak2D",
+          "Offset": 330
+        },
+        {
+          "Name": "handleOnGUI",
+          "Offset": 331
+        },
+        {
+          "Name": "handleFixedUpdate",
+          "Offset": 332
+        },
+        {
+          "Name": "handleLateUpdate",
+          "Offset": 333
+        },
+        {
+          "Name": "handleApplicationEvents",
+          "Offset": 334
+        },
+        {
+          "Name": "handleUiEvents",
+          "Offset": 336
+        },
+        {
+          "Name": "handleLegacyNetworking",
+          "Offset": 340
+        },
+        {
+          "Name": "<CollisionInfo>k__BackingField",
+          "Offset": 344
+        },
+        {
+          "Name": "<TriggerCollider>k__BackingField",
+          "Offset": 352
+        },
+        {
+          "Name": "<Collision2DInfo>k__BackingField",
+          "Offset": 360
+        },
+        {
+          "Name": "<TriggerCollider2D>k__BackingField",
+          "Offset": 368
+        },
+        {
+          "Name": "<JointBreakForce>k__BackingField",
+          "Offset": 376
+        },
+        {
+          "Name": "<BrokenJoint2D>k__BackingField",
+          "Offset": 384
+        },
+        {
+          "Name": "<ParticleCollisionGO>k__BackingField",
+          "Offset": 392
+        },
+        {
+          "Name": "<TriggerName>k__BackingField",
+          "Offset": 400
+        },
+        {
+          "Name": "<CollisionName>k__BackingField",
+          "Offset": 408
+        },
+        {
+          "Name": "<Trigger2dName>k__BackingField",
+          "Offset": 416
+        },
+        {
+          "Name": "<Collision2dName>k__BackingField",
+          "Offset": 424
+        },
+        {
+          "Name": "<ControllerCollider>k__BackingField",
+          "Offset": 432
+        },
+        {
+          "Name": "<RaycastHitInfo>k__BackingField",
+          "Offset": 440
+        },
+        {
+          "Name": "lastRaycastHit2DInfoLUT",
+          "Offset": 112
+        },
+        {
+          "Name": "handleAnimatorMove",
+          "Offset": 484
+        },
+        {
+          "Name": "handleAnimatorIK",
+          "Offset": 485
+        },
+        {
+          "Name": "targetSelf",
+          "Offset": 120
+        }
+      ]
+    },
+    {
+      "Name": "SelectServantCallBack",
+      "Namespace": "",
+      "InstanceSize": 128,
+      "Fields": []
+    },
+    {
+      "Name": "BattleSelfSkillInfoData",
+      "Namespace": "",
+      "InstanceSize": 224,
+      "Fields": []
+    },
+    {
+      "Name": "BattleRankUpSkillInfoData",
+      "Namespace": "",
+      "InstanceSize": 224,
+      "Fields": [
+        {
+          "Name": "rankChangeData",
+          "Offset": 208
+        },
+        {
+          "Name": "rankUpList",
+          "Offset": 216
+        }
+      ]
+    },
+    {
+      "Name": "Object",
+      "Namespace": "System",
+      "InstanceSize": 16,
+      "Fields": []
+    },
+    {
+      "Name": "Delegate",
+      "Namespace": "System",
+      "InstanceSize": 120,
+      "Fields": [
+        {
+          "Name": "method_ptr",
+          "Offset": 16
+        },
+        {
+          "Name": "invoke_impl",
+          "Offset": 24
+        },
+        {
+          "Name": "m_target",
+          "Offset": 32
+        },
+        {
+          "Name": "method",
+          "Offset": 40
+        },
+        {
+          "Name": "delegate_trampoline",
+          "Offset": 48
+        },
+        {
+          "Name": "extra_arg",
+          "Offset": 56
+        },
+        {
+          "Name": "method_code",
+          "Offset": 64
+        },
+        {
+          "Name": "interp_method",
+          "Offset": 72
+        },
+        {
+          "Name": "interp_invoke_impl",
+          "Offset": 80
+        },
+        {
+          "Name": "method_info",
+          "Offset": 88
+        },
+        {
+          "Name": "original_method_info",
+          "Offset": 96
+        },
+        {
+          "Name": "data",
+          "Offset": 104
+        },
+        {
+          "Name": "method_is_virtual",
+          "Offset": 112
+        }
+      ]
+    },
+    {
+      "Name": "MulticastDelegate",
+      "Namespace": "System",
+      "InstanceSize": 128,
+      "Fields": [
+        {
+          "Name": "delegates",
+          "Offset": 120
+        }
+      ]
+    },
+    {
+      "Name": "Behaviour",
+      "Namespace": "UnityEngine",
+      "InstanceSize": 24,
+      "Fields": []
+    },
+    {
+      "Name": "Component",
+      "Namespace": "UnityEngine",
+      "InstanceSize": 24,
+      "Fields": []
+    },
+    {
+      "Name": "Object",
+      "Namespace": "UnityEngine",
+      "InstanceSize": 24,
+      "Fields": [
+        {
+          "Name": "kInstanceID_None",
+          "Offset": 0
+        },
+        {
+          "Name": "m_CachedPtr",
+          "Offset": 16
+        },
+        {
+          "Name": "OffsetOfInstanceIDInCPlusPlusObject",
+          "Offset": 0
+        },
+        {
+          "Name": "objectIsNullMessage",
+          "Offset": 0
+        },
+        {
+          "Name": "cloneDestroyedMessage",
+          "Offset": 0
+        }
+      ]
+    },
+    {
+      "Name": "MonoBehaviour",
+      "Namespace": "UnityEngine",
+      "InstanceSize": 32,
+      "Fields": [
+        {
+          "Name": "m_CancellationTokenSource",
+          "Offset": 24
+        }
+      ]
+    },
+    {
+      "Name": "BaseMonoBehaviour",
+      "Namespace": "",
+      "InstanceSize": 32,
+      "Fields": []
+    },
+    {
+      "Name": "UIWidget",
+      "Namespace": "",
+      "InstanceSize": 392,
+      "Fields": [
+        {
+          "Name": "mColor",
+          "Offset": 148
+        },
+        {
+          "Name": "mPivot",
+          "Offset": 164
+        },
+        {
+          "Name": "mWidth",
+          "Offset": 168
+        },
+        {
+          "Name": "mHeight",
+          "Offset": 172
+        },
+        {
+          "Name": "mDepth",
+          "Offset": 176
+        },
+        {
+          "Name": "mUseOriginalMaterial",
+          "Offset": 180
+        },
+        {
+          "Name": "onChange",
+          "Offset": 184
+        },
+        {
+          "Name": "onPostFill",
+          "Offset": 192
+        },
+        {
+          "Name": "mOnRender",
+          "Offset": 200
+        },
+        {
+          "Name": "autoResizeBoxCollider",
+          "Offset": 208
+        },
+        {
+          "Name": "hideIfOffScreen",
+          "Offset": 209
+        },
+        {
+          "Name": "keepAspectRatio",
+          "Offset": 212
+        },
+        {
+          "Name": "aspectRatio",
+          "Offset": 216
+        },
+        {
+          "Name": "hitCheck",
+          "Offset": 224
+        },
+        {
+          "Name": "panel",
+          "Offset": 232
+        },
+        {
+          "Name": "geometry",
+          "Offset": 240
+        },
+        {
+          "Name": "fillGeometry",
+          "Offset": 248
+        },
+        {
+          "Name": "mPlayMode",
+          "Offset": 249
+        },
+        {
+          "Name": "mDrawRegion",
+          "Offset": 252
+        },
+        {
+          "Name": "mLocalToPanel",
+          "Offset": 268
+        },
+        {
+          "Name": "mIsVisibleByAlpha",
+          "Offset": 332
+        },
+        {
+          "Name": "mIsVisibleByPanel",
+          "Offset": 333
+        },
+        {
+          "Name": "mIsInFront",
+          "Offset": 334
+        },
+        {
+          "Name": "mLastAlpha",
+          "Offset": 336
+        },
+        {
+          "Name": "mMoved",
+          "Offset": 340
+        },
+        {
+          "Name": "drawCall",
+          "Offset": 344
+        },
+        {
+          "Name": "mCorners",
+          "Offset": 352
+        },
+        {
+          "Name": "mAlphaFrameID",
+          "Offset": 360
+        },
+        {
+          "Name": "mMatrixFrame",
+          "Offset": 364
+        },
+        {
+          "Name": "mOldV0",
+          "Offset": 368
+        },
+        {
+          "Name": "mOldV1",
+          "Offset": 380
+        }
+      ]
+    },
+    {
+      "Name": "UIRect",
+      "Namespace": "",
+      "InstanceSize": 152,
+      "Fields": [
+        {
+          "Name": "leftAnchor",
+          "Offset": 32
+        },
+        {
+          "Name": "rightAnchor",
+          "Offset": 40
+        },
+        {
+          "Name": "bottomAnchor",
+          "Offset": 48
+        },
+        {
+          "Name": "topAnchor",
+          "Offset": 56
+        },
+        {
+          "Name": "updateAnchors",
+          "Offset": 64
+        },
+        {
+          "Name": "mGo",
+          "Offset": 72
+        },
+        {
+          "Name": "mTrans",
+          "Offset": 80
+        },
+        {
+          "Name": "mChildren",
+          "Offset": 88
+        },
+        {
+          "Name": "mChanged",
+          "Offset": 96
+        },
+        {
+          "Name": "mStarted",
+          "Offset": 97
+        },
+        {
+          "Name": "mParentFound",
+          "Offset": 98
+        },
+        {
+          "Name": "mUpdateAnchors",
+          "Offset": 99
+        },
+        {
+          "Name": "mUpdateFrame",
+          "Offset": 100
+        },
+        {
+          "Name": "mAnchorsCached",
+          "Offset": 104
+        },
+        {
+          "Name": "mRoot",
+          "Offset": 112
+        },
+        {
+          "Name": "mParent",
+          "Offset": 120
+        },
+        {
+          "Name": "mRootSet",
+          "Offset": 128
+        },
+        {
+          "Name": "mCam",
+          "Offset": 136
+        },
+        {
+          "Name": "finalAlpha",
+          "Offset": 144
+        },
+        {
+          "Name": "mSides",
+          "Offset": 0
+        }
+      ]
+    },
+    {
+      "Name": "UISprite",
+      "Namespace": "",
+      "InstanceSize": 504,
+      "Fields": [
+        {
+          "Name": "mAtlas",
+          "Offset": 464
+        },
+        {
+          "Name": "mSpriteName",
+          "Offset": 472
+        },
+        {
+          "Name": "mFillCenter",
+          "Offset": 480
+        },
+        {
+          "Name": "mSprite",
+          "Offset": 488
+        },
+        {
+          "Name": "mSpriteSet",
+          "Offset": 496
+        }
+      ]
+    },
+    {
+      "Name": "UIBasicSprite",
+      "Namespace": "",
+      "InstanceSize": 464,
+      "Fields": [
+        {
+          "Name": "mType",
+          "Offset": 392
+        },
+        {
+          "Name": "mFillDirection",
+          "Offset": 396
+        },
+        {
+          "Name": "mFillAmount",
+          "Offset": 400
+        },
+        {
+          "Name": "mInvert",
+          "Offset": 404
+        },
+        {
+          "Name": "mFlip",
+          "Offset": 408
+        },
+        {
+          "Name": "mInnerUV",
+          "Offset": 412
+        },
+        {
+          "Name": "mOuterUV",
+          "Offset": 428
+        },
+        {
+          "Name": "centerType",
+          "Offset": 444
+        },
+        {
+          "Name": "leftType",
+          "Offset": 448
+        },
+        {
+          "Name": "rightType",
+          "Offset": 452
+        },
+        {
+          "Name": "bottomType",
+          "Offset": 456
+        },
+        {
+          "Name": "topType",
+          "Offset": 460
+        },
+        {
+          "Name": "mTempPos",
+          "Offset": 0
+        },
+        {
+          "Name": "mTempUVs",
+          "Offset": 8
+        }
+      ]
+    },
+    {
+      "Name": "DrumRollLabel",
+      "Namespace": "",
+      "InstanceSize": 72,
+      "Fields": [
+        {
+          "Name": "label",
+          "Offset": 32
+        },
+        {
+          "Name": "diglabel",
+          "Offset": 40
+        },
+        {
+          "Name": "changetime",
+          "Offset": 48
+        },
+        {
+          "Name": "callComplete",
+          "Offset": 56
+        },
+        {
+          "Name": "nowvalue",
+          "Offset": 64
+        },
+        {
+          "Name": "nextvalue",
+          "Offset": 68
+        }
+      ]
+    },
+    {
+      "Name": "BattleWindowComponent",
+      "Namespace": "",
+      "InstanceSize": 80,
+      "Fields": [
+        {
+          "Name": "_closeBtnObject",
+          "Offset": 32
+        },
+        {
+          "Name": "call_openComp",
+          "Offset": 40
+        },
+        {
+          "Name": "call_closeComp",
+          "Offset": 48
+        },
+        {
+          "Name": "type",
+          "Offset": 56
+        },
+        {
+          "Name": "tmp_pos",
+          "Offset": 60
+        },
+        {
+          "Name": "movetime",
+          "Offset": 72
+        },
+        {
+          "Name": "state",
+          "Offset": 76
+        }
+      ]
+    },
+    {
+      "Name": "BattleSelectServantWindow",
+      "Namespace": "",
+      "InstanceSize": 208,
+      "Fields": [
+        {
+          "Name": "selectCallBack",
+          "Offset": 88
+        },
+        {
+          "Name": "title_label",
+          "Offset": 96
+        },
+        {
+          "Name": "parentPanel",
+          "Offset": 104
+        },
+        {
+          "Name": "svtRoot",
+          "Offset": 112
+        },
+        {
+          "Name": "servantTop",
+          "Offset": 120
+        },
+        {
+          "Name": "useClose",
+          "Offset": 128
+        },
+        {
+          "Name": "isSelected",
+          "Offset": 129
+        },
+        {
+          "Name": "cnancelButton",
+          "Offset": 136
+        },
+        {
+          "Name": "notTargetLabelList",
+          "Offset": 144
+        },
+        {
+          "Name": "commandSpellAddFunctionLabels",
+          "Offset": 152
+        },
+        {
+          "Name": "classBoardWindowButton",
+          "Offset": 160
+        },
+        {
+          "Name": "branchSkillLabelComponents",
+          "Offset": 168
+        },
+        {
+          "Name": "svtList",
+          "Offset": 176
+        },
+        {
+          "Name": "battleData",
+          "Offset": 184
+        },
+        {
+          "Name": "isOpenClassBoardEffectListDialog",
+          "Offset": 192
+        },
+        {
+          "Name": "classBoardWindowMask",
+          "Offset": 200
+        }
+      ]
+    },
+    {
+      "Name": "BattleWindowOuterClickManagerComponent",
+      "Namespace": "",
+      "InstanceSize": 88,
+      "Fields": [
+        {
+          "Name": "outerPanel",
+          "Offset": 80
+        }
+      ]
+    },
+    {
+      "Name": "UILabel",
+      "Namespace": "",
+      "InstanceSize": 680,
+      "Fields": [
+        {
+          "Name": "keepCrispWhenShrunk",
+          "Offset": 392
+        },
+        {
+          "Name": "mTrueTypeFont",
+          "Offset": 400
+        },
+        {
+          "Name": "mFont",
+          "Offset": 408
+        },
+        {
+          "Name": "mText",
+          "Offset": 416
+        },
+        {
+          "Name": "mFontSize",
+          "Offset": 424
+        },
+        {
+          "Name": "mFontStyle",
+          "Offset": 428
+        },
+        {
+          "Name": "mAlignment",
+          "Offset": 432
+        },
+        {
+          "Name": "mEncoding",
+          "Offset": 436
+        },
+        {
+          "Name": "mMaxLineCount",
+          "Offset": 440
+        },
+        {
+          "Name": "mEffectStyle",
+          "Offset": 444
+        },
+        {
+          "Name": "mEffectColor",
+          "Offset": 448
+        },
+        {
+          "Name": "mSymbols",
+          "Offset": 464
+        },
+        {
+          "Name": "mEffectDistance",
+          "Offset": 468
+        },
+        {
+          "Name": "mOverflow",
+          "Offset": 476
+        },
+        {
+          "Name": "mMaterial",
+          "Offset": 480
+        },
+        {
+          "Name": "mApplyGradient",
+          "Offset": 488
+        },
+        {
+          "Name": "mGradientTop",
+          "Offset": 492
+        },
+        {
+          "Name": "mGradientBottom",
+          "Offset": 508
+        },
+        {
+          "Name": "mSpacingX",
+          "Offset": 524
+        },
+        {
+          "Name": "mSpacingY",
+          "Offset": 528
+        },
+        {
+          "Name": "mUseFloatSpacing",
+          "Offset": 532
+        },
+        {
+          "Name": "mFloatSpacingX",
+          "Offset": 536
+        },
+        {
+          "Name": "mFloatSpacingY",
+          "Offset": 540
+        },
+        {
+          "Name": "mShrinkToFit",
+          "Offset": 544
+        },
+        {
+          "Name": "mMaxLineWidth",
+          "Offset": 548
+        },
+        {
+          "Name": "mMaxLineHeight",
+          "Offset": 552
+        },
+        {
+          "Name": "mLineWidth",
+          "Offset": 556
+        },
+        {
+          "Name": "mMultiline",
+          "Offset": 560
+        },
+        {
+          "Name": "specificGradientTop",
+          "Offset": 564
+        },
+        {
+          "Name": "specificGradientBottom",
+          "Offset": 580
+        },
+        {
+          "Name": "specificOutline",
+          "Offset": 596
+        },
+        {
+          "Name": "localKey",
+          "Offset": 616
+        },
+        {
+          "Name": "mActiveTTF",
+          "Offset": 624
+        },
+        {
+          "Name": "mDensity",
+          "Offset": 632
+        },
+        {
+          "Name": "mShouldBeProcessed",
+          "Offset": 636
+        },
+        {
+          "Name": "mProcessedText",
+          "Offset": 640
+        },
+        {
+          "Name": "mPremultiply",
+          "Offset": 648
+        },
+        {
+          "Name": "mCalculatedSize",
+          "Offset": 652
+        },
+        {
+          "Name": "mScale",
+          "Offset": 660
+        },
+        {
+          "Name": "mPrintedSize",
+          "Offset": 664
+        },
+        {
+          "Name": "mLastWidth",
+          "Offset": 668
+        },
+        {
+          "Name": "mLastHeight",
+          "Offset": 672
+        },
+        {
+          "Name": "mList",
+          "Offset": 0
+        },
+        {
+          "Name": "mFontUsage",
+          "Offset": 8
+        },
+        {
+          "Name": "mTexRebuildAdded",
+          "Offset": 16
+        },
+        {
+          "Name": "mTempVerts",
+          "Offset": 24
+        },
+        {
+          "Name": "mTempIndices",
+          "Offset": 32
+        },
+        {
+          "Name": "defaultFont",
+          "Offset": 40
+        }
+      ]
+    },
+    {
+      "Name": "BattleCommandComponent",
+      "Namespace": "",
+      "InstanceSize": 640,
+      "Fields": [
+        {
+          "Name": "CRITICAL_STAR_MAX",
+          "Offset": 0
+        },
+        {
+          "Name": "objectRoot",
+          "Offset": 32
+        },
+        {
+          "Name": "bg",
+          "Offset": 40
+        },
+        {
+          "Name": "icon",
+          "Offset": 48
+        },
+        {
+          "Name": "text",
+          "Offset": 56
+        },
+        {
+          "Name": "facetex",
+          "Offset": 64
+        },
+        {
+          "Name": "nobletex",
+          "Offset": 72
+        },
+        {
+          "Name": "friendIcon",
+          "Offset": 80
+        },
+        {
+          "Name": "sealedSprite",
+          "Offset": 88
+        },
+        {
+          "Name": "unusableNpSprite",
+          "Offset": 96
+        },
+        {
+          "Name": "donotactSprite",
+          "Offset": 104
+        },
+        {
+          "Name": "donotStun2Sprite",
+          "Offset": 112
+        },
+        {
+          "Name": "dontuseSprite",
+          "Offset": 120
+        },
+        {
+          "Name": "donotsleepSprite",
+          "Offset": 128
+        },
+        {
+          "Name": "donotPermanentSleep",
+          "Offset": 136
+        },
+        {
+          "Name": "unusableShortageStarSprite",
+          "Offset": 144
+        },
+        {
+          "Name": "treasureDeviceErrorSprite",
+          "Offset": 152
+        },
+        {
+          "Name": "displayRemainingTurn",
+          "Offset": 160
+        },
+        {
+          "Name": "donotActTypeSprite",
+          "Offset": 168
+        },
+        {
+          "Name": "donotActWithTypeSp",
+          "Offset": 176
+        },
+        {
+          "Name": "donotActCardSprite",
+          "Offset": 184
+        },
+        {
+          "Name": "criticallabel",
+          "Offset": 192
+        },
+        {
+          "Name": "criticalPercentLabel",
+          "Offset": 200
+        },
+        {
+          "Name": "criticalObject",
+          "Offset": 208
+        },
+        {
+          "Name": "tr_criticaleffect",
+          "Offset": 216
+        },
+        {
+          "Name": "effect_addcritical",
+          "Offset": 224
+        },
+        {
+          "Name": "effect_cricomplete",
+          "Offset": 232
+        },
+        {
+          "Name": "effect_fullcricomplete",
+          "Offset": 240
+        },
+        {
+          "Name": "buffRoot",
+          "Offset": 248
+        },
+        {
+          "Name": "buffIconList",
+          "Offset": 256
+        },
+        {
+          "Name": "sealStatus",
+          "Offset": 264
+        },
+        {
+          "Name": "isCodeTextureView",
+          "Offset": 272
+        },
+        {
+          "Name": "isInBattle",
+          "Offset": 273
+        },
+        {
+          "Name": "codeObject",
+          "Offset": 280
+        },
+        {
+          "Name": "codeTexture",
+          "Offset": 288
+        },
+        {
+          "Name": "codeSprite",
+          "Offset": 296
+        },
+        {
+          "Name": "chargeTurnLabel",
+          "Offset": 304
+        },
+        {
+          "Name": "remainingTurnLabel",
+          "Offset": 312
+        },
+        {
+          "Name": "assistSprite",
+          "Offset": 320
+        },
+        {
+          "Name": "assistChargeTurnLabel",
+          "Offset": 328
+        },
+        {
+          "Name": "assistRemainingTurnLabel",
+          "Offset": 336
+        },
+        {
+          "Name": "stateArrowPoints",
+          "Offset": 344
+        },
+        {
+          "Name": "stateCodePoints",
+          "Offset": 352
+        },
+        {
+          "Name": "iconChangeTypeByTransform",
+          "Offset": 360
+        },
+        {
+          "Name": "nomalwidget",
+          "Offset": 368
+        },
+        {
+          "Name": "perf",
+          "Offset": 376
+        },
+        {
+          "Name": "data",
+          "Offset": 384
+        },
+        {
+          "Name": "svtData",
+          "Offset": 392
+        },
+        {
+          "Name": "target",
+          "Offset": 400
+        },
+        {
+          "Name": "index",
+          "Offset": 408
+        },
+        {
+          "Name": "selectflg",
+          "Offset": 412
+        },
+        {
+          "Name": "effectobj",
+          "Offset": 416
+        },
+        {
+          "Name": "newMatriarl",
+          "Offset": 424
+        },
+        {
+          "Name": "addObjectList",
+          "Offset": 432
+        },
+        {
+          "Name": "qabTypes",
+          "Offset": 440
+        },
+        {
+          "Name": "noneTdQabTypes",
+          "Offset": 448
+        },
+        {
+          "Name": "tdTypes",
+          "Offset": 456
+        },
+        {
+          "Name": "otherTypes",
+          "Offset": 464
+        },
+        {
+          "Name": "SEALED_CARDTYPE_ICON_ARTS",
+          "Offset": 0
+        },
+        {
+          "Name": "SEALED_CARDTYPE_ICON_BUSTER",
+          "Offset": 8
+        },
+        {
+          "Name": "SEALED_CARDTYPE_ICON_QUICK",
+          "Offset": 16
+        },
+        {
+          "Name": "DONOT_ACT_ICON",
+          "Offset": 24
+        },
+        {
+          "Name": "STUN2_ICON",
+          "Offset": 32
+        },
+        {
+          "Name": "effectdepth",
+          "Offset": 0
+        },
+        {
+          "Name": "basedepth",
+          "Offset": 472
+        },
+        {
+          "Name": "svtId_label",
+          "Offset": 480
+        },
+        {
+          "Name": "spawner",
+          "Offset": 488
+        },
+        {
+          "Name": "nobleGaugeEffect",
+          "Offset": 496
+        },
+        {
+          "Name": "defaultTdTypeImageAtlas",
+          "Offset": 504
+        },
+        {
+          "Name": "LockInfo",
+          "Offset": 512
+        },
+        {
+          "Name": "powerUpCardValue",
+          "Offset": 520
+        },
+        {
+          "Name": "powerUpCardIcon",
+          "Offset": 528
+        },
+        {
+          "Name": "nowTreasureDeviceTypeImage",
+          "Offset": 536
+        },
+        {
+          "Name": "restTreasureDeviceChangeTurnLabel",
+          "Offset": 544
+        },
+        {
+          "Name": "specialCardBuffIcon",
+          "Offset": 552
+        },
+        {
+          "Name": "specialCardBuffTurn",
+          "Offset": 560
+        },
+        {
+          "Name": "commandAtlas",
+          "Offset": 568
+        },
+        {
+          "Name": "specialCardBuffList",
+          "Offset": 576
+        },
+        {
+          "Name": "cardBuffListIndex",
+          "Offset": 584
+        },
+        {
+          "Name": "isCardBuffAlphaAnim",
+          "Offset": 588
+        },
+        {
+          "Name": "cardBuffAlphaFor",
+          "Offset": 592
+        },
+        {
+          "Name": "cardBuffAlphaAnimTime",
+          "Offset": 596
+        },
+        {
+          "Name": "CARD_BUFF_ICON_ALPHA_ANIM_RATE",
+          "Offset": 0
+        },
+        {
+          "Name": "CARD_BUFF_ICON_ALPHA_ANIM_INTERVAL",
+          "Offset": 0
+        },
+        {
+          "Name": "isChangedBuffIcon",
+          "Offset": 600
+        },
+        {
+          "Name": "isSettedTreasureDeviceErrorAnim",
+          "Offset": 601
+        },
+        {
+          "Name": "cardEffectDict",
+          "Offset": 608
+        },
+        {
+          "Name": "boostedCriticalRate",
+          "Offset": 616
+        },
+        {
+          "Name": "CriticalLabelGradientTopOnDefault",
+          "Offset": 40
+        },
+        {
+          "Name": "CriticalLabelGradientBottomOnDefault",
+          "Offset": 56
+        },
+        {
+          "Name": "CriticalNumberLabelGradientTopOnBoosted",
+          "Offset": 72
+        },
+        {
+          "Name": "CriticalNumberLabelGradientBottomOnBoosted",
+          "Offset": 88
+        },
+        {
+          "Name": "CriticalPercentLabelGradientTopOnBoosted",
+          "Offset": 104
+        },
+        {
+          "Name": "CriticalPercentLabelGradientBottomOnBoosted",
+          "Offset": 120
+        },
+        {
+          "Name": "isCountUp",
+          "Offset": 620
+        },
+        {
+          "Name": "countUpFinishEffect",
+          "Offset": 624
+        },
+        {
+          "Name": "tdErrorAfterAction",
+          "Offset": 632
+        },
+        {
+          "Name": "voiceIdPrefix",
+          "Offset": 136
+        },
+        {
+          "Name": "seIdPrefix",
+          "Offset": 144
+        }
+      ]
+    },
+    {
+      "Name": "BattleResultBondsComponent",
+      "Namespace": "",
+      "InstanceSize": 328,
+      "Fields": [
+        {
+          "Name": "SVT_GAP_5",
+          "Offset": 0
+        },
+        {
+          "Name": "SVT_GAP_6",
+          "Offset": 4
+        },
+        {
+          "Name": "CONF_LABEL_MAX_WIDTH",
+          "Offset": 8
+        },
+        {
+          "Name": "CONF_SERVANT_COIN_PLUS_HEIGHT",
+          "Offset": 12
+        },
+        {
+          "Name": "GET_NEW_SVT_KEY",
+          "Offset": 16
+        },
+        {
+          "Name": "GET_EXIST_SVT_KEY",
+          "Offset": 24
+        },
+        {
+          "Name": "parentComp",
+          "Offset": 32
+        },
+        {
+          "Name": "myFsm",
+          "Offset": 40
+        },
+        {
+          "Name": "window",
+          "Offset": 48
+        },
+        {
+          "Name": "collects",
+          "Offset": 56
+        },
+        {
+          "Name": "oldCollections",
+          "Offset": 64
+        },
+        {
+          "Name": "rewardInfos",
+          "Offset": 72
+        },
+        {
+          "Name": "upRoot",
+          "Offset": 80
+        },
+        {
+          "Name": "levelUpSimpleAnim",
+          "Offset": 88
+        },
+        {
+          "Name": "levelUpAnim",
+          "Offset": 96
+        },
+        {
+          "Name": "figureRoot",
+          "Offset": 104
+        },
+        {
+          "Name": "getJoinSvtList",
+          "Offset": 112
+        },
+        {
+          "Name": "figureMoveRoot",
+          "Offset": 120
+        },
+        {
+          "Name": "confwindow",
+          "Offset": 128
+        },
+        {
+          "Name": "lvComp",
+          "Offset": 136
+        },
+        {
+          "Name": "confSprite",
+          "Offset": 144
+        },
+        {
+          "Name": "confRoot",
+          "Offset": 152
+        },
+        {
+          "Name": "conflist",
+          "Offset": 160
+        },
+        {
+          "Name": "confPrefab",
+          "Offset": 168
+        },
+        {
+          "Name": "rankupConfLabel",
+          "Offset": 176
+        },
+        {
+          "Name": "bgFrame",
+          "Offset": 184
+        },
+        {
+          "Name": "buddyPointInfoWindowHeight",
+          "Offset": 192
+        },
+        {
+          "Name": "multiDeckWindow",
+          "Offset": 200
+        },
+        {
+          "Name": "multiBondsPrefab",
+          "Offset": 208
+        },
+        {
+          "Name": "multiBondsRoot",
+          "Offset": 216
+        },
+        {
+          "Name": "openBoundsFlg",
+          "Offset": 224
+        },
+        {
+          "Name": "updateFlg",
+          "Offset": 225
+        },
+        {
+          "Name": "MeterSePlayer",
+          "Offset": 232
+        },
+        {
+          "Name": "resultAssetData",
+          "Offset": 240
+        },
+        {
+          "Name": "effectUIList",
+          "Offset": 248
+        },
+        {
+          "Name": "showList",
+          "Offset": 256
+        },
+        {
+          "Name": "showIndex",
+          "Offset": 264
+        },
+        {
+          "Name": "tempSaveTimeScale",
+          "Offset": 268
+        },
+        {
+          "Name": "bondsCountUp",
+          "Offset": 272
+        },
+        {
+          "Name": "baseFriendshipExp",
+          "Offset": 276
+        },
+        {
+          "Name": "isWarboard",
+          "Offset": 280
+        },
+        {
+          "Name": "isMultiDeck",
+          "Offset": 281
+        },
+        {
+          "Name": "bondsList",
+          "Offset": 288
+        },
+        {
+          "Name": "bondsIconArray",
+          "Offset": 296
+        },
+        {
+          "Name": "colIndex",
+          "Offset": 304
+        },
+        {
+          "Name": "bondsFigure",
+          "Offset": 312
+        },
+        {
+          "Name": "openCollect",
+          "Offset": 320
+        }
+      ]
+    },
+    {
+      "Name": "BattleCommandSealStatus",
+      "Namespace": "",
+      "InstanceSize": 56,
+      "Fields": [
+        {
+          "Name": "<SleepBuff>k__BackingField",
+          "Offset": 16
+        },
+        {
+          "Name": "statusList",
+          "Offset": 24
+        },
+        {
+          "Name": "battleCommandData",
+          "Offset": 32
+        },
+        {
+          "Name": "svtData",
+          "Offset": 40
+        },
+        {
+          "Name": "data",
+          "Offset": 48
+        }
+      ]
+    },
+    {
+      "Name": "BattlePerformanceStatus",
+      "Namespace": "",
+      "InstanceSize": 272,
+      "Fields": [
+        {
+          "Name": "fsm",
+          "Offset": 32
+        },
+        {
+          "Name": "perf",
+          "Offset": 40
+        },
+        {
+          "Name": "data",
+          "Offset": 48
+        },
+        {
+          "Name": "logic",
+          "Offset": 56
+        },
+        {
+          "Name": "playerPerf",
+          "Offset": 64
+        },
+        {
+          "Name": "masterPerf",
+          "Offset": 72
+        },
+        {
+          "Name": "enemyPref",
+          "Offset": 80
+        },
+        {
+          "Name": "enemyMasterPerf",
+          "Offset": 88
+        },
+        {
+          "Name": "buffConfWindow",
+          "Offset": 96
+        },
+        {
+          "Name": "effect_takecri",
+          "Offset": 104
+        },
+        {
+          "Name": "criticalpointTr",
+          "Offset": 112
+        },
+        {
+          "Name": "criticalpointlabel",
+          "Offset": 120
+        },
+        {
+          "Name": "dropItemTr",
+          "Offset": 128
+        },
+        {
+          "Name": "totalCriticalpointlabel",
+          "Offset": 136
+        },
+        {
+          "Name": "totalCriticalStarObj",
+          "Offset": 144
+        },
+        {
+          "Name": "lastTotalCriticalPoint",
+          "Offset": 152
+        },
+        {
+          "Name": "InfoComp",
+          "Offset": 160
+        },
+        {
+          "Name": "selectSvtWindow",
+          "Offset": 168
+        },
+        {
+          "Name": "selectMainSubSvtWindow",
+          "Offset": 176
+        },
+        {
+          "Name": "playerAttackPreselectTargetWindow",
+          "Offset": 184
+        },
+        {
+          "Name": "selectCommandWindowArray",
+          "Offset": 192
+        },
+        {
+          "Name": "tapObject",
+          "Offset": 200
+        },
+        {
+          "Name": "skillSelectAddFuncConfWindow",
+          "Offset": 208
+        },
+        {
+          "Name": "skillSelectAddFuncParent",
+          "Offset": 216
+        },
+        {
+          "Name": "effect_increaseGorgeousStar",
+          "Offset": 224
+        },
+        {
+          "Name": "effect_reduceGorgeousStar",
+          "Offset": 232
+        },
+        {
+          "Name": "tempBurst",
+          "Offset": 240
+        },
+        {
+          "Name": "gorgeousStarEffectTime",
+          "Offset": 248
+        },
+        {
+          "Name": "switchPartyConfirmWindow",
+          "Offset": 256
+        },
+        {
+          "Name": "SwitchPartyConfirmWindowAssetPath",
+          "Offset": 0
+        },
+        {
+          "Name": "PlayerAttackPreselectTargetWindowResourcePath",
+          "Offset": 0
+        },
+        {
+          "Name": "tapEvent",
+          "Offset": 264
+        }
+      ]
+    },
+    {
+      "Name": "BattlePerformance",
+      "Namespace": "",
+      "InstanceSize": 1336,
+      "Fields": [
+        {
+          "Name": "SUB_LAYER_NUM",
+          "Offset": 0
+        },
+        {
+          "Name": "FRONT2D_UI_LAYER_NUM",
+          "Offset": 0
+        },
+        {
+          "Name": "SHOW_ACTIVATESIDEEFFECT_INTERVAL",
+          "Offset": 0
+        },
+        {
+          "Name": "AFTER_BACK_STEP_INTERVAL",
+          "Offset": 4
+        },
+        {
+          "Name": "CONVERTBUFF_POPUP_OFFSET",
+          "Offset": 8
+        },
+        {
+          "Name": "SpecifiedDeviceNotchOffset",
+          "Offset": 0
+        },
+        {
+          "Name": "ADJUST_POS_BY_RESET_DAMAGE_DISPLAY",
+          "Offset": 20
+        },
+        {
+          "Name": "ADJUST_POS_BY_RESET_CRITICAL_DAMAGE_DISPLAY",
+          "Offset": 32
+        },
+        {
+          "Name": "fsm",
+          "Offset": 32
+        },
+        {
+          "Name": "data",
+          "Offset": 40
+        },
+        {
+          "Name": "logic",
+          "Offset": 48
+        },
+        {
+          "Name": "perf",
+          "Offset": 56
+        },
+        {
+          "Name": "cameraObject",
+          "Offset": 64
+        },
+        {
+          "Name": "camerafsm",
+          "Offset": 72
+        },
+        {
+          "Name": "<CommonMotionPrefab>k__BackingField",
+          "Offset": 80
+        },
+        {
+          "Name": "<CommonPigMotionPrefab>k__BackingField",
+          "Offset": 88
+        },
+        {
+          "Name": "effectcontrol",
+          "Offset": 96
+        },
+        {
+          "Name": "hitstopcontrol",
+          "Offset": 104
+        },
+        {
+          "Name": "<PopupController>k__BackingField",
+          "Offset": 112
+        },
+        {
+          "Name": "multiMessageDisplay",
+          "Offset": 120
+        },
+        {
+          "Name": "panelList",
+          "Offset": 128
+        },
+        {
+          "Name": "FadeTargetPanelIndexes",
+          "Offset": 136
+        },
+        {
+          "Name": "hitJudgment",
+          "Offset": 144
+        },
+        {
+          "Name": "actorcamera",
+          "Offset": 152
+        },
+        {
+          "Name": "itemintoTr",
+          "Offset": 160
+        },
+        {
+          "Name": "middleCamera",
+          "Offset": 168
+        },
+        {
+          "Name": "uicamera",
+          "Offset": 176
+        },
+        {
+          "Name": "uibackeffectCamera",
+          "Offset": 184
+        },
+        {
+          "Name": "uiFrontCamera",
+          "Offset": 192
+        },
+        {
+          "Name": "uiFrontEffectCamera",
+          "Offset": 200
+        },
+        {
+          "Name": "uirootTr",
+          "Offset": 208
+        },
+        {
+          "Name": "fadeoverTr",
+          "Offset": 216
+        },
+        {
+          "Name": "popupTr",
+          "Offset": 224
+        },
+        {
+          "Name": "popupUiFrontTr",
+          "Offset": 232
+        },
+        {
+          "Name": "turnEffectRoot",
+          "Offset": 240
+        },
+        {
+          "Name": "tutorialDialogMask",
+          "Offset": 248
+        },
+        {
+          "Name": "bgPerf",
+          "Offset": 256
+        },
+        {
+          "Name": "attackButton",
+          "Offset": 264
+        },
+        {
+          "Name": "commandPerf",
+          "Offset": 272
+        },
+        {
+          "Name": "afterSkillRedrawCommandCard",
+          "Offset": 280
+        },
+        {
+          "Name": "statusPerf",
+          "Offset": 288
+        },
+        {
+          "Name": "infoComp",
+          "Offset": 296
+        },
+        {
+          "Name": "masterRoot",
+          "Offset": 304
+        },
+        {
+          "Name": "gradeComponent",
+          "Offset": 312
+        },
+        {
+          "Name": "contPerf",
+          "Offset": 320
+        },
+        {
+          "Name": "actorprefab",
+          "Offset": 328
+        },
+        {
+          "Name": "root_field",
+          "Offset": 336
+        },
+        {
+          "Name": "root_drop",
+          "Offset": 344
+        },
+        {
+          "Name": "rootDropItem",
+          "Offset": 352
+        },
+        {
+          "Name": "gimmickRoot",
+          "Offset": 360
+        },
+        {
+          "Name": "p_actorlist",
+          "Offset": 368
+        },
+        {
+          "Name": "e_actorlist",
+          "Offset": 376
+        },
+        {
+          "Name": "aiNpcArray",
+          "Offset": 384
+        },
+        {
+          "Name": "distanceofactor",
+          "Offset": 392
+        },
+        {
+          "Name": "fieldmotion",
+          "Offset": 400
+        },
+        {
+          "Name": "actioncamera",
+          "Offset": 408
+        },
+        {
+          "Name": "fieldMotionCommon",
+          "Offset": 416
+        },
+        {
+          "Name": "fadeBlackObject",
+          "Offset": 424
+        },
+        {
+          "Name": "fadeObject",
+          "Offset": 432
+        },
+        {
+          "Name": "cutinTargetTr",
+          "Offset": 440
+        },
+        {
+          "Name": "cutinRootTr",
+          "Offset": 448
+        },
+        {
+          "Name": "cutIncamera",
+          "Offset": 456
+        },
+        {
+          "Name": "lastCutInPanelEvt",
+          "Offset": 464
+        },
+        {
+          "Name": "isNoblePhantasmWhiteInFlg",
+          "Offset": 472
+        },
+        {
+          "Name": "skillCutInObj",
+          "Offset": 480
+        },
+        {
+          "Name": "skillCutInVoiceLoadingList",
+          "Offset": 488
+        },
+        {
+          "Name": "skillCutInStandFigureList",
+          "Offset": 496
+        },
+        {
+          "Name": "commandSpellEffectObj",
+          "Offset": 504
+        },
+        {
+          "Name": "fieldEffect",
+          "Offset": 512
+        },
+        {
+          "Name": "roleobject",
+          "Offset": 520
+        },
+        {
+          "Name": "queue_action",
+          "Offset": 528
+        },
+        {
+          "Name": "resultwindow",
+          "Offset": 536
+        },
+        {
+          "Name": "isReadyResultWindow",
+          "Offset": 544
+        },
+        {
+          "Name": "battleResultWindowTarget",
+          "Offset": 552
+        },
+        {
+          "Name": "battleResultWindowEndEvent",
+          "Offset": 560
+        },
+        {
+          "Name": "battleResultWindowResultJson",
+          "Offset": 568
+        },
+        {
+          "Name": "CameraFlip",
+          "Offset": 44
+        },
+        {
+          "Name": "PlaySeName",
+          "Offset": 576
+        },
+        {
+          "Name": "BgLoadCallback",
+          "Offset": 584
+        },
+        {
+          "Name": "isTargetChange",
+          "Offset": 592
+        },
+        {
+          "Name": "HIGH_PRIORITY_ADD_DEPTH",
+          "Offset": 0
+        },
+        {
+          "Name": "<WaitDispEffectCount>k__BackingField",
+          "Offset": 596
+        },
+        {
+          "Name": "PlayerServantView",
+          "Offset": 600
+        },
+        {
+          "Name": "isCriticalPerformance",
+          "Offset": 608
+        },
+        {
+          "Name": "<resultAssetData>k__BackingField",
+          "Offset": 616
+        },
+        {
+          "Name": "<gimmickAssetData>k__BackingField",
+          "Offset": 624
+        },
+        {
+          "Name": "<gimmickObj>k__BackingField",
+          "Offset": 632
+        },
+        {
+          "Name": "isBusyStartBattle",
+          "Offset": 640
+        },
+        {
+          "Name": "startBattlePath",
+          "Offset": 648
+        },
+        {
+          "Name": "startBattleAsset",
+          "Offset": 656
+        },
+        {
+          "Name": "questStartEffectObj",
+          "Offset": 664
+        },
+        {
+          "Name": "<fmManager>k__BackingField",
+          "Offset": 672
+        },
+        {
+          "Name": "enemyMasterCutInVoiceStr",
+          "Offset": 680
+        },
+        {
+          "Name": "multiHitWaitingCount",
+          "Offset": 688
+        },
+        {
+          "Name": "<IsCalledByEnemyNameUI>k__BackingField",
+          "Offset": 692
+        },
+        {
+          "Name": "isResumeAndEnemyAllDeath",
+          "Offset": 693
+        },
+        {
+          "Name": "<assetStorageLoadWrapper>k__BackingField",
+          "Offset": 696
+        },
+        {
+          "Name": "<AssumedBattleAssetLoadManager>k__BackingField",
+          "Offset": 704
+        },
+        {
+          "Name": "startEffectMap",
+          "Offset": 712
+        },
+        {
+          "Name": "isAnyVoiceFinish",
+          "Offset": 45
+        },
+        {
+          "Name": "eventInfoPointGaugeControl",
+          "Offset": 720
+        },
+        {
+          "Name": "eventInfoPointGaugeRoot",
+          "Offset": 728
+        },
+        {
+          "Name": "alphaMaskTextureManager",
+          "Offset": 736
+        },
+        {
+          "Name": "damageVoiceActorIdList",
+          "Offset": 744
+        },
+        {
+          "Name": "VOICE_RATE",
+          "Offset": 48
+        },
+        {
+          "Name": "moviePlayerDataList",
+          "Offset": 752
+        },
+        {
+          "Name": "movieNames",
+          "Offset": 760
+        },
+        {
+          "Name": "movieWaveCount",
+          "Offset": 768
+        },
+        {
+          "Name": "movieObject",
+          "Offset": 776
+        },
+        {
+          "Name": "isMovieCrossFadeExec",
+          "Offset": 784
+        },
+        {
+          "Name": "isMovieRebootSkip",
+          "Offset": 785
+        },
+        {
+          "Name": "VAR_NAME_SET_PLAYED_START_MOVIE_TACTICAL",
+          "Offset": 0
+        },
+        {
+          "Name": "isSetPlayedStartMovieTacticalPhase",
+          "Offset": 786
+        },
+        {
+          "Name": "isPlayedCutInBuff",
+          "Offset": 787
+        },
+        {
+          "Name": "isSkipStartSkill",
+          "Offset": 788
+        },
+        {
+          "Name": "checkStartSkillCoroutine",
+          "Offset": 792
+        },
+        {
+          "Name": "fadeInCoroutine",
+          "Offset": 800
+        },
+        {
+          "Name": "isColorMatrixVariantsWarmedUp",
+          "Offset": 52
+        },
+        {
+          "Name": "colorMatrixVariantCollectionPaths",
+          "Offset": 56
+        },
+        {
+          "Name": "skillCutinMessageObject",
+          "Offset": 808
+        },
+        {
+          "Name": "isEnableSkipSkillCutIn",
+          "Offset": 816
+        },
+        {
+          "Name": "defenceTarget",
+          "Offset": 824
+        },
+        {
+          "Name": "motionSkipManager",
+          "Offset": 832
+        },
+        {
+          "Name": "screenEffect",
+          "Offset": 840
+        },
+        {
+          "Name": "screenEffectMaskTexture",
+          "Offset": 848
+        },
+        {
+          "Name": "uiEffectGameObject",
+          "Offset": 856
+        },
+        {
+          "Name": "dicPopupOffset",
+          "Offset": 864
+        },
+        {
+          "Name": "enemyCountChangeEffect",
+          "Offset": 872
+        },
+        {
+          "Name": "enemyCountChangeEffectName",
+          "Offset": 880
+        },
+        {
+          "Name": "DROP_RARITY_BORDER_OF_SHOW_SPRITE",
+          "Offset": 0
+        },
+        {
+          "Name": "DROP_ITEM_MOVE_TIME_MIN",
+          "Offset": 0
+        },
+        {
+          "Name": "DROP_ITEM_MOVE_TIME_MAX",
+          "Offset": 0
+        },
+        {
+          "Name": "BATTLE_SKILL_DROP_PREWAIT_SEC",
+          "Offset": 0
+        },
+        {
+          "Name": "enemyTargetButtons",
+          "Offset": 888
+        },
+        {
+          "Name": "motionProcessDict",
+          "Offset": 896
+        },
+        {
+          "Name": "extraBattleUiAnimationCoroutine",
+          "Offset": 904
+        },
+        {
+          "Name": "waitDropTime",
+          "Offset": 912
+        },
+        {
+          "Name": "cachedDropAddMaster",
+          "Offset": 920
+        },
+        {
+          "Name": "cachedParticleSystemList",
+          "Offset": 928
+        },
+        {
+          "Name": "oncePlayDropItemEffectSe",
+          "Offset": 936
+        },
+        {
+          "Name": "<OverwriteAddUniqueCameraTuple>k__BackingField",
+          "Offset": 944
+        },
+        {
+          "Name": "cacheCameraResetMotionNames",
+          "Offset": 960
+        },
+        {
+          "Name": "EVENT_INFO_POINT_GAUGE_SUBMARGIN_X_BATTLE",
+          "Offset": 64
+        },
+        {
+          "Name": "isBusyClearBattle",
+          "Offset": 968
+        },
+        {
+          "Name": "clearBattlePath",
+          "Offset": 976
+        },
+        {
+          "Name": "clearBattleAsset",
+          "Offset": 984
+        },
+        {
+          "Name": "clearBattleAssetName",
+          "Offset": 992
+        },
+        {
+          "Name": "isBusyLimitTurn",
+          "Offset": 1000
+        },
+        {
+          "Name": "objLimitTurnEffect",
+          "Offset": 1008
+        },
+        {
+          "Name": "limitTurnBasePath",
+          "Offset": 72
+        },
+        {
+          "Name": "limitTurnPath",
+          "Offset": 1016
+        },
+        {
+          "Name": "limitTurnAsset",
+          "Offset": 1024
+        },
+        {
+          "Name": "raidfileName",
+          "Offset": 1032
+        },
+        {
+          "Name": "turnSituationAssetName",
+          "Offset": 1040
+        },
+        {
+          "Name": "isBusyLoadEnemyActor",
+          "Offset": 1048
+        },
+        {
+          "Name": "isBusyLoadNStage",
+          "Offset": 1049
+        },
+        {
+          "Name": "isLoadingSubBgm",
+          "Offset": 1050
+        },
+        {
+          "Name": "isChangeLoadBg",
+          "Offset": 1051
+        },
+        {
+          "Name": "DefaultFov",
+          "Offset": 80
+        },
+        {
+          "Name": "currentFov",
+          "Offset": 1052
+        },
+        {
+          "Name": "FovTable",
+          "Offset": 1056
+        },
+        {
+          "Name": "positionMode",
+          "Offset": 1064
+        },
+        {
+          "Name": "waitMovieEnd",
+          "Offset": 1068
+        },
+        {
+          "Name": "winAfterMovie",
+          "Offset": 1069
+        },
+        {
+          "Name": "playingMoviePlayer",
+          "Offset": 1072
+        },
+        {
+          "Name": "<IsPlayingMovie>k__BackingField",
+          "Offset": 1080
+        },
+        {
+          "Name": "istactical",
+          "Offset": 1081
+        },
+        {
+          "Name": "StandFigures",
+          "Offset": 1088
+        },
+        {
+          "Name": "nowAction",
+          "Offset": 1096
+        },
+        {
+          "Name": "wkRandomIndex",
+          "Offset": 1104
+        },
+        {
+          "Name": "wkRandomVector",
+          "Offset": 1112
+        },
+        {
+          "Name": "CommonSkillMotionList",
+          "Offset": 1120
+        },
+        {
+          "Name": "criticalAdjustment",
+          "Offset": 1128
+        },
+        {
+          "Name": "classAdjustment",
+          "Offset": 1140
+        },
+        {
+          "Name": "adjustments",
+          "Offset": 1152
+        },
+        {
+          "Name": "popitemlist",
+          "Offset": 1160
+        },
+        {
+          "Name": "battleSkillDropInfoList",
+          "Offset": 1168
+        },
+        {
+          "Name": "saveList",
+          "Offset": 1176
+        },
+        {
+          "Name": "savePosList",
+          "Offset": 1184
+        },
+        {
+          "Name": "isLoadingVoices",
+          "Offset": 1192
+        },
+        {
+          "Name": "isLoadingFigurePrefabs",
+          "Offset": 1193
+        },
+        {
+          "Name": "isSkipStartQuest",
+          "Offset": 1194
+        },
+        {
+          "Name": "checkCoroutine",
+          "Offset": 1200
+        },
+        {
+          "Name": "currentFadeAnimName",
+          "Offset": 1208
+        },
+        {
+          "Name": "clearObj",
+          "Offset": 1216
+        },
+        {
+          "Name": "_never",
+          "Offset": 84
+        },
+        {
+          "Name": "uieffectList",
+          "Offset": 1224
+        },
+        {
+          "Name": "commandSealbuffIconIdArray",
+          "Offset": 1232
+        },
+        {
+          "Name": "bgCamera",
+          "Offset": 1240
+        },
+        {
+          "Name": "chrCamera",
+          "Offset": 1248
+        },
+        {
+          "Name": "subEffectCamera",
+          "Offset": 1256
+        },
+        {
+          "Name": "grayEffect",
+          "Offset": 1264
+        },
+        {
+          "Name": "NPGrayEffect",
+          "Offset": 1272
+        },
+        {
+          "Name": "front3DUIRenderTexture",
+          "Offset": 1280
+        },
+        {
+          "Name": "front3DUIRenderTarget",
+          "Offset": 1288
+        },
+        {
+          "Name": "front3DUIRenderPanel",
+          "Offset": 1296
+        },
+        {
+          "Name": "BattleMovie",
+          "Offset": 1304
+        },
+        {
+          "Name": "moviePlayers",
+          "Offset": 1312
+        },
+        {
+          "Name": "<UsePlayMakerShakeParam>k__BackingField",
+          "Offset": 1320
+        },
+        {
+          "Name": "<CurrentShakeWidth>k__BackingField",
+          "Offset": 1324
+        }
+      ]
+    },
+    {
+      "Name": "BattlePerformancePlayer",
+      "Namespace": "",
+      "InstanceSize": 176,
+      "Fields": [
+        {
+          "Name": "myfsm",
+          "Offset": 32
+        },
+        {
+          "Name": "otherFsm",
+          "Offset": 40
+        },
+        {
+          "Name": "perf",
+          "Offset": 48
+        },
+        {
+          "Name": "data",
+          "Offset": 56
+        },
+        {
+          "Name": "logic",
+          "Offset": 64
+        },
+        {
+          "Name": "list_param",
+          "Offset": 72
+        },
+        {
+          "Name": "list_ID",
+          "Offset": 80
+        },
+        {
+          "Name": "confwindowComp",
+          "Offset": 88
+        },
+        {
+          "Name": "skillConfWindow",
+          "Offset": 96
+        },
+        {
+          "Name": "list_pos",
+          "Offset": 104
+        },
+        {
+          "Name": "conf_pos",
+          "Offset": 112
+        },
+        {
+          "Name": "isLongTap",
+          "Offset": 124
+        },
+        {
+          "Name": "isPlayCommandSpellEffectStartAnim",
+          "Offset": 125
+        },
+        {
+          "Name": "tmp_uniqueId",
+          "Offset": 128
+        },
+        {
+          "Name": "tmp_useSkill",
+          "Offset": 136
+        },
+        {
+          "Name": "useSkillObject",
+          "Offset": 144
+        },
+        {
+          "Name": "actSkillObject",
+          "Offset": 152
+        },
+        {
+          "Name": "selectSvtWindow",
+          "Offset": 160
+        },
+        {
+          "Name": "selectCommandTypeWindow",
+          "Offset": 168
+        }
+      ]
+    },
+    {
+      "Name": "BattlePerformanceCommandCard",
+      "Namespace": "",
+      "InstanceSize": 736,
+      "Fields": [
+        {
+          "Name": "COMMAND_STAMP_POS_X",
+          "Offset": 32
+        },
+        {
+          "Name": "COMMAND_STAMP_POS_Y",
+          "Offset": 40
+        },
+        {
+          "Name": "COMMAND_STAMP_POS_Z",
+          "Offset": 44
+        },
+        {
+          "Name": "FsAddPosYAgainstCommandCardGroup",
+          "Offset": 0
+        },
+        {
+          "Name": "CARD_ROOT_BASE_X",
+          "Offset": 48
+        },
+        {
+          "Name": "CARD_ROOT_BASE_Y",
+          "Offset": 52
+        },
+        {
+          "Name": "commandfsm",
+          "Offset": 56
+        },
+        {
+          "Name": "commandprefab",
+          "Offset": 64
+        },
+        {
+          "Name": "selectCommandPrefab",
+          "Offset": 72
+        },
+        {
+          "Name": "commandrootTransform",
+          "Offset": 80
+        },
+        {
+          "Name": "selectinfo_sprite",
+          "Offset": 88
+        },
+        {
+          "Name": "firstbonus_q",
+          "Offset": 96
+        },
+        {
+          "Name": "firstbonus_a",
+          "Offset": 104
+        },
+        {
+          "Name": "firstbonus_b",
+          "Offset": 112
+        },
+        {
+          "Name": "firstaura_q",
+          "Offset": 120
+        },
+        {
+          "Name": "firstaura_a",
+          "Offset": 128
+        },
+        {
+          "Name": "firstaura_b",
+          "Offset": 136
+        },
+        {
+          "Name": "p_commandlist",
+          "Offset": 144
+        },
+        {
+          "Name": "cardRoot",
+          "Offset": 152
+        },
+        {
+          "Name": "cardTr",
+          "Offset": 160
+        },
+        {
+          "Name": "npcardTr",
+          "Offset": 168
+        },
+        {
+          "Name": "excardTr",
+          "Offset": 176
+        },
+        {
+          "Name": "chainBonus",
+          "Offset": 184
+        },
+        {
+          "Name": "maskSprite",
+          "Offset": 192
+        },
+        {
+          "Name": "extraPos",
+          "Offset": 200
+        },
+        {
+          "Name": "miniPos",
+          "Offset": 208
+        },
+        {
+          "Name": "npTargetTr",
+          "Offset": 216
+        },
+        {
+          "Name": "npgaugeTr",
+          "Offset": 224
+        },
+        {
+          "Name": "cutin_single",
+          "Offset": 232
+        },
+        {
+          "Name": "cutin_trinity_a",
+          "Offset": 240
+        },
+        {
+          "Name": "cutin_trinity_b",
+          "Offset": 248
+        },
+        {
+          "Name": "cutin_trinity_q",
+          "Offset": 256
+        },
+        {
+          "Name": "cutin_trinity_m",
+          "Offset": 264
+        },
+        {
+          "Name": "cutin_grand_a",
+          "Offset": 272
+        },
+        {
+          "Name": "cutin_grand_b",
+          "Offset": 280
+        },
+        {
+          "Name": "cutin_grand_q",
+          "Offset": 288
+        },
+        {
+          "Name": "cutin_grand_m",
+          "Offset": 296
+        },
+        {
+          "Name": "cutin_ordererror",
+          "Offset": 304
+        },
+        {
+          "Name": "effect_takecri",
+          "Offset": 312
+        },
+        {
+          "Name": "criticalpointTr",
+          "Offset": 320
+        },
+        {
+          "Name": "highSpeedButton",
+          "Offset": 328
+        },
+        {
+          "Name": "highSpeedArrowOn",
+          "Offset": 336
+        },
+        {
+          "Name": "highSpeedArrowOff",
+          "Offset": 344
+        },
+        {
+          "Name": "backTacticalButton",
+          "Offset": 352
+        },
+        {
+          "Name": "sealedWindow",
+          "Offset": 360
+        },
+        {
+          "Name": "tdConfWindow",
+          "Offset": 368
+        },
+        {
+          "Name": "commandAssistDetailWindow",
+          "Offset": 376
+        },
+        {
+          "Name": "logic",
+          "Offset": 384
+        },
+        {
+          "Name": "selectcommand",
+          "Offset": 392
+        },
+        {
+          "Name": "drawcount",
+          "Offset": 400
+        },
+        {
+          "Name": "maxdrawcount",
+          "Offset": 404
+        },
+        {
+          "Name": "commandlist",
+          "Offset": 408
+        },
+        {
+          "Name": "perf",
+          "Offset": 416
+        },
+        {
+          "Name": "Bdata",
+          "Offset": 424
+        },
+        {
+          "Name": "baseCommandList",
+          "Offset": 432
+        },
+        {
+          "Name": "selectedcomponents",
+          "Offset": 440
+        },
+        {
+          "Name": "servantStatusObjArray",
+          "Offset": 448
+        },
+        {
+          "Name": "cardsize_w",
+          "Offset": 0
+        },
+        {
+          "Name": "directCommandCardTouchEnable",
+          "Offset": 456
+        },
+        {
+          "Name": "openNpCoroutine",
+          "Offset": 464
+        },
+        {
+          "Name": "playerAttackPreselectTargetWindow",
+          "Offset": 472
+        },
+        {
+          "Name": "playerAttackPreselectTargetEndCallback",
+          "Offset": 480
+        },
+        {
+          "Name": "commandCompArray",
+          "Offset": 488
+        },
+        {
+          "Name": "commandTransformArray",
+          "Offset": 496
+        },
+        {
+          "Name": "isPrevStar",
+          "Offset": 504
+        },
+        {
+          "Name": "spawner",
+          "Offset": 512
+        },
+        {
+          "Name": "firstBonusAnimationWaitTime",
+          "Offset": 520
+        },
+        {
+          "Name": "firstBonusAnimationMaxTime",
+          "Offset": 524
+        },
+        {
+          "Name": "isTouchBegan",
+          "Offset": 528
+        },
+        {
+          "Name": "isTouchEnded",
+          "Offset": 529
+        },
+        {
+          "Name": "isTouchCanceled",
+          "Offset": 530
+        },
+        {
+          "Name": "<IsPlayingBackStar>k__BackingField",
+          "Offset": 531
+        },
+        {
+          "Name": "npGaugeEaseType",
+          "Offset": 532
+        },
+        {
+          "Name": "npGaugeEffectMoveDelayTime",
+          "Offset": 536
+        },
+        {
+          "Name": "npGaugeEffectMoveTime",
+          "Offset": 540
+        },
+        {
+          "Name": "npCardEffectDelayTime",
+          "Offset": 544
+        },
+        {
+          "Name": "npCardDispDelayTime",
+          "Offset": 548
+        },
+        {
+          "Name": "npGaugeLightTargetRoot",
+          "Offset": 552
+        },
+        {
+          "Name": "npGaugeLightTarget",
+          "Offset": 560
+        },
+        {
+          "Name": "isPlayingMoveCard",
+          "Offset": 568
+        },
+        {
+          "Name": "firstBonusObject",
+          "Offset": 576
+        },
+        {
+          "Name": "firstAuraType",
+          "Offset": 584
+        },
+        {
+          "Name": "firstBonusSimpleAnimation",
+          "Offset": 592
+        },
+        {
+          "Name": "firstBonusAnimation",
+          "Offset": 600
+        },
+        {
+          "Name": "chainBonusObject",
+          "Offset": 608
+        },
+        {
+          "Name": "miniScale",
+          "Offset": 616
+        },
+        {
+          "Name": "aubelist",
+          "Offset": 632
+        },
+        {
+          "Name": "MAX_STAR_TWEEN_TIME",
+          "Offset": 0
+        },
+        {
+          "Name": "MIN_STAR_TWEEN_TIME",
+          "Offset": 0
+        },
+        {
+          "Name": "DRAW_COMMAND_MAX",
+          "Offset": 0
+        },
+        {
+          "Name": "EXTRA_CARD_INDEX",
+          "Offset": 0
+        },
+        {
+          "Name": "isPressAtkBtn",
+          "Offset": 640
+        },
+        {
+          "Name": "TutorialArrow01",
+          "Offset": 648
+        },
+        {
+          "Name": "TutorialSquare01",
+          "Offset": 656
+        },
+        {
+          "Name": "TutorialArrow05",
+          "Offset": 664
+        },
+        {
+          "Name": "TutorialSquare05",
+          "Offset": 672
+        },
+        {
+          "Name": "TutorialArrow22",
+          "Offset": 680
+        },
+        {
+          "Name": "TutorialSquare22",
+          "Offset": 688
+        },
+        {
+          "Name": "TutorialArrow31",
+          "Offset": 704
+        },
+        {
+          "Name": "TutorialSquare32",
+          "Offset": 712
+        },
+        {
+          "Name": "isTouchNgInTutorial",
+          "Offset": 720
+        },
+        {
+          "Name": "TSD",
+          "Offset": 728
+        }
+      ]
+    },
+    {
+      "Name": "BattlePerformanceMaster",
+      "Namespace": "",
+      "InstanceSize": 664,
+      "Fields": [
+        {
+          "Name": "MASTER_SKILL_BUTTON_SP_NAME",
+          "Offset": 0
+        },
+        {
+          "Name": "SpecifiedDeviceNotchOffset",
+          "Offset": 0
+        },
+        {
+          "Name": "myFsm",
+          "Offset": 32
+        },
+        {
+          "Name": "otherFsm",
+          "Offset": 40
+        },
+        {
+          "Name": "perf",
+          "Offset": 48
+        },
+        {
+          "Name": "logic",
+          "Offset": 56
+        },
+        {
+          "Name": "data",
+          "Offset": 64
+        },
+        {
+          "Name": "battleUiAtlas",
+          "Offset": 72
+        },
+        {
+          "Name": "win_Skill",
+          "Offset": 80
+        },
+        {
+          "Name": "win_Spell",
+          "Offset": 88
+        },
+        {
+          "Name": "win_Menu",
+          "Offset": 96
+        },
+        {
+          "Name": "win_Retire",
+          "Offset": 104
+        },
+        {
+          "Name": "win_EnemyConf",
+          "Offset": 112
+        },
+        {
+          "Name": "warBoard_win_EnemyConf",
+          "Offset": 120
+        },
+        {
+          "Name": "fieldConf",
+          "Offset": 128
+        },
+        {
+          "Name": "master_root",
+          "Offset": 136
+        },
+        {
+          "Name": "skillBtn",
+          "Offset": 144
+        },
+        {
+          "Name": "menuBtn",
+          "Offset": 152
+        },
+        {
+          "Name": "spellBtn",
+          "Offset": 160
+        },
+        {
+          "Name": "masterBtn",
+          "Offset": 168
+        },
+        {
+          "Name": "skillSkipBtn",
+          "Offset": 176
+        },
+        {
+          "Name": "tdConstBtn",
+          "Offset": 184
+        },
+        {
+          "Name": "skipDeadBtn",
+          "Offset": 192
+        },
+        {
+          "Name": "skillBtnSp",
+          "Offset": 200
+        },
+        {
+          "Name": "commandSpellIcon",
+          "Offset": 208
+        },
+        {
+          "Name": "face_root",
+          "Offset": 216
+        },
+        {
+          "Name": "userGrade",
+          "Offset": 224
+        },
+        {
+          "Name": "spellSpr",
+          "Offset": 232
+        },
+        {
+          "Name": "battleItemObject",
+          "Offset": 240
+        },
+        {
+          "Name": "skillConfWindow",
+          "Offset": 248
+        },
+        {
+          "Name": "skillIconPrefab",
+          "Offset": 256
+        },
+        {
+          "Name": "skillIconSplit",
+          "Offset": 264
+        },
+        {
+          "Name": "skillIconOffset",
+          "Offset": 272
+        },
+        {
+          "Name": "skillIconSplitSpace",
+          "Offset": 276
+        },
+        {
+          "Name": "skillIcon",
+          "Offset": 280
+        },
+        {
+          "Name": "skillBtnFlashObject",
+          "Offset": 288
+        },
+        {
+          "Name": "chargeTimeRoot",
+          "Offset": 296
+        },
+        {
+          "Name": "chargeTimeLabel",
+          "Offset": 304
+        },
+        {
+          "Name": "addSkillChargeTimeRoot",
+          "Offset": 312
+        },
+        {
+          "Name": "addSkillChargeTimeLabel",
+          "Offset": 320
+        },
+        {
+          "Name": "addSkillAddChargeTimeSplitLabel",
+          "Offset": 328
+        },
+        {
+          "Name": "addSkillAddChargeTimeLabel",
+          "Offset": 336
+        },
+        {
+          "Name": "masterSkillBadStatus",
+          "Offset": 344
+        },
+        {
+          "Name": "masterSkillBadStatusLabel",
+          "Offset": 352
+        },
+        {
+          "Name": "chargeTimeRootPosYTop",
+          "Offset": 0
+        },
+        {
+          "Name": "chargeTimeRootPosYBottom",
+          "Offset": 0
+        },
+        {
+          "Name": "boostSkillIcon",
+          "Offset": 360
+        },
+        {
+          "Name": "boostSkillConfWindow",
+          "Offset": 368
+        },
+        {
+          "Name": "enemyMasterPerf",
+          "Offset": 376
+        },
+        {
+          "Name": "masterSkillChargeRoot",
+          "Offset": 384
+        },
+        {
+          "Name": "masterSkillChargeLabel",
+          "Offset": 392
+        },
+        {
+          "Name": "masterBuffEffectObjectList",
+          "Offset": 400
+        },
+        {
+          "Name": "itemListWindow",
+          "Offset": 408
+        },
+        {
+          "Name": "isMasterBuffEffectPlaying",
+          "Offset": 416
+        },
+        {
+          "Name": "battleItemUi",
+          "Offset": 424
+        },
+        {
+          "Name": "battleItemIcon",
+          "Offset": 432
+        },
+        {
+          "Name": "battleItemCountLabel",
+          "Offset": 440
+        },
+        {
+          "Name": "battleItemTr",
+          "Offset": 448
+        },
+        {
+          "Name": "exBattleUiParent",
+          "Offset": 456
+        },
+        {
+          "Name": "placePositionSettings",
+          "Offset": 464
+        },
+        {
+          "Name": "masterBuffPopLabelEffect",
+          "Offset": 472
+        },
+        {
+          "Name": "masterIconFadeTime",
+          "Offset": 0
+        },
+        {
+          "Name": "masterIconHideAlpha",
+          "Offset": 0
+        },
+        {
+          "Name": "effectTween",
+          "Offset": 480
+        },
+        {
+          "Name": "alphatime",
+          "Offset": 0
+        },
+        {
+          "Name": "appeartime",
+          "Offset": 0
+        },
+        {
+          "Name": "WaitNoblePhantasmFadeIn",
+          "Offset": 0
+        },
+        {
+          "Name": "WaitNoblePhantasmInterbal",
+          "Offset": 0
+        },
+        {
+          "Name": "pos_skillbtn",
+          "Offset": 488
+        },
+        {
+          "Name": "pos_menubtn",
+          "Offset": 500
+        },
+        {
+          "Name": "isLongTap",
+          "Offset": 512
+        },
+        {
+          "Name": "<IsNoblePhantasm>k__BackingField",
+          "Offset": 513
+        },
+        {
+          "Name": "delayAfterNoblePhantasmBuffData",
+          "Offset": 520
+        },
+        {
+          "Name": "masterIconFadeCoroutine",
+          "Offset": 528
+        },
+        {
+          "Name": "effectAfterNoblePhantasmCoroutine",
+          "Offset": 536
+        },
+        {
+          "Name": "battleItemEffectObject",
+          "Offset": 544
+        },
+        {
+          "Name": "battleItemEffectCoroutines",
+          "Offset": 552
+        },
+        {
+          "Name": "tempSelectNextPartyIndex",
+          "Offset": 560
+        },
+        {
+          "Name": "masterBuffEffectDataClose",
+          "Offset": 568
+        },
+        {
+          "Name": "iconItemNumberDispType",
+          "Offset": 576
+        },
+        {
+          "Name": "notDispEquipSkillChargeTurn",
+          "Offset": 580
+        },
+        {
+          "Name": "exUiController",
+          "Offset": 584
+        },
+        {
+          "Name": "isAppliedExceptionalNotchOffset",
+          "Offset": 592
+        },
+        {
+          "Name": "lastProcLightOnTarget",
+          "Offset": 596
+        },
+        {
+          "Name": "tmp_commandSpellId",
+          "Offset": 600
+        },
+        {
+          "Name": "selectSvtWindow",
+          "Offset": 608
+        },
+        {
+          "Name": "tmp_useSkill",
+          "Offset": 616
+        },
+        {
+          "Name": "useSkillObject",
+          "Offset": 624
+        },
+        {
+          "Name": "actSkillObject",
+          "Offset": 632
+        },
+        {
+          "Name": "skillselectSvtWindow",
+          "Offset": 640
+        },
+        {
+          "Name": "selectMSWindow",
+          "Offset": 648
+        },
+        {
+          "Name": "tmp_index",
+          "Offset": 656
+        }
+      ]
+    }
+  ]
+}
